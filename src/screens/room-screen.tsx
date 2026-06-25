@@ -11,6 +11,7 @@ import type { Phase, Player } from "@/game/types";
 import type { GameApi } from "@/game/use-game";
 import { t } from "@/game/ui-strings";
 import { hapticPulse, hapticReveal, hapticSpinTick } from "@/lib/haptics";
+import { playChoice, playDrawing, playReveal, stopDrawing } from "@/lib/sounds";
 
 const DRAW_SOURCE = require("../../assets/animated/draw-shuffle.mp4");
 import { ChallengeView } from "@/screens/room/challenge-view";
@@ -123,11 +124,20 @@ function RoomHaptics({
     }
   }, [phase, activeIndex]);
 
-  // Mocniejszy sygnal dokladnie w chwili wskazania (spinning -> chosen).
+  // Dźwięki + mocniejszy sygnał na przejściach faz: start losowania, wskazanie, wybór zadania.
   const prevPhase = useRef(phase);
   useEffect(() => {
-    if (prevPhase.current === "spinning" && phase === "chosen") {
+    const prev = prevPhase.current;
+    if (phase === "spinning" && prev !== "spinning") {
+      playDrawing();
+    }
+    if (prev === "spinning" && phase === "chosen") {
+      stopDrawing();
       hapticReveal();
+      playReveal();
+    }
+    if (phase === "task" && prev !== "task") {
+      playChoice();
     }
     prevPhase.current = phase;
   }, [phase]);

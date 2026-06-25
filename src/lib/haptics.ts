@@ -13,6 +13,11 @@ export function hapticSpinTick(): void {
   Haptics.selectionAsync().catch(() => {});
 }
 
+/** Tyk selekcji przy kroku suwaka (kazda zmiana wartosci). */
+export function hapticSelection(): void {
+  Haptics.selectionAsync().catch(() => {});
+}
+
 /** Mocniejszy sygnal w momencie wskazania szczesliwca. */
 export function hapticReveal(): void {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
