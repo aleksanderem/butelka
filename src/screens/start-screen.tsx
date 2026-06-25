@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { InputOTP } from "heroui-native";
 import { useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BrandLogo } from "@/components/brand-logo";
@@ -91,11 +92,19 @@ export function StartScreen({ game }: { game: GameApi }) {
         <BlurView intensity={38} pointerEvents="none" style={StyleSheet.absoluteFill} tint="dark" />
         <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,7,18,0.35)" }]} />
       </View>
-      <View className="flex-1 px-5 pt-6">
+      {/* KeyboardAvoidingView z react-native-keyboard-controller: automaticOffset sam
+          wynosi aktywny input (OTP „Dołącz do pokoju") nad klawiaturę. Wzorzec jak w sudoku. */}
+      <KeyboardAvoidingView
+        behavior="padding"
+        automaticOffset
+        style={{ flex: 1, paddingHorizontal: 20, paddingTop: 24 }}
+      >
         <ScrollView
           className="flex-1"
           contentContainerStyle={{ gap: 24, paddingBottom: 12 }}
           showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
         >
           <View className="items-center pb-2 pt-4">
             {/* Pudełko = rozmiar logo; doodle (HeroDoodles) są pozycjonowane względem niego,
@@ -259,7 +268,7 @@ export function StartScreen({ game }: { game: GameApi }) {
             onPress={() => setInfo("about")}
           />
         </View>
-      </View>
+      </KeyboardAvoidingView>
 
       {info ? (
         <OnboardingCarousel onClose={() => setInfo(null)} slides={infoSlides()[info]} />

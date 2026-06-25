@@ -12,6 +12,7 @@ import { HeroUINativeProvider } from "heroui-native";
 import type { JSX } from "react";
 import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 import { FullscreenClip } from "@/components/fullscreen-clip";
 import { IapProvider } from "@/iap/use-iap";
@@ -48,18 +49,20 @@ export default function RootLayout(): JSX.Element | null {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <HeroUINativeProvider>
-        <IapProvider>
-          <Stack screenOptions={{ headerShown: false }} />
-        </IapProvider>
-        {showIntro ? (
-          <FullscreenClip
-            maxDurationMs={11600}
-            onDone={() => setShowIntro(false)}
-            source={INTRO_SOURCE}
-          />
-        ) : null}
-      </HeroUINativeProvider>
+      <KeyboardProvider>
+        <HeroUINativeProvider>
+          <IapProvider>
+            <Stack screenOptions={{ headerShown: false }} />
+          </IapProvider>
+          {showIntro ? (
+            <FullscreenClip
+              maxDurationMs={11600}
+              onDone={() => setShowIntro(false)}
+              source={INTRO_SOURCE}
+            />
+          ) : null}
+        </HeroUINativeProvider>
+      </KeyboardProvider>
     </GestureHandlerRootView>
   );
 }
