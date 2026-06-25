@@ -104,10 +104,10 @@ export function CategoryCard({
 
           {shown.length > 0 ? (
             <View className="flex-row flex-wrap gap-1.5">
-              {shown.map((name) => (
+              {shown.map((name, i) => (
                 <View
                   className="rounded-full px-2.5 py-1"
-                  key={name}
+                  key={`${name}-${i}`}
                   style={{
                     backgroundColor: "rgba(255,255,255,0.15)",
                     borderColor: "rgba(255,255,255,0.2)",
