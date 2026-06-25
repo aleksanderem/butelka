@@ -440,9 +440,13 @@ export const UI: Record<string, Entry> = {
     pl: "To Ty!",
     en: "It's you!",
   },
-  "luckyView.luckyOne": {
-    pl: "Szczęśliwiec!",
-    en: "Lucky one!",
+  "luckyView.nowOn": {
+    pl: "Teraz padło na:",
+    en: "Up next:",
+  },
+  "luckyView.youTarget": {
+    pl: "Ciebie",
+    en: "You",
   },
   "luckyView.truth": {
     pl: "Prawda",
@@ -711,6 +715,34 @@ export const UI: Record<string, Entry> = {
   "settingsScreen.tabSounds": {
     pl: "Dźwięki",
     en: "Sounds",
+  },
+  "settingsScreen.soundsTitle": {
+    pl: "Dźwięki gry",
+    en: "Game sounds",
+  },
+  "settingsScreen.soundsToggleLabel": {
+    pl: "Efekty dźwiękowe",
+    en: "Sound effects",
+  },
+  "settingsScreen.soundsToggleHint": {
+    pl: "Dźwięki przy losowaniu, wyborze prawda/wyzwanie i końcu czasu.",
+    en: "Sounds for draws, truth/dare choices and time's up.",
+  },
+  "addPlayerModal.title": {
+    pl: "Dodaj gracza",
+    en: "Add player",
+  },
+  "addPlayerModal.placeholder": {
+    pl: "Imię gracza",
+    en: "Player name",
+  },
+  "addPlayerModal.submit": {
+    pl: "Dodaj",
+    en: "Add",
+  },
+  "addPlayerModal.cancel": {
+    pl: "Anuluj",
+    en: "Cancel",
   },
   "settingsScreen.thresholdAll": {
     pl: "Wszyscy",

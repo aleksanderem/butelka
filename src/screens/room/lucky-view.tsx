@@ -1,5 +1,5 @@
 import { Spinner } from "heroui-native";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Animated, Text, View } from "react-native";
 
 import { Confetti } from "@/components/confetti";
@@ -16,6 +16,8 @@ export function LuckyView({ game }: { game: GameApi }) {
   const luckyName = lucky?.name ?? "";
   // Tryb „1 telefon": host trzyma telefon i klika wybór za wylosowanego (nawet gdy to nie on).
   const controls = amLucky || (game.singleDevice && game.amHost);
+  // Loader na przycisku wyboru w trakcie wysyłania (prawda/wyzwanie).
+  const [picking, setPicking] = useState<"prawda" | "wyzwanie" | null>(null);
 
   // Wejscie: samo fade-in. Karta wyrosla juz w klipie losowania (DrawClip), wiec tu plynnie
   // przejmujemy ten sam widok karty (cross-fade), bez ponownego „popu".
@@ -39,7 +41,13 @@ export function LuckyView({ game }: { game: GameApi }) {
           </View>
         </View>
 
-        <View className="items-center gap-1.5">
+        <View className="items-center gap-1">
+          <Text
+            className="text-xs font-semibold uppercase text-muted"
+            style={{ letterSpacing: 1.5 }}
+          >
+            {t("luckyView.nowOn")}
+          </Text>
           <Text
             style={{
               color: neon.gold,
@@ -51,10 +59,7 @@ export function LuckyView({ game }: { game: GameApi }) {
               textShadowRadius: 18,
             }}
           >
-            {t("luckyView.luckyOne")}
-          </Text>
-          <Text className="text-lg font-bold text-foreground">
-            {amLucky ? t("luckyView.itsYou") : `${t("luckyView.itsPrefix")} ${luckyName}!`}
+            {amLucky ? `${t("luckyView.youTarget")}!` : `${luckyName}!`}
           </Text>
         </View>
 
@@ -66,15 +71,25 @@ export function LuckyView({ game }: { game: GameApi }) {
                 : `${t("luckyView.chooseFor")} ${luckyName}:`}
             </Text>
             <NeonButton
+              disabled={picking === "wyzwanie"}
               icon="help"
               label={t("luckyView.truth")}
-              onPress={() => game.pickChallenge("prawda")}
+              loading={picking === "prawda"}
+              onPress={() => {
+                setPicking("prawda");
+                game.pickChallenge("prawda").finally(() => setPicking(null));
+              }}
               variant="violet"
             />
             <NeonButton
+              disabled={picking === "prawda"}
               icon="flash"
               label={t("luckyView.dare")}
-              onPress={() => game.pickChallenge("wyzwanie")}
+              loading={picking === "wyzwanie"}
+              onPress={() => {
+                setPicking("wyzwanie");
+                game.pickChallenge("wyzwanie").finally(() => setPicking(null));
+              }}
               variant="pink"
             />
           </View>

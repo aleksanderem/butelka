@@ -6,6 +6,7 @@ import { FlipCountdown } from "@/components/flip-countdown";
 import { NeonButton } from "@/components/neon-button";
 import { NeonCard } from "@/components/neon-card";
 import { cleanCardText } from "@/game/content-selection";
+import { playTimeUp } from "@/lib/sounds";
 import { t } from "@/game/ui-strings";
 import type { GameApi } from "@/game/use-game";
 import { neon } from "@/theme/colors";
@@ -22,8 +23,11 @@ export function ChallengeView({ game }: { game: GameApi }) {
 
   // Przegrana: czas minął, a szczęśliwiec nie przeszedł dalej. Reset przy nowej karcie.
   const [timedOut, setTimedOut] = useState(false);
+  // Która akcja sieciowa trwa (loader na przycisku): losowanie innego pytania / przejście dalej.
+  const [pending, setPending] = useState<"reroll" | "pass" | null>(null);
   useEffect(() => {
     setTimedOut(false);
+    setPending(null);
   }, [game.challengeText]);
 
   return (
@@ -41,10 +45,13 @@ export function ChallengeView({ game }: { game: GameApi }) {
         </Text>
       </NeonCard>
 
-      {countdown > 0 ? (
+      {countdown > 0 && !timedOut ? (
         <FlipCountdown
           accent={accent}
-          onExpire={() => setTimedOut(true)}
+          onExpire={() => {
+            setTimedOut(true);
+            playTimeUp();
+          }}
           restartKey={game.challengeText ?? ""}
           seconds={countdown}
         />
@@ -76,7 +83,11 @@ export function ChallengeView({ game }: { game: GameApi }) {
           <NeonButton
             icon="people"
             label={t("challengeView.nextPlayer")}
-            onPress={game.passTurn}
+            loading={pending === "pass"}
+            onPress={() => {
+              setPending("pass");
+              game.passTurn().finally(() => setPending(null));
+            }}
             variant="pink"
           />
         ) : (
@@ -84,16 +95,26 @@ export function ChallengeView({ game }: { game: GameApi }) {
             <View className="flex-row gap-3">
               <NeonButton
                 className="flex-1"
+                disabled={pending === "pass"}
                 icon="dice-outline"
                 label={t("challengeView.reroll")}
-                onPress={game.nextChallenge}
+                loading={pending === "reroll"}
+                onPress={() => {
+                  setPending("reroll");
+                  game.nextChallenge().finally(() => setPending(null));
+                }}
                 variant="ghost"
               />
               <NeonButton
                 className="flex-1"
+                disabled={pending === "reroll"}
                 icon="people"
                 label={t("challengeView.nextPlayer")}
-                onPress={game.passTurn}
+                loading={pending === "pass"}
+                onPress={() => {
+                  setPending("pass");
+                  game.passTurn().finally(() => setPending(null));
+                }}
                 variant="violet"
               />
             </View>

@@ -1,10 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Separator, Slider, Switch } from "heroui-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 
 import { NeonButton } from "@/components/neon-button";
 import { SubcategorySheet } from "@/components/subcategory-sheet";
+import { useStepHaptic } from "@/lib/use-step-haptic";
 import {
   ADULT_MODE_GROUPS,
   CONTENT_FILTERS,
@@ -40,17 +41,31 @@ export interface ContentEditorApi {
   premiumPrice: (key: string) => string | null;
   /** Otwórz paywall dla danej kategorii premium. */
   onOpenPaywall: (key: string) => void;
+  /** Raport liczby kart w puli (na żywo, też w trakcie przeciągania suwaka) do przyklejonego licznika. */
+  onLivePoolCount?: (count: number | null) => void;
 }
 
 /** Edytor doboru treści: 6 trybów (slider + podkategorie) + filtry + bramka wieku. */
 export function ContentLevelEditor(api: ContentEditorApi) {
-  const { bundle, selection } = api;
+  const { bundle, selection, onLivePoolCount } = api;
   const [subcatMode, setSubcatMode] = useState<MainCategory | null>(null);
   const [ageGateOpen, setAgeGateOpen] = useState(false);
+  // Podgląd poziomów w trakcie przeciągania suwaka — licznik kart liczy się na żywo,
+  // zanim zmiana zostanie zatwierdzona (onChangeEnd) do selection.
+  const [previewLevels, setPreviewLevels] = useState<Record<string, ContentLevel>>({});
 
+  const effectiveSelection: ContentSelection = {
+    ...selection,
+    levels: { ...selection.levels, ...previewLevels },
+  };
   const poolCount = bundle
-    ? cardPool(bundle, selection, "prawda").length + cardPool(bundle, selection, "wyzwanie").length
+    ? cardPool(bundle, effectiveSelection, "prawda").length +
+      cardPool(bundle, effectiveSelection, "wyzwanie").length
     : null;
+
+  useEffect(() => {
+    onLivePoolCount?.(poolCount);
+  }, [poolCount, onLivePoolCount]);
 
   return (
     <View className="gap-4">
@@ -81,6 +96,7 @@ export function ContentLevelEditor(api: ContentEditorApi) {
                 locked={locked}
                 name={mainName(cat)}
                 onChange={(next) => api.onSetLevel(cat.key, next)}
+                onDrag={(next) => setPreviewLevels((p) => ({ ...p, [cat.key]: next }))}
                 onOpenAgeGate={() => setAgeGateOpen(true)}
                 onOpenPaywall={() => api.onOpenPaywall(cat.key)}
                 onOpenSubcats={() => setSubcatMode(cat)}
@@ -108,20 +124,6 @@ export function ContentLevelEditor(api: ContentEditorApi) {
             />
           </View>
         ))}
-      </View>
-
-      <View
-        className="flex-row items-center gap-2 rounded-2xl px-3.5 py-3"
-        style={{ backgroundColor: "rgba(139,92,246,0.12)" }}
-      >
-        <Ionicons color={neon.purpleBright} name="albums-outline" size={18} />
-        <Text className="flex-1 text-xs leading-5 text-foreground">
-          {poolCount === null
-            ? t("contentLevelEditor.loadingContent")
-            : poolCount > 0
-              ? `${t("contentLevelEditor.poolCountPrefix")} ${poolCount} ${t("contentLevelEditor.poolCountSuffix")}`
-              : t("contentLevelEditor.noCards")}
-        </Text>
       </View>
 
       <SubcategorySheet
@@ -158,6 +160,7 @@ function ContentLevelRow({
   total,
   enabledCount,
   onChange,
+  onDrag,
   onOpenSubcats,
   onOpenAgeGate,
   onOpenPaywall,
@@ -172,11 +175,13 @@ function ContentLevelRow({
   total: number;
   enabledCount: number;
   onChange: (level: ContentLevel) => void;
+  onDrag: (level: ContentLevel) => void;
   onOpenSubcats: () => void;
   onOpenAgeGate: () => void;
   onOpenPaywall: () => void;
 }) {
   const [idx, setIdx] = useState<number>(level);
+  const tick = useStepHaptic(level);
   const current = (idx as ContentLevel) ?? 0;
   const on = current > 0;
 
@@ -234,7 +239,12 @@ function ContentLevelRow({
           <Slider
             maxValue={CONTENT_LEVELS - 1}
             minValue={0}
-            onChange={(v) => setIdx(toIndex(v))}
+            onChange={(v) => {
+              const i = toIndex(v);
+              tick(i);
+              setIdx(i);
+              onDrag(i as ContentLevel);
+            }}
             onChangeEnd={(v) => {
               const i = toIndex(v);
               setIdx(i);

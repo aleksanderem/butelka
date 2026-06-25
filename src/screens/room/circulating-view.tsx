@@ -1,6 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
 import { Text, View } from "react-native";
 
+import { AddPlayerModal } from "@/components/add-player-modal";
 import { CardFan } from "@/components/card-fan";
 import { ContentSummary } from "@/components/content-summary";
 import { GameCard } from "@/components/game-card";
@@ -23,6 +25,10 @@ export function CirculatingView({ game }: { game: GameApi }) {
   const label = cardLabelFor(game.activePlayer?.name ?? null, game.activePlayer?.isSelf);
   const enoughPlayers = game.players.length >= 2;
   const autoStart = game.settings.autoStart;
+  // Loader na przycisku losowania w trakcie wysyłania (zanim faza przejdzie w „spinning").
+  const [spinPending, setSpinPending] = useState(false);
+  // Modal nadawania imienia przy dodawaniu gracza (tryb 1 telefon).
+  const [addOpen, setAddOpen] = useState(false);
 
   return (
     <View className="gap-7">
@@ -62,10 +68,14 @@ export function CirculatingView({ game }: { game: GameApi }) {
           ) : (
             <>
               <NeonButton
-                disabled={!game.canSpin}
+                disabled={!game.canSpin || spinPending}
                 icon="sparkles"
                 label={t("circulatingView.spinButton")}
-                onPress={game.spin}
+                loading={spinPending}
+                onPress={() => {
+                  setSpinPending(true);
+                  game.spin().finally(() => setSpinPending(false));
+                }}
                 variant="violet"
               />
               {!enoughPlayers ? (
@@ -83,7 +93,14 @@ export function CirculatingView({ game }: { game: GameApi }) {
                   ? t("circulatingView.addPlayer")
                   : t("circulatingView.addTestPlayer")
               }
-              onPress={game.addDemoPlayer}
+              // 1 telefon: pytamy o imię (modal). Tryb testowy (dev): dodaj od razu z auto-nazwą.
+              onPress={() => {
+                if (game.singleDevice) {
+                  setAddOpen(true);
+                } else {
+                  void game.addDemoPlayer();
+                }
+              }}
               variant="ghost"
             />
           ) : null}
@@ -102,6 +119,14 @@ export function CirculatingView({ game }: { game: GameApi }) {
       {isLobby ? <ContentSummary game={game} /> : null}
 
       <RoundHistory history={game.roundHistory} />
+
+      <AddPlayerModal
+        onClose={() => setAddOpen(false)}
+        onSubmit={(name) => {
+          void game.addDemoPlayer(name);
+        }}
+        visible={addOpen}
+      />
     </View>
   );
 }

@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { Spinner } from "heroui-native";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 
@@ -15,6 +16,8 @@ type NeonButtonProps = {
   icon?: keyof typeof Ionicons.glyphMap;
   iconRight?: keyof typeof Ionicons.glyphMap;
   disabled?: boolean;
+  /** Trwa akcja: pokazuje spinner i blokuje ponowne kliknięcie (bez wyszarzania). */
+  loading?: boolean;
   className?: string;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
@@ -32,19 +35,23 @@ export function NeonButton({
   icon,
   iconRight,
   disabled = false,
+  loading = false,
   className,
   style,
   accessibilityLabel,
 }: NeonButtonProps) {
   const isGhost = variant === "ghost";
   const tint = isGhost ? neon.white : "#FFFFFF";
+  // loading blokuje klik (jak disabled), ale NIE wyszarza — przycisk zostaje żywy ze spinnerem.
+  const blocked = disabled || loading;
 
   return (
     <Pressable
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityRole="button"
+      accessibilityState={{ disabled: blocked, busy: loading }}
       className={className}
-      disabled={disabled}
+      disabled={blocked}
       onPress={
         onPress
           ? () => {
@@ -73,17 +80,23 @@ export function NeonButton({
     >
       <ButtonSurface isGhost={isGhost} variant={variant}>
         <View className="h-14 flex-row items-center justify-center gap-2 px-4">
-          {icon ? <Ionicons color={tint} name={icon} size={20} /> : null}
-          <Text
-            adjustsFontSizeToFit
-            minimumFontScale={0.8}
-            numberOfLines={1}
-            style={{ color: tint, flexShrink: 1 }}
-            className="text-base font-extrabold"
-          >
-            {label}
-          </Text>
-          {iconRight ? <Ionicons color={tint} name={iconRight} size={20} /> : null}
+          {loading ? (
+            <Spinner color={tint} size="sm" />
+          ) : (
+            <>
+              {icon ? <Ionicons color={tint} name={icon} size={20} /> : null}
+              <Text
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+                numberOfLines={1}
+                style={{ color: tint, flexShrink: 1 }}
+                className="text-base font-extrabold"
+              >
+                {label}
+              </Text>
+              {iconRight ? <Ionicons color={tint} name={iconRight} size={20} /> : null}
+            </>
+          )}
         </View>
       </ButtonSurface>
     </Pressable>

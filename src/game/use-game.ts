@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { avatarOrder } from "@/game/avatars";
 import { ensureContent } from "@/game/content-client";
 import { initLang, setLang as applyLang, type Lang } from "@/game/language";
+import { setSoundsEnabled as applySoundsEnabled } from "@/lib/sounds";
 import { t } from "@/game/ui-strings";
 import {
   parseSelection,
@@ -134,6 +135,11 @@ export function useGame() {
       alive = false;
     };
   }, []);
+
+  // Synchronizuj runtime'owy przełącznik dźwięków z zapisanym ustawieniem (init + każda zmiana).
+  useEffect(() => {
+    applySoundsEnabled(globalSettings.soundsEnabled);
+  }, [globalSettings.soundsEnabled]);
 
   // Język treści (PL/EN). Moduł language trzyma stan dla pickera; tu mirror w stanie Reacta,
   // żeby zmiana języka przerenderowała ekrany czytające helpery (catName/cardText itd.).
@@ -464,19 +470,22 @@ export function useGame() {
 
   const joinRoom = useCallback(() => {
     // Ukryty przełącznik trybu testowego — kod „100704” nie dołącza do pokoju, tylko przełącza tryb.
+    // Tylko w buildzie deweloperskim; w produkcji kod jest bezczynny (funkcje testowe niedostępne).
     if (normalizedJoinCode === TEST_MODE_CODE) {
-      const next = !globalSettings.testMode;
-      setGlobalSettings((prev) => {
-        const updated = { ...prev, testMode: next };
-        void saveGlobalSettings(updated);
-        return updated;
-      });
+      if (__DEV__) {
+        const next = !globalSettings.testMode;
+        setGlobalSettings((prev) => {
+          const updated = { ...prev, testMode: next };
+          void saveGlobalSettings(updated);
+          return updated;
+        });
+        toast.show({
+          variant: next ? "success" : "default",
+          label: t("useGame.testModeLabel"),
+          description: next ? t("useGame.testModeOn") : t("useGame.testModeOff"),
+        });
+      }
       setJoinCode("");
-      toast.show({
-        variant: next ? "success" : "default",
-        label: t("useGame.testModeLabel"),
-        description: next ? t("useGame.testModeOn") : t("useGame.testModeOff"),
-      });
       return;
     }
     if (normalizedJoinCode.length < 6) {
@@ -614,43 +623,49 @@ export function useGame() {
     [effectiveClientId, reload, roomDoc]
   );
 
-  const addDemoPlayer = useCallback(() => {
-    if (!roomCode) {
-      return;
-    }
-    const i = playerDocs.length;
-    void roomApi
-      .enterRoom({
-        code: roomCode,
-        asHost: false,
-        clientId: botClientId(),
-        name: `Gracz ${i + 1}`,
-        avatarId: avatarOrder[i % avatarOrder.length],
-        colorId: colorOrder[i % colorOrder.length],
-      })
-      .then(() => reload(roomCode))
-      .catch(ignoreNetworkError);
-  }, [playerDocs.length, reload, roomCode]);
-
-  const spin = useCallback(() => {
-    if (roomDoc) {
-      const code = roomDoc.code;
-      void roomApi
-        .startSpin(roomDoc, playerDocs)
-        .then(() => reload(code))
+  const addDemoPlayer = useCallback(
+    (name?: string): Promise<void> => {
+      if (!roomCode) {
+        return Promise.resolve();
+      }
+      const i = playerDocs.length;
+      const trimmed = name?.trim();
+      return roomApi
+        .enterRoom({
+          code: roomCode,
+          asHost: false,
+          clientId: botClientId(),
+          name: trimmed && trimmed.length > 0 ? trimmed : `Gracz ${i + 1}`,
+          avatarId: avatarOrder[i % avatarOrder.length],
+          colorId: colorOrder[i % colorOrder.length],
+        })
+        .then(() => reload(roomCode))
         .catch(ignoreNetworkError);
+    },
+    [playerDocs.length, reload, roomCode]
+  );
+
+  const spin = useCallback((): Promise<void> => {
+    if (!roomDoc) {
+      return Promise.resolve();
     }
+    const code = roomDoc.code;
+    return roomApi
+      .startSpin(roomDoc, playerDocs)
+      .then(() => reload(code))
+      .catch(ignoreNetworkError);
   }, [playerDocs, reload, roomDoc]);
 
   const pickChallenge = useCallback(
-    (type: ChallengeType) => {
-      if (roomDoc) {
-        const code = roomDoc.code;
-        void roomApi
-          .pickChallenge(roomDoc, type)
-          .then(() => reload(code))
-          .catch(ignoreNetworkError);
+    (type: ChallengeType): Promise<void> => {
+      if (!roomDoc) {
+        return Promise.resolve();
       }
+      const code = roomDoc.code;
+      return roomApi
+        .pickChallenge(roomDoc, type)
+        .then(() => reload(code))
+        .catch(ignoreNetworkError);
     },
     [reload, roomDoc]
   );
@@ -675,26 +690,27 @@ export function useGame() {
     }
   }, [playerDocs, reload, roomDoc]);
 
-  const nextChallenge = useCallback(() => {
+  const nextChallenge = useCallback((): Promise<void> => {
     if (!roomDoc || !effectiveClientId || !challengeType) {
-      return;
+      return Promise.resolve();
     }
     const code = roomDoc.code;
     const action = challengeType === "prawda" ? "nextTruth" : "nextDare";
-    void roomApi
+    return roomApi
       .requestAction(roomDoc, effectiveClientId, action, playerDocs)
       .then(() => reload(code))
       .catch(ignoreNetworkError);
   }, [challengeType, effectiveClientId, playerDocs, reload, roomDoc]);
 
-  const passTurn = useCallback(() => {
-    if (roomDoc && effectiveClientId) {
-      const code = roomDoc.code;
-      void roomApi
-        .requestAction(roomDoc, effectiveClientId, "endTurn", playerDocs)
-        .then(() => reload(code))
-        .catch(ignoreNetworkError);
+  const passTurn = useCallback((): Promise<void> => {
+    if (!roomDoc || !effectiveClientId) {
+      return Promise.resolve();
     }
+    const code = roomDoc.code;
+    return roomApi
+      .requestAction(roomDoc, effectiveClientId, "endTurn", playerDocs)
+      .then(() => reload(code))
+      .catch(ignoreNetworkError);
   }, [effectiveClientId, playerDocs, reload, roomDoc]);
 
   const confirmApproval = useCallback(() => {
@@ -817,6 +833,11 @@ export function useGame() {
     () => updateGlobalSettings({ ageVerified: true }),
     [updateGlobalSettings]
   );
+
+  const setSoundsEnabled = useCallback(
+    (on: boolean) => updateGlobalSettings({ soundsEnabled: on }),
+    [updateGlobalSettings]
+  );
   const acceptCategory = useCallback((categoryId: string) => {
     setGlobalSettings((prev) => {
       if (prev.acceptedCategories.includes(categoryId)) return prev;
@@ -856,7 +877,10 @@ export function useGame() {
     categoriesOpen,
     lang,
     setLanguage,
-    testMode: globalSettings.testMode,
+    // __DEV__-gated: nawet jeśli flaga została zapisana, w produkcji funkcje testowe są ukryte.
+    testMode: __DEV__ && globalSettings.testMode,
+    soundsEnabled: globalSettings.soundsEnabled,
+    setSoundsEnabled,
     ageVerified: globalSettings.ageVerified,
     acceptedCategories: globalSettings.acceptedCategories,
     settingsOpen,

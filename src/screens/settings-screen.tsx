@@ -1,9 +1,11 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Separator, Slider, Switch } from "heroui-native";
-import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, Pressable, ScrollView, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ContentLevelEditor } from "@/components/content-level-editor";
+import { useStepHaptic } from "@/lib/use-step-haptic";
 import { t } from "@/game/ui-strings";
 import { Paywall } from "@/components/paywall";
 import type { ModeGroup } from "@/game/content-types";
@@ -13,6 +15,7 @@ import { isCategoryUnlocked } from "@/iap/entitlements";
 import { CATEGORY_PRODUCT_ID, isPremiumCategory, type PremiumCategory } from "@/iap/products";
 import { useIap } from "@/iap/use-iap";
 import { neon } from "@/theme/colors";
+import { fonts } from "@/theme/fonts";
 
 type TabId = "general" | "content" | "gameplay" | "sounds";
 
@@ -39,6 +42,8 @@ const timeLabel = (s: number): string => (s <= 0 ? t("settingsScreen.timerOff") 
 /** Pełnoekranowa podstrona ustawień pokoju (taby u góry). */
 export function SettingsScreen({ game }: { game: GameApi }) {
   const [tab, setTab] = useState<TabId>("content");
+  // Liczba kart w puli — raportowana na żywo z edytora treści do przyklejonego licznika.
+  const [poolCount, setPoolCount] = useState<number | null>(null);
 
   return (
     <View className="flex-1 gap-4 px-5 pt-4">
@@ -92,22 +97,91 @@ export function SettingsScreen({ game }: { game: GameApi }) {
         showsVerticalScrollIndicator={false}
       >
         {tab === "content" ? (
-          <ContentTab game={game} />
+          <ContentTab game={game} onPoolCount={setPoolCount} />
         ) : tab === "gameplay" ? (
           <GameplayTab
             onChange={game.updateSettings}
             settings={game.settings}
             singleDevice={game.singleDevice}
           />
+        ) : tab === "sounds" ? (
+          <SoundsTab game={game} />
         ) : (
           <ComingSoon label={TABS().find((t) => t.id === tab)?.label ?? ""} />
         )}
       </ScrollView>
+
+      {tab === "content" ? <StickyPoolCounter count={poolCount} /> : null}
     </View>
   );
 }
 
-function ContentTab({ game }: { game: GameApi }) {
+/** Przyklejony na dole licznik kart w puli — pulsuje przy każdej zmianie (przesuwanie suwaka). */
+function StickyPoolCounter({ count }: { count: number | null }) {
+  const insets = useSafeAreaInsets();
+  const pulse = useRef(new Animated.Value(1)).current;
+  const prev = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (count !== null && prev.current !== null && count !== prev.current) {
+      pulse.setValue(1);
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1.22, duration: 100, useNativeDriver: true }),
+        Animated.spring(pulse, { friction: 4, toValue: 1, useNativeDriver: true }),
+      ]).start();
+    }
+    prev.current = count;
+  }, [count, pulse]);
+
+  return (
+    <View style={{ borderTopColor: "rgba(255,255,255,0.08)", borderTopWidth: 1, paddingTop: 12 }}>
+      <View
+        className="flex-row items-center gap-3 rounded-2xl px-4 py-3"
+        style={{
+          backgroundColor: "rgba(139,92,246,0.16)",
+          borderColor: "rgba(139,92,246,0.35)",
+          borderWidth: 1,
+          marginBottom: insets.bottom + 8,
+        }}
+      >
+        <Ionicons color={neon.purpleBright} name="albums-outline" size={20} />
+        {count === null ? (
+          <Text className="flex-1 text-sm text-muted">
+            {t("contentLevelEditor.loadingContent")}
+          </Text>
+        ) : count <= 0 ? (
+          <Text className="flex-1 text-sm font-medium" style={{ color: neon.magenta }}>
+            {t("contentLevelEditor.noCards")}
+          </Text>
+        ) : (
+          <>
+            <Animated.Text
+              style={{
+                color: neon.purpleBright,
+                fontFamily: fonts.extrabold,
+                fontSize: 22,
+                transform: [{ scale: pulse }],
+              }}
+            >
+              {count}
+            </Animated.Text>
+            <Text className="flex-1 text-sm font-medium text-foreground">
+              {t("contentLevelEditor.poolCountSuffix")}
+            </Text>
+          </>
+        )}
+      </View>
+    </View>
+  );
+}
+
+function ContentTab({
+  game,
+  onPoolCount,
+}: {
+  game: GameApi;
+  onPoolCount: (count: number | null) => void;
+}) {
   const { entitlements, priceFor } = useIap();
   const [paywallCat, setPaywallCat] = useState<PremiumCategory | null>(null);
 
@@ -130,6 +204,7 @@ function ContentTab({ game }: { game: GameApi }) {
           isPremiumCategory(key as ModeGroup) && !isCategoryUnlocked(key as ModeGroup, entitlements)
         }
         onAcceptCategory={game.acceptCategory}
+        onLivePoolCount={onPoolCount}
         onOpenPaywall={(key) => {
           if (isPremiumCategory(key as ModeGroup)) {
             setPaywallCat(key as PremiumCategory);
@@ -262,6 +337,7 @@ function ThresholdRow({
 }) {
   // Lokalny indeks suwaka dla płynnego przesuwania; zapis do backendu dopiero po puszczeniu.
   const [idx, setIdx] = useState(() => Math.max(0, THRESHOLD_ORDER.indexOf(value)));
+  const tick = useStepHaptic(idx);
   const current = THRESHOLD_ORDER[idx] ?? "off";
 
   return (
@@ -275,7 +351,11 @@ function ThresholdRow({
       <Slider
         maxValue={THRESHOLD_ORDER.length - 1}
         minValue={0}
-        onChange={(v) => setIdx(toIndex(v))}
+        onChange={(v) => {
+          const i = toIndex(v);
+          tick(i);
+          setIdx(i);
+        }}
         onChangeEnd={(v) => {
           const i = toIndex(v);
           setIdx(i);
@@ -308,6 +388,7 @@ function TimeRow({
 }) {
   // Lokalny indeks suwaka; zapis dopiero po puszczeniu (jak ThresholdRow).
   const [idx, setIdx] = useState(() => Math.max(0, TIME_OPTIONS.indexOf(value)));
+  const tick = useStepHaptic(idx);
   const current = TIME_OPTIONS[idx] ?? 0;
 
   return (
@@ -321,7 +402,11 @@ function TimeRow({
       <Slider
         maxValue={TIME_OPTIONS.length - 1}
         minValue={0}
-        onChange={(v) => setIdx(toIndex(v))}
+        onChange={(v) => {
+          const i = toIndex(v);
+          tick(i);
+          setIdx(i);
+        }}
         onChangeEnd={(v) => {
           const i = toIndex(v);
           setIdx(i);
@@ -339,6 +424,20 @@ function TimeRow({
         <Text className="text-[10px] text-muted">{t("settingsScreen.timerOff")}</Text>
         <Text className="text-[10px] text-muted">120s</Text>
       </View>
+    </View>
+  );
+}
+
+function SoundsTab({ game }: { game: GameApi }) {
+  return (
+    <View className="gap-4">
+      <Text className="text-base font-bold text-foreground">{t("settingsScreen.soundsTitle")}</Text>
+      <SettingRow
+        label={t("settingsScreen.soundsToggleLabel")}
+        onChange={game.setSoundsEnabled}
+        value={game.soundsEnabled}
+      />
+      <Text className="text-xs leading-5 text-muted">{t("settingsScreen.soundsToggleHint")}</Text>
     </View>
   );
 }
