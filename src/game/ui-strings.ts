@@ -396,6 +396,18 @@ export const UI: Record<string, Entry> = {
     pl: "Ustawienia",
     en: "Settings",
   },
+  "reviewerCode.ok": {
+    pl: "OK",
+    en: "OK",
+  },
+  "reviewerCode.success": {
+    pl: "Odblokowano wszystkie kategorie",
+    en: "All categories unlocked",
+  },
+  "reviewerCode.invalid": {
+    pl: "Nieprawidłowy kod",
+    en: "Invalid code",
+  },
   "leaveConfirmDialog.closeAccessibilityLabel": {
     pl: "Zamknij",
     en: "Close",

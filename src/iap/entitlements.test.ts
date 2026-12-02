@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { deriveEntitlements, isCategoryUnlocked } from "@/iap/entitlements";
+import { PREMIUM_CATEGORIES } from "@/iap/products";
 
 describe("deriveEntitlements", () => {
   it("brak zakupow => nic nie odblokowane", () => {
@@ -25,6 +26,33 @@ describe("deriveEntitlements", () => {
     const e = deriveEntitlements(["com.butelka.game.unknown"]);
     expect(e.hasPro).toBe(false);
     expect(e.ownedCategories.size).toBe(0);
+  });
+});
+
+describe("deriveEntitlements z reviewerUnlock", () => {
+  it("reviewerUnlock = true bez zakupów => PRO i wszystkie kategorie premium", () => {
+    const e = deriveEntitlements([], { reviewerUnlock: true });
+    expect(e.hasPro).toBe(true);
+    expect([...e.ownedCategories].sort()).toEqual([...PREMIUM_CATEGORIES].sort());
+  });
+
+  it("reviewerUnlock = false zachowuje się jak bez opcji", () => {
+    const e = deriveEntitlements(["com.butelka.game.party"], { reviewerUnlock: false });
+    expect(e.hasPro).toBe(false);
+    expect([...e.ownedCategories]).toEqual(["party"]);
+  });
+
+  it("reviewerUnlock odblokowuje każdą kategorię premium w isCategoryUnlocked", () => {
+    const e = deriveEntitlements([], { reviewerUnlock: true });
+    for (const cat of PREMIUM_CATEGORIES) {
+      expect(isCategoryUnlocked(cat, e)).toBe(true);
+    }
+  });
+
+  it("nie mutuje wejściowej listy", () => {
+    const ids = Object.freeze(["com.butelka.game.party"]);
+    expect(() => deriveEntitlements(ids, { reviewerUnlock: true })).not.toThrow();
+    expect(ids).toEqual(["com.butelka.game.party"]);
   });
 });
 

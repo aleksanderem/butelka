@@ -1,8 +1,17 @@
 import { useIAP } from "expo-iap";
-import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { deriveEntitlements, type Entitlements } from "@/iap/entitlements";
 import { ALL_PRODUCT_IDS } from "@/iap/products";
+import { isReviewerCode, loadReviewerUnlock, saveReviewerUnlock } from "@/iap/reviewer-unlock";
 
 interface IapApi {
   ready: boolean;
@@ -11,12 +20,26 @@ interface IapApi {
   priceFor: (productId: string) => string | null;
   purchase: (productId: string) => void;
   restore: () => void;
+  /** Sprawdza kod; przy poprawnym zapisuje flagę i od razu odblokowuje. */
+  redeemReviewerCode: (code: string) => Promise<boolean>;
 }
 
 const IapContext = createContext<IapApi | null>(null);
 
 /** Wywołuje useIAP TYLKO tu (globalne listenery). Wystawia entitlementy + akcje całej apce. */
 export function IapProvider({ children }: { children: ReactNode }) {
+  const [reviewerUnlock, setReviewerUnlock] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void loadReviewerUnlock().then((v) => {
+      if (alive && v) setReviewerUnlock(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const {
     connected,
     products,
@@ -45,8 +68,12 @@ export function IapProvider({ children }: { children: ReactNode }) {
   }, [connected, fetchProducts, getAvailablePurchases]);
 
   const entitlements = useMemo(
-    () => deriveEntitlements(availablePurchases.map((p) => p.productId)),
-    [availablePurchases]
+    () =>
+      deriveEntitlements(
+        availablePurchases.map((p) => p.productId),
+        { reviewerUnlock }
+      ),
+    [availablePurchases, reviewerUnlock]
   );
 
   const priceFor = useCallback(
@@ -68,9 +95,20 @@ export function IapProvider({ children }: { children: ReactNode }) {
     void restorePurchases().then(() => getAvailablePurchases());
   }, [restorePurchases, getAvailablePurchases]);
 
+  const redeemReviewerCode = useCallback(async (code: string): Promise<boolean> => {
+    if (!isReviewerCode(code)) return false;
+    setReviewerUnlock(true);
+    try {
+      await saveReviewerUnlock();
+    } catch {
+      // Zapis nieudany — odblokowanie działa do końca sesji.
+    }
+    return true;
+  }, []);
+
   const value = useMemo<IapApi>(
-    () => ({ ready: connected, entitlements, priceFor, purchase, restore }),
-    [connected, entitlements, priceFor, purchase, restore]
+    () => ({ ready: connected, entitlements, priceFor, purchase, restore, redeemReviewerCode }),
+    [connected, entitlements, priceFor, purchase, restore, redeemReviewerCode]
   );
 
   return <IapContext.Provider value={value}>{children}</IapContext.Provider>;

@@ -12,10 +12,18 @@ export interface Entitlements {
   ownedCategories: ReadonlySet<PremiumCategory>;
 }
 
+export interface EntitlementOptions {
+  /** Odblokowanie kodem recenzenta — działa jak zakup PRO. */
+  reviewerUnlock?: boolean;
+}
+
 /** Z listy posiadanych product ID (z StoreKitu) wylicza, co jest odblokowane. */
-export function deriveEntitlements(ownedProductIds: readonly string[]): Entitlements {
+export function deriveEntitlements(
+  ownedProductIds: readonly string[],
+  options: EntitlementOptions = {}
+): Entitlements {
   const owned = new Set(ownedProductIds);
-  const hasPro = owned.has(PRO_PRODUCT_ID);
+  const hasPro = options.reviewerUnlock === true || owned.has(PRO_PRODUCT_ID);
   const ownedCategories = new Set<PremiumCategory>();
   for (const cat of PREMIUM_CATEGORIES) {
     if (hasPro || owned.has(CATEGORY_PRODUCT_ID[cat])) {

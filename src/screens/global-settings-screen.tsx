@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Input } from "heroui-native";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { ColorDot } from "@/components/color-dot";
@@ -15,6 +15,8 @@ import { colorOrder } from "@/game/data";
 import type { GameApi } from "@/game/use-game";
 import { isCategoryUnlocked } from "@/iap/entitlements";
 import { CATEGORY_PRODUCT_ID, isPremiumCategory, type PremiumCategory } from "@/iap/products";
+import { ReviewerCodeModal } from "@/iap/reviewer-code-modal";
+import { INITIAL_TAP_STATE, registerTap } from "@/iap/reviewer-unlock";
 import { useIap } from "@/iap/use-iap";
 import { neon, playerPalette } from "@/theme/colors";
 
@@ -29,6 +31,14 @@ const TABS = (): { id: TabId; icon: keyof typeof Ionicons.glyphMap; label: strin
 /** Globalne ustawienia (urządzeniowe): domyślny profil + domyślny dobór treści dla nowych pokoi. */
 export function GlobalSettingsScreen({ game }: { game: GameApi }) {
   const [tab, setTab] = useState<TabId>("profile");
+  const [codeOpen, setCodeOpen] = useState(false);
+  const taps = useRef(INITIAL_TAP_STATE);
+
+  const onTitlePress = (): void => {
+    const r = registerTap(taps.current, Date.now());
+    taps.current = r.state;
+    if (r.triggered) setCodeOpen(true);
+  };
 
   return (
     <View className="flex-1 gap-4 px-5 pt-4">
@@ -42,9 +52,11 @@ export function GlobalSettingsScreen({ game }: { game: GameApi }) {
         >
           <Ionicons color={neon.white} name="arrow-back" size={22} />
         </Pressable>
-        <Text className="text-xl font-extrabold text-foreground">
-          {t("globalSettingsScreen.title")}
-        </Text>
+        <Pressable accessible={false} onPress={onTitlePress}>
+          <Text className="text-xl font-extrabold text-foreground">
+            {t("globalSettingsScreen.title")}
+          </Text>
+        </Pressable>
       </View>
 
       <View className="flex-row gap-2">
@@ -89,6 +101,8 @@ export function GlobalSettingsScreen({ game }: { game: GameApi }) {
       >
         {tab === "profile" ? <ProfileTab game={game} /> : <ContentDefaultsTab game={game} />}
       </ScrollView>
+
+      <ReviewerCodeModal onClose={() => setCodeOpen(false)} visible={codeOpen} />
     </View>
   );
 }
