@@ -38,6 +38,15 @@ Zbierz ekipę i odpal Butelkę. Reszta zrobi się sama.
 - E-mail kontaktowy: aleksander@kolaboit.pl
 - Polityka prywatności: https://butelka-legal.aleksander-kolabogroup.workers.dev/privacy
 
+## 1b. Store listing (EN — en-US, tłumaczenie; wgrane 2026-12-02)
+
+Grafiki: te same co PL (Play bierze grafiki z języka domyślnego).
+
+- App name (≤30): `Butelka: Truth or Dare` (22 zn.)
+- Short description (≤80): `Truth or dare for house parties — create a room, share the code, play together.` (79 zn.)
+- Full description: tekst „Description” z `store/app-store-connect.md` (sekcja 2, EN) + ostatnia linia:
+  `Gather your crew and fire up Butelka. The rest takes care of itself.` (863 zn.)
+
 ## 2. Grafiki (wymogi Play)
 
 - Ikona: 512×512 PNG (mam `assets/images/icon.png` — przeskaluję do 512).
