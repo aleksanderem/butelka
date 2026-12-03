@@ -35,7 +35,7 @@ Zbierz ekipę i odpal Butelkę. Reszta zrobi się sama.
 ```
 
 - Kategoria: Gry → Casual (alt. Card/Trivia). Tagi: prawda, wyzwanie, impreza, domówka, gra towarzyska, dla par, party.
-- E-mail kontaktowy: aleksander@kolaboit.pl
+- E-mail kontaktowy: a@85.pl
 - Polityka prywatności: https://butelka-legal.aleksander-kolabogroup.workers.dev/privacy
 
 ## 1b. Store listing (EN — en-US, tłumaczenie; wgrane 2026-12-02)

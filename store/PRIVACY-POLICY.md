@@ -4,7 +4,7 @@ _Ostatnia aktualizacja: 2026-06-15_
 
 Butelka („Aplikacja") to towarzyska gra w prawdę albo wyzwanie. Niniejsza polityka opisuje,
 jakie dane Aplikacja przetwarza i w jakim celu. Administratorem danych jest twórca Aplikacji
-(kontakt: aleksander@kolaboit.pl — do podmiany na adres docelowy).
+(kontakt: a@85.pl).
 
 ## Krótko
 Aplikacja nie wymaga konta, nie zbiera adresu e-mail, nie wyświetla reklam i nie korzysta z
@@ -41,10 +41,10 @@ kierowana do dzieci i świadomie nie zbiera ich danych.
 Masz prawo dostępu do danych i ich usunięcia. Ponieważ nie prowadzimy kont, najprostszą formą
 usunięcia danych jest zaprzestanie korzystania (dane pokoju i tak są usuwane po jego zakończeniu)
 oraz wyczyszczenie danych Aplikacji na urządzeniu. W sprawach dotyczących danych pisz na:
-aleksander@kolaboit.pl.
+a@85.pl.
 
 ## Zmiany
 Politykę możemy aktualizować. Istotne zmiany ogłosimy w Aplikacji lub na tej stronie.
 
 ## Kontakt
-aleksander@kolaboit.pl
+a@85.pl
