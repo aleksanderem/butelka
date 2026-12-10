@@ -1,0 +1,15 @@
+{
+  "platform": "android",
+  "build": 6,
+  "version": "1.1.0",
+  "notesPl": [
+    "Błędny kod pokoju widać od razu po „Dołącz”, zanim stworzysz postać",
+    "Wyłączenie wszystkich kategorii nie włącza już po cichu najmocniejszych kart",
+    "Pokój podpowiada, gdzie włączyć kategorie, gdy nie ma z czego losować"
+  ],
+  "notesEn": [
+    "A wrong room code shows up right after “Join”, before you create a character",
+    "Turning every category off no longer quietly switches on the strongest cards",
+    "The room shows where to turn categories on when there is nothing to draw from"
+  ]
+}

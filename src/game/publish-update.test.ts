@@ -305,18 +305,19 @@ describe("publish", () => {
   });
 });
 
-describe("store/updates/android-5.json", () => {
-  const path = fileURLToPath(new URL("../../store/updates/android-5.json", import.meta.url));
+describe.each([5, 6])("store/updates/android-%i.json", (build) => {
+  const path = fileURLToPath(new URL(`../../store/updates/android-${build}.json`, import.meta.url));
 
-  it("przechodzi sprawdzenie skryptu i daje w grze 5 poprawek w obu językach", () => {
+  it("przechodzi sprawdzenie skryptu i daje w grze wszystkie poprawki w obu językach", () => {
     const data = validateUpdate(JSON.parse(readFileSync(path, "utf8")));
-    expect(data).toMatchObject({ platform: "android", build: 5, version: "1.1.0" });
+    expect(data).toMatchObject({ platform: "android", build, version: "1.1.0" });
     const parsed = parseUpdate({
       ...data,
       notesPl: data.notesPl.join("\n"),
       notesEn: data.notesEn.join("\n"),
     });
-    expect(parsed?.notesPl).toHaveLength(5);
-    expect(parsed?.notesEn).toHaveLength(5);
+    expect(parsed?.notesPl).toHaveLength(data.notesPl.length);
+    expect(parsed?.notesEn).toHaveLength(data.notesEn.length);
+    expect(data.notesPl.length).toBe(data.notesEn.length);
   });
 });
