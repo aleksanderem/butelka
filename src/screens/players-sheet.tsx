@@ -1,16 +1,25 @@
 import { Ionicons } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
 import { Dialog } from "heroui-native";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
+import { GlassBlur, useBlurMode, type BlurTargetRef } from "@/components/glass-blur";
 import { NeonButton } from "@/components/neon-button";
 import { AvatarVisual } from "@/components/player-avatar";
 import { t } from "@/game/ui-strings";
 import type { Player } from "@/game/types";
 import type { GameApi } from "@/game/use-game";
-import { neon } from "@/theme/colors";
+import { androidSolid, dialogBackdrop, neon } from "@/theme/colors";
 
-export function PlayersSheet({ game }: { game: GameApi }) {
+export function PlayersSheet({
+  game,
+  blurTarget,
+}: {
+  game: GameApi;
+  /** Cel rozmycia (Android). Prop, bo okno jest w portalu i kontekst tu nie dochodzi. */
+  blurTarget?: BlurTargetRef;
+}) {
+  const blurMode = useBlurMode(blurTarget);
+
   return (
     <Dialog isOpen={game.playersOpen} onOpenChange={game.setPlayersOpen}>
       {/* disableFullWindowOverlay: na iOS render w glownym oknie, nie w osobnym (RNScreens
@@ -26,12 +35,21 @@ export function PlayersSheet({ game }: { game: GameApi }) {
           }}
         >
           {/* Frosted glass: mocniejsze rozmycie + lżejsza tafla, by blur był wyraźnie widoczny. */}
-          <BlurView
+          <GlassBlur
+            fallbackColor={androidSolid.sheet}
             intensity={55}
             pointerEvents="none"
             style={StyleSheet.absoluteFill}
+            target={blurTarget}
             tint="dark"
           />
+          {/* Android: cel rozmycia to pokój BEZ Dialog.Overlay, więc jego przyciemnienie dokładamy. */}
+          {blurMode === "target" ? (
+            <View
+              pointerEvents="none"
+              style={[StyleSheet.absoluteFill, { backgroundColor: dialogBackdrop }]}
+            />
+          ) : null}
           <View
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(6,4,14,0.12)" }]}

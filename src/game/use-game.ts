@@ -3,6 +3,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { avatarOrder } from "@/game/avatars";
 import { ensureContent } from "@/game/content-client";
+import {
+  cancelAttempt,
+  finishAttempt,
+  IDLE_ENTER_STATE,
+  isCurrentAttempt,
+  startAttempt,
+} from "@/game/enter-attempt";
+import { errorMessageKey } from "@/game/error-message";
 import { initLang, setLang as applyLang, type Lang } from "@/game/language";
 import { setSoundsEnabled as applySoundsEnabled } from "@/lib/sounds";
 import { t } from "@/game/ui-strings";
@@ -26,8 +34,9 @@ import {
 import { colorOrder, defaultSettings, makeRoomCode } from "@/game/data";
 import * as roomApi from "@/game/room-api";
 import { SPIN_MS } from "@/game/room-api";
-import type { PlayerDoc, RoomDoc, VoteDoc } from "@/game/room-api";
+import type { EnterRoomParams, PlayerDoc, RoomDoc, VoteDoc } from "@/game/room-api";
 import { parseHistory } from "@/game/round-history";
+import { withTimeout } from "@/game/with-timeout";
 import type {
   ApprovalState,
   AvatarId,
@@ -45,16 +54,10 @@ export type Stage = "entry" | "profile" | "room";
 const SPIN_TICK_MS = 110;
 /** Odliczanie przed automatycznym losowaniem (gdy włączony auto-start). */
 const AUTO_START_MS = 2500;
+/** Ile najdłużej czekamy na wejście do pokoju, zanim pokażemy brak internetu. */
+const ENTER_ROOM_TIMEOUT_MS = 12000;
 /** Ukryty kod w polu „numer pokoju”, który przełącza tryb testowy (funkcje deweloperskie). */
 const TEST_MODE_CODE = "100704";
-
-/** Bezpiecznie wyłuskuje czytelny komunikat z błędu do pokazania w toaście. */
-function getErrorMessage(error: unknown): string {
-  if (error instanceof Error && error.message) {
-    return error.message;
-  }
-  return t("useGame.genericError");
-}
 
 function botClientId(): string {
   return `bot_${Math.random().toString(36).slice(2, 9)}`;
@@ -451,6 +454,49 @@ export function useGame() {
     [settings]
   );
 
+  // Wchodzenie do pokoju: ref działa od razu (blokuje drugie stuknięcie), stan odświeża przycisk.
+  const enterStateRef = useRef(IDLE_ENTER_STATE);
+  const [isEntering, setIsEntering] = useState(false);
+
+  /** Gracz zrezygnował z wchodzenia — spóźniony wynik trwającej próby zostanie zignorowany. */
+  const cancelEntering = useCallback(() => {
+    enterStateRef.current = cancelAttempt(enterStateRef.current);
+    setIsEntering(false);
+  }, []);
+
+  /** Wchodzi do pokoju z limitem czasu. true = udało się i gracz w międzyczasie nie zrezygnował. */
+  const tryEnterRoom = useCallback(
+    async (params: EnterRoomParams, failedLabel: string): Promise<boolean> => {
+      const started = startAttempt(enterStateRef.current);
+      if (!started) {
+        return false;
+      }
+      enterStateRef.current = started;
+      setIsEntering(true);
+      const isCurrent = () => isCurrentAttempt(enterStateRef.current, started.attempt);
+      try {
+        await withTimeout(roomApi.enterRoom(params), ENTER_ROOM_TIMEOUT_MS);
+        return isCurrent();
+      } catch (error) {
+        if (isCurrent()) {
+          toast.show({
+            variant: "danger",
+            label: failedLabel,
+            description: t(errorMessageKey(error)),
+          });
+        }
+        return false;
+      } finally {
+        // Stara próba nie może zgasić nowej.
+        enterStateRef.current = finishAttempt(enterStateRef.current, started.attempt);
+        if (isCurrent()) {
+          setIsEntering(false);
+        }
+      }
+    },
+    [toast]
+  );
+
   /** Auto-wypełnia onboarding domyślnym profilem z globalnych ustawień (jeśli ustawiony). */
   const seedProfileFromGlobals = useCallback(() => {
     if (globalSettings.name) setPlayerName(globalSettings.name);
@@ -461,12 +507,13 @@ export function useGame() {
   const createRoom = useCallback(() => {
     // Kod generujemy lokalnie — przejście do onboardingu jest natychmiastowe,
     // a pokój powstaje w backendzie dopiero przy wejściu do gry (completeProfile).
+    cancelEntering(); // ewentualny powrót do sesji w toku przestaje obowiązywać
     setRoomCode(makeRoomCode());
     setRoomTab("create");
     setNewRoomSingleDevice(false);
     seedProfileFromGlobals();
     setStage("profile");
-  }, [seedProfileFromGlobals]);
+  }, [cancelEntering, seedProfileFromGlobals]);
 
   const joinRoom = useCallback(() => {
     // Ukryty przełącznik trybu testowego — kod „100704” nie dołącza do pokoju, tylko przełącza tryb.
@@ -491,18 +538,19 @@ export function useGame() {
     if (normalizedJoinCode.length < 6) {
       return;
     }
+    cancelEntering(); // jak w createRoom
     setRoomCode(normalizedJoinCode);
     setRoomTab("join");
     seedProfileFromGlobals();
     setStage("profile");
-  }, [globalSettings.testMode, normalizedJoinCode, seedProfileFromGlobals, toast]);
+  }, [cancelEntering, globalSettings.testMode, normalizedJoinCode, seedProfileFromGlobals, toast]);
 
   const completeProfile = useCallback(async () => {
     if (!canEnterRoom || !clientId || !roomCode) {
       return;
     }
-    try {
-      await roomApi.enterRoom({
+    const entered = await tryEnterRoom(
+      {
         code: roomCode,
         asHost: roomTab === "create",
         clientId,
@@ -512,14 +560,11 @@ export function useGame() {
         // Przy zakładaniu pokoju startujemy z globalnego domyślnego doboru treści.
         contentSelection: serializeSelection(globalSettings.contentSelection),
         singleDevice: newRoomSingleDevice,
-      });
-    } catch (error) {
+      },
+      roomTab === "create" ? t("useGame.createRoomFailed") : t("useGame.joinFailed")
+    );
+    if (!entered) {
       // Najczęściej: dołączanie do nieistniejącego pokoju. Zostajemy na onboardingu.
-      toast.show({
-        variant: "danger",
-        label: roomTab === "create" ? t("useGame.createRoomFailed") : t("useGame.joinFailed"),
-        description: getErrorMessage(error),
-      });
       return;
     }
     setRoomDoc(undefined);
@@ -536,16 +581,18 @@ export function useGame() {
     normalizedName,
     roomCode,
     roomTab,
-    toast,
+    tryEnterRoom,
   ]);
 
   const leaveRoom = useCallback(() => {
     // Zamknij dialog i wróć NATYCHMIAST (synchronicznie) — usunięcie gracza leci w tle.
     // Sesję zapamiętujemy, żeby można było dołączyć ponownie z ekranu głównego.
+    cancelEntering();
     setConfirmLeaveOpen(false);
     setPlayersOpen(false);
     setSettingsOpen(false);
-    if (roomCode && clientId) {
+    // Tylko z pokoju: na etapie profilu gracz jeszcze nie wszedł, więc nie ma do czego wracać.
+    if (stage === "room" && roomCode && clientId) {
       setLastSession({ code: roomCode, name: playerName, avatarId, colorId });
       void roomApi.leaveRoom(roomCode, clientId).catch(ignoreNetworkError);
     }
@@ -557,7 +604,7 @@ export function useGame() {
     setRoomDoc(undefined);
     setPlayerDocs([]);
     setVoteDocs([]);
-  }, [avatarId, clientId, colorId, playerName, roomCode]);
+  }, [avatarId, cancelEntering, clientId, colorId, playerName, roomCode, stage]);
 
   /** Powrót do ekranu głównego BEZ wychodzenia (sesja zostaje aktywna) — strzałka „wstecz". */
   const requestLeave = useCallback(() => {
@@ -568,7 +615,7 @@ export function useGame() {
 
   /** Ponowne dołączenie do ostatniej sesji (z ekranu głównego). */
   const rejoinSession = useCallback(async () => {
-    if (!lastSession || !clientId) {
+    if (!lastSession || !clientId || enterStateRef.current.entering) {
       return;
     }
     const session = lastSession;
@@ -576,21 +623,18 @@ export function useGame() {
     setAvatarId(session.avatarId);
     setColorId(session.colorId);
     setRoomCode(session.code);
-    try {
-      await roomApi.enterRoom({
+    const entered = await tryEnterRoom(
+      {
         code: session.code,
         asHost: true,
         clientId,
         name: session.name,
         avatarId: session.avatarId,
         colorId: session.colorId,
-      });
-    } catch (error) {
-      toast.show({
-        variant: "danger",
-        label: t("useGame.rejoinFailed"),
-        description: getErrorMessage(error),
-      });
+      },
+      t("useGame.rejoinFailed")
+    );
+    if (!entered) {
       return;
     }
     setRoomDoc(undefined);
@@ -598,7 +642,7 @@ export function useGame() {
     setVoteDocs([]);
     setLastSession(null);
     setStage("room");
-  }, [clientId, lastSession, toast]);
+  }, [clientId, lastSession, tryEnterRoom]);
 
   const dismissSession = useCallback(() => setLastSession(null), []);
 
@@ -888,6 +932,7 @@ export function useGame() {
     approval,
     approvalCount,
     canEnterRoom,
+    isEntering,
     canSpin,
     normalizedName,
     normalizedJoinCode,

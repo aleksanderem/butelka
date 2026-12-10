@@ -1,11 +1,14 @@
 import { BlurView } from "expo-blur";
-import { StyleSheet, Text, View } from "react-native";
+import type { ReactNode } from "react";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Defs, Polygon, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import { AvatarVisual } from "@/components/player-avatar";
+import { cardFilterRadius, darkTintColor, resolveCardBlurMode } from "@/game/blur-mode";
 import type { AvatarId } from "@/game/types";
 import { neon, type PlayerColorId } from "@/theme/colors";
 import { fonts } from "@/theme/fonts";
+import { glowStyle } from "@/theme/glow";
 
 const W = 160;
 const H = 220;
@@ -43,6 +46,50 @@ const SPARKLES = [
   { x: 44, y: 184, r: 1 },
 ];
 
+const CARD_RADIUS = 24;
+
+/** Android rysuje poświatę wg borderRadius tego samego widoku; iOS bierze kształt z zawartości. */
+const GLOW_SHAPE = Platform.OS === "android" ? { borderRadius: CARD_RADIUS } : null;
+
+const BLUR_MODE = resolveCardBlurMode({ os: Platform.OS, version: Platform.Version });
+
+/** Treść karty; na Androidzie 12+ w wrapperze z filtrem rozmycia (BlurView nie rozmyje własnej karty). */
+function CardContent({ blur, children }: { blur: number; children: ReactNode }) {
+  if (BLUR_MODE !== "filter") {
+    return <>{children}</>;
+  }
+  return (
+    <View
+      style={[
+        StyleSheet.absoluteFill,
+        blur > 0 ? { filter: [{ blur: cardFilterRadius(blur) }] } : null,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** Warstwa głębi nad treścią: iOS/web rozmywa i przyciemnia, Android tylko przyciemnia. */
+function CardBlurLayer({ intensity }: { intensity: number }) {
+  if (BLUR_MODE === "native") {
+    return (
+      <BlurView
+        intensity={intensity}
+        pointerEvents="none"
+        style={StyleSheet.absoluteFill}
+        tint="dark"
+      />
+    );
+  }
+  return (
+    <View
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, { backgroundColor: darkTintColor(intensity) }]}
+    />
+  );
+}
+
 /** Duża neonowa karta „Ty" z sunburstem (krąży wśród graczy / wachlarz w lobby). */
 export function GameCard({
   label,
@@ -66,97 +113,97 @@ export function GameCard({
   const hasAvatar = avatarId !== undefined && colorId !== undefined;
   return (
     <View
-      style={{
-        elevation: 14,
-        shadowColor: neon.purpleBright,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: spinning ? 1 : 0.8,
-        shadowRadius: spinning ? 34 : 26,
-      }}
+      style={[
+        GLOW_SHAPE,
+        glowStyle({
+          color: neon.purpleBright,
+          elevation: 14,
+          offsetY: 0,
+          opacity: spinning ? 1 : 0.8,
+          radius: spinning ? 34 : 26,
+        }),
+      ]}
     >
       <View
         style={{
+          // Filtr wygasza brzegi rozmytej treści do przezroczystości — tło karty je domyka.
+          backgroundColor: BLUR_MODE === "filter" && blur > 0 ? neon.purpleDeep : undefined,
           borderColor: "rgba(196,160,255,0.9)",
-          borderRadius: 24,
+          borderRadius: CARD_RADIUS,
           borderWidth: 2,
           height: H,
           overflow: "hidden",
           width: W,
         }}
       >
-        <Svg height={H} width={W}>
-          <Defs>
-            <RadialGradient id="card-center" cx="50%" cy="50%" fx="50%" fy="50%" r="55%">
-              <Stop offset="0%" stopColor={neon.purpleDeepest} stopOpacity={1} />
-              <Stop offset="100%" stopColor={neon.purpleDeepest} stopOpacity={0} />
-            </RadialGradient>
-            <RadialGradient id="card-edge" cx="50%" cy="50%" fx="50%" fy="50%" r="78%">
-              <Stop offset="55%" stopColor={neon.purpleBright} stopOpacity={0} />
-              <Stop offset="100%" stopColor={neon.purpleBright} stopOpacity={0.4} />
-            </RadialGradient>
-          </Defs>
+        <CardContent blur={blur}>
+          <Svg height={H} width={W}>
+            <Defs>
+              <RadialGradient id="card-center" cx="50%" cy="50%" fx="50%" fy="50%" r="55%">
+                <Stop offset="0%" stopColor={neon.purpleDeepest} stopOpacity={1} />
+                <Stop offset="100%" stopColor={neon.purpleDeepest} stopOpacity={0} />
+              </RadialGradient>
+              <RadialGradient id="card-edge" cx="50%" cy="50%" fx="50%" fy="50%" r="78%">
+                <Stop offset="55%" stopColor={neon.purpleBright} stopOpacity={0} />
+                <Stop offset="100%" stopColor={neon.purpleBright} stopOpacity={0.4} />
+              </RadialGradient>
+            </Defs>
 
-          <Rect fill={neon.purpleDeep} height={H} width={W} />
-          {RAYS.map((points) => (
-            <Polygon fill={neon.purpleBright} fillOpacity={0.5} key={points} points={points} />
-          ))}
-          <Rect fill="url(#card-edge)" height={H} width={W} />
-          <Rect fill="url(#card-center)" height={H} width={W} />
-          {SPARKLES.map((s) => (
-            <Circle
-              cx={s.x}
-              cy={s.y}
-              fill="#EDE0FF"
-              fillOpacity={0.85}
-              key={`${s.x}-${s.y}`}
-              r={s.r}
-            />
-          ))}
-        </Svg>
+            <Rect fill={neon.purpleDeep} height={H} width={W} />
+            {RAYS.map((points) => (
+              <Polygon fill={neon.purpleBright} fillOpacity={0.5} key={points} points={points} />
+            ))}
+            <Rect fill="url(#card-edge)" height={H} width={W} />
+            <Rect fill="url(#card-center)" height={H} width={W} />
+            {SPARKLES.map((s) => (
+              <Circle
+                cx={s.x}
+                cy={s.y}
+                fill="#EDE0FF"
+                fillOpacity={0.85}
+                key={`${s.x}-${s.y}`}
+                r={s.r}
+              />
+            ))}
+          </Svg>
 
-        <View
-          className="items-center justify-center"
-          style={[StyleSheet.absoluteFill, { gap: 12, paddingHorizontal: 10 }]}
-        >
-          {hasAvatar ? (
-            <AvatarVisual
-              animate={animate}
-              avatarId={avatarId}
-              backgroundColor={neon.purpleDeepest}
-              colorId={colorId}
-              size="lg"
-            />
-          ) : null}
-          {label ? (
-            <Text
-              adjustsFontSizeToFit
-              numberOfLines={1}
-              style={{
-                color: "#FFFFFF",
-                fontFamily: fonts.extrabold,
-                fontSize: hasAvatar ? 24 : 52,
-                letterSpacing: 0.5,
-                maxWidth: W - 24,
-                textAlign: "center",
-                textShadowColor: "rgba(0,0,0,0.35)",
-                textShadowOffset: { width: 0, height: 2 },
-                textShadowRadius: 8,
-              }}
-            >
-              {label}
-            </Text>
-          ) : null}
-        </View>
+          <View
+            className="items-center justify-center"
+            style={[StyleSheet.absoluteFill, { gap: 12, paddingHorizontal: 10 }]}
+          >
+            {hasAvatar ? (
+              <AvatarVisual
+                animate={animate}
+                avatarId={avatarId}
+                backgroundColor={neon.purpleDeepest}
+                colorId={colorId}
+                size="lg"
+              />
+            ) : null}
+            {label ? (
+              <Text
+                adjustsFontSizeToFit
+                numberOfLines={1}
+                style={{
+                  color: "#FFFFFF",
+                  fontFamily: fonts.extrabold,
+                  fontSize: hasAvatar ? 24 : 52,
+                  letterSpacing: 0.5,
+                  maxWidth: W - 24,
+                  textAlign: "center",
+                  textShadowColor: "rgba(0,0,0,0.35)",
+                  textShadowOffset: { width: 0, height: 2 },
+                  textShadowRadius: 8,
+                }}
+              >
+                {label}
+              </Text>
+            ) : null}
+          </View>
+        </CardContent>
 
-        {/* Głębia wachlarza: blur rozmywa własną zawartość karty (jest pod nim), dim przyciemnia. */}
-        {blur > 0 ? (
-          <BlurView
-            intensity={blur}
-            pointerEvents="none"
-            style={StyleSheet.absoluteFill}
-            tint="dark"
-          />
-        ) : null}
+        {/* Głębia wachlarza: blur dotyczy własnej zawartości karty, dim przyciemnia. */}
+        {blur > 0 ? <CardBlurLayer intensity={blur} /> : null}
         {dim > 0 ? (
           <View
             pointerEvents="none"

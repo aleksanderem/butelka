@@ -1,18 +1,18 @@
 {
-  "session_id": "S0003",
-  "started_at": "2026-06-15T05:25:00Z",
-  "last_updated": "2026-06-15T06:40:00Z",
+  "session_id": "S0004",
+  "started_at": "2026-06-22T16:00:00Z",
+  "last_updated": "2026-06-22T18:05:00Z",
   "status": "active",
-  "focus": "Animowane assety (higgsfield) + dzwieki UI (mirelo) wpiete przez expo-video/expo-audio; frosted glass na ekranie glownym.",
+  "focus": "Rozbudowa kategorii kart couple_explicit_domination (swiat couple_hot) do ~100 kart.",
   "tasks_snapshot": {
-    "total": 22,
+    "total": 24,
     "not_started": 0,
-    "in_progress": 1,
-    "passing": 21,
+    "in_progress": 0,
+    "passing": 23,
     "failing": 0,
     "blocked": 0
   },
-  "active_task_ids": [22],
+  "active_task_ids": [24],
   "blockers": [],
-  "notes": "WIDEO (build 5, w TestFlight): intro-card splash, bg-loop tlo, reveal-bottle losowanie (expo-video). KLUCZOWY FIX: klipy higgsfield mialy moov na koncu -> remux ffmpeg +faststart, inaczej AVPlayer nie gra po http w dev. DZWIEKI (build 6, w trakcie): 5 SFX mirelo (tap/spin/reveal/success/error) -> m4a (trim+loudnorm), src/lib/sounds.ts (expo-audio, glosnosc per-dzwiek, flaga on/off). Wpiete: tap=NeonButton+Utworz+stopka, spin=start losowania, reveal=wskazanie szczesliwca, success=wejscie do pokoju. Przelacznik 'Efekty dzwiekowe' w Ustawieniach->Profil (GlobalSettings.sound, persystencja). FROSTED GLASS: BlurView+tint nad bg-loop na StartScreen (zweryfikowane). UWAGA gen audio: mirelo z promptami 'soft/light/gentle' daje niemal cisze (-50..-65dB) -> uzywac mocnych promptow; CLI rownolegle (4 naraz) nie zwraca URL -> generowac przez MCP (job pending) i odpytac CLI 'generate get <id>'. Commity c540a10 (wideo) + b4a4988 (audio+frost). expo-audio ~56.0.12. Zweryfikowane w sym: apka wstaje z ExpoAudio bez redboxa, frosted glass dziala. NIEZWERYFIKOWANE w sym: odsluch SFX + render przelacznika (uzytkownik potwierdzi na urzadzeniu). Build 6 (build number 6, v1.0.0) wgrany do App Store Connect, przetwarzany przez Apple. Builds 5 (wideo) i 6 (audio+frost) oba w TestFlight. DO ZROBIENIA PRZEZ UZYTKOWNIKA: zrotowac APPWRITE_API_KEY; potwierdzic na urzadzeniu odsluch SFX + render przelacznika dzwiekow."
+  "notes": "S0004 (content). Zadanie #24: dogenerowac karty do kategorii couple_explicit_domination. Istniejacych (verified): 29 kart, cardType dare/choice, intensity 4-5, dominacja/uleglosc dla par, consent-forward (slowo bezpieczenstwa, na tak, stop). Wygenerowano 72 NOWE karty pokrywajace luki: obroza/smycz, liczenie/odliczanie, deprywacja zmyslow (lod/dotyk), protokol pozycji, regula kontaktu wzrokowego, kontrola dzwiekow/oddechu, ciagniecie za wlosy, klaps za zgoda, worship/sluzenie, degradacja vs pochwala, edging/odmowa, brat/kara, wiazanie do ramy lozka, rozbieranie doma. Zapisane do /Users/alex/projects/butelka-admin/backups/new/couple_explicit_domination.json. JSON zwalidowany: 72 unikalne, dare 54 / choice 18 (kategoria NIE uzywa vote/truth), max 191 znakow, otwarcia zroznicowane (max 'Kaz' 12.5%). Razem z verified ~101 kart."
 }

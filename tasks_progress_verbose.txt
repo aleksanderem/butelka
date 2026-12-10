@@ -306,3 +306,47 @@ S0003. Korekty po review UI (przed build 7):
 - Fix paska statusu (commit 67c4c88): tlo StartScreen (VideoBackdrop+BlurView+tint) rozciagniete pod status bar i dolny inset (top:-insets.top, bottom:-insets.bottom) -> jednolity frosted-dark, koniec jasniejszej wstegi przy godzinie.
 - Zweryfikowane w symulatorze (Metro --clear; dev client build6 ma jeszcze ExpoAudio w binarce, ale JS go nie importuje -> bez redboxa).
 - BUILD 7: ODLOZONY na zyczenie uzytkownika — zbiera kolejne poprawki UI, build z calym pakietem naraz. tsc czysty na obu commitach.
+
+---
+
+=== SESSION S0004 START === 2026-06-22T16:00:00Z
+Focus: Rozbudowa kategorii kart couple_very_hot_questions (swiat couple_hot) do ~100 kart.
+Continuing from: S0003 (assety UI/dzwieki) — inny temat, sesja content jako nowa.
+
+S0004. Task #23 (content: couple_very_hot_questions):
+- Przeczytano verified: /Users/alex/projects/butelka-admin/backups/verified/couple_very_hot_questions.json
+- N = 25 istniejacych kart, wszystkie cardType=truth, intensity=3 (pytania erotyczne 18+, consent-forward, dosadne, "dokoncz zdanie"/wybor mieszane).
+- Tematy istniejace (zeby NIE parafrazowac): czego chcesz wiecej a boisz sie prosic, miejsca na ciele, edging/kontrola, fantazje przy masturbacji, slowa do ucha, niedoceniane akty, czule vs ostre, scenariusze hotel/lazienka/slow burn, natychmiastowe wyzwalacze, redesign seksu, blaganie vs branie, ulubione wspomnienie, dzwieki, miejsca poza sypialnia, opaska/kontakt wzrokowy, wiadomosc na powrot do domu, nienazwane zachcianki, slowa przed dotykiem, 10 minut jeden cel, oddech vs dotyk, ubranie, nieprobowane rzeczy, co ma trwac dluzej.
+- Wygenerowano 74 NOWE karty pokrywajace swieze katy: pierwszy raz/odkrycie, bondage i dynamika dominacja-uleglosc, oral/palce konkretnie, sextowanie w ciagu dnia, props/zabawki/przedmioty z domu, lustro/swiatlo vs calkowity mrok, role-play, slady/gryzienie, poranne budzenie, smak/zapach, kto dochodzi pierwszy/razem, komendy, wybor (forki), dokoncz zdanie, scenki "co bys zrobil gdybym".
+- cardType pozostaje truth, intensity 3 (kategoria to pytania — brak dare; zero vote, bo verified ich nie ma).
+- Zapis: /Users/alex/projects/butelka-admin/backups/new/couple_very_hot_questions.json (format {id, world, cards[]}).
+- Walidacja (python json): 74 karty, 74 unikalne, max dlugosc 127 znakow (limit 500 OK), wszystkie truth/intensity 3, otwarcia zroznicowane (najczestsze "co" 14/74 = ~19%, ponizej 25% capa). Pelne diakrytyki, naturalna polszczyzna, zero artefaktow/[nazw]/numerkow.
+- Razem verified (25) + new (74) = 99 kart ~ cel ~100. OK.
+- newCount = 74.
+
+=== SESSION S0004 HANDOFF === 2026-06-22T16:10:00Z
+Status: completed (dla tego zadania content)
+Current state: Plik nowych kart zapisany i zwalidowany. 74 nowe karty.
+Immediate next action: (opcjonalnie) import nowych kart do bazy 'content' w butelka-admin / merge do verified po przegladzie.
+Files modified: /Users/alex/projects/butelka-admin/backups/new/couple_very_hot_questions.json (utworzony)
+
+---
+
+S0004. Task #24 progress (couple_explicit_domination):
+- Read /Users/alex/projects/butelka-admin/backups/verified/couple_explicit_domination.json -> N=29 kart (cardType dare/choice, intensity 4-5, dominacja/uleglosc dla par, consent-forward).
+- Wygenerowano 72 NOWE karty (cel ~100, 100-29=71, dalem 72) do /Users/alex/projects/butelka-admin/backups/new/couple_explicit_domination.json.
+- Pokrycie luk wzgledem verified: obroza/smycz z paska, liczenie/odliczanie, deprywacja zmyslow (lod/palec/usta na slepo), protokol pozycji i klekania, regula kontaktu wzrokowego (patrz/spusc wzrok), kontrola dzwiekow i oddechu, ciagniecie za wlosy, klaps za zgoda, worship/zaslugiwanie komplementem, degradacja vs pochwala na glos, edging/odmowa do blagania, brat/kara za usmiech/odezwanie sie, wiazanie nadgarstkow do ramy lozka, rozbieranie doma, stopa na piersi (light), bioderka unieruchomione, nazewnictwo doma.
+- cardType TYLKO dare(54)/choice(18) — kategoria nie przewiduje vote/truth (zgodnie z regula).
+- Walidacja: JSON parsuje sie, 72 unikalne textPl, intensity wszystkie 4/5, max 191 znakow (limit 500 OK, 1-2 zdania), pelne diakrytyki, zero artefaktow/[nazw]/numerkow. Otwarcia: Kaz 9, Wybierz 7, Daj 6, Jako 5, Stan 5, Posadz 4 — max ~12.5% jednym czasownikiem.
+- Razem verified+new ~101 kart.
+- Status: passing.
+
+=== SESSION S0005 (content) === 2026-06-22T18:05:00Z
+Focus: Rozbudowa kategorii couple_after_dark (swiat couple_hot) do ~100 kart.
+S0005. Zadanie content (subagent):
+- Verified plik couple_after_dark mial 26 kart (N=26): mix dare/truth/choice, intensity 4, najbardziej dosadna kategoria couple_hot (pelna noc, sex, fantazje, dominacja/uleglosc, edging, bez slow).
+- Sprawdzono sasiednie kategorie zeby unikac overlapu: couple_hot_touch (int 2-3, dotyk/pocalunki), couple_very_hot_challenges (int 3 dares), couple_very_hot_questions (int 3 truth), couple_aftercare (int 1, po wszystkim).
+- Wygenerowano 74 NOWE karty (razem 100). Mix: dare 43, truth 21, choice 10 (zaden vote — to kategoria parowa 2-os, brak vote w istniejacych). intensity=4 jak istniejace.
+- Nowe katy/tematy: oral wprost, jazda/pozycje, smak, opaska na oczy, dirty-talk skrypt, wzajemna masturbacja/patrzenie, dzwieki/jeki, gryzienie/slady, temperature play (lod), lustro, prysznic/wanna, poranek po nocy, denial/edging warianty, nazywanie podczas, zapach, role rozkaz/blaganie, rece za plecy/przyciskanie, finish razem, kontrola tempa. Zero parafraz istniejacych.
+- Walidacja: VALID JSON, 74 unikalne, 0 overlapu z verified, max 151 znakow (<500), 0 artefaktow/nawiasow/etykiet, 0 mojibake, pelne diakrytyki. Otwarcia: 33 roznych, max verb "powiedz" 14.9% (<25%).
+- Zapisane: /Users/alex/projects/butelka-admin/backups/new/couple_after_dark.json

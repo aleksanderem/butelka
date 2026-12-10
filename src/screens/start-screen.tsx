@@ -1,13 +1,28 @@
 import { Ionicons } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
+import { BlurTargetView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import { InputOTP } from "heroui-native";
-import { useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import { useRef, useState } from "react";
+import {
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BrandLogo } from "@/components/brand-logo";
+import {
+  BlurTargetContext,
+  GlassBlur,
+  SUPPORTS_BLUR_TARGET,
+  type BlurTargetRef,
+} from "@/components/glass-blur";
 import { t } from "@/game/ui-strings";
 import { HeroDoodles } from "@/components/hero-doodles";
 import { NeonButton } from "@/components/neon-button";
@@ -17,6 +32,7 @@ import { VideoBackdrop } from "@/components/video-backdrop";
 import { hapticTap } from "@/lib/haptics";
 import type { GameApi } from "@/game/use-game";
 import { gradients, neon } from "@/theme/colors";
+import { glowStyle } from "@/theme/glow";
 
 /** Styl slotu OTP: domyślnie border w kolorze WYZWANIE, a aktywny (focus) dostaje neonowy glow. */
 function otpSlotStyle(isActive: boolean): ViewStyle {
@@ -24,11 +40,7 @@ function otpSlotStyle(isActive: boolean): ViewStyle {
     return {
       borderColor: neon.magenta,
       overflow: "visible",
-      shadowColor: neon.magenta,
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0.8,
-      shadowRadius: 10,
-      elevation: 8,
+      ...glowStyle({ color: neon.magenta, elevation: 8, offsetY: 0, opacity: 0.8, radius: 10 }),
     };
   }
   return { borderColor: "rgba(244,63,94,0.55)" };
@@ -69,7 +81,73 @@ const infoSlides = (): Record<InfoKind, OnboardingSlide[]> => ({
   ],
 });
 
+const BACKDROP_BLUR_SOURCE = require("../../assets/animated/bg-loop-blur.webp");
+
+/** Tło startu: iOS/web rozmywa film na żywo, Android gra gotową, rozmytą z góry animację. */
+function StartBackdrop({ target }: { target: BlurTargetRef }) {
+  if (Platform.OS === "android") {
+    return <AndroidBackdrop target={target} />;
+  }
+  return (
+    <>
+      <VideoBackdrop opacity={0.6} />
+      <GlassBlur
+        fallbackColor="transparent"
+        intensity={38}
+        pointerEvents="none"
+        style={StyleSheet.absoluteFill}
+        tint="dark"
+      />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,7,18,0.35)" }]} />
+    </>
+  );
+}
+
+/** Na Androidzie 12+ tło jest też celem rozmycia (`target`) dla szkła nad nim. */
+function AndroidBackdrop({ target }: { target: BlurTargetRef }) {
+  // Kolor jest osobnym View: na samym BlurTargetView nie trafia do rozmywanego obrazu.
+  const layers = (
+    <>
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: neon.bg }]} />
+      <Image
+        fadeDuration={0}
+        resizeMode="cover"
+        source={BACKDROP_BLUR_SOURCE}
+        style={[StyleSheet.absoluteFill, { height: "100%", width: "100%" }]}
+      />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,7,18,0.64)" }]} />
+    </>
+  );
+
+  // Dotyk i czytniki ekranu wyłączone na zwykłym View: BlurTargetView tego nie obsługuje.
+  return (
+    <View
+      importantForAccessibility="no-hide-descendants"
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+    >
+      {SUPPORTS_BLUR_TARGET ? (
+        <BlurTargetView ref={target} style={StyleSheet.absoluteFill}>
+          {layers}
+        </BlurTargetView>
+      ) : (
+        layers
+      )}
+    </View>
+  );
+}
+
 export function StartScreen({ game }: { game: GameApi }) {
+  const bgTarget = useRef<View>(null);
+
+  return (
+    <BlurTargetContext.Provider value={bgTarget}>
+      <StartScreenBody bgTarget={bgTarget} game={game} />
+    </BlurTargetContext.Provider>
+  );
+}
+
+function StartScreenBody({ game, bgTarget }: { game: GameApi; bgTarget: BlurTargetRef }) {
   const [info, setInfo] = useState<InfoKind | null>(null);
   const insets = useSafeAreaInsets();
   const cardK = Math.floor((game.contentBundle?.counts?.cards ?? 0) / 1000);
@@ -88,9 +166,7 @@ export function StartScreen({ game }: { game: GameApi }) {
           right: 0,
         }}
       >
-        <VideoBackdrop opacity={0.6} />
-        <BlurView intensity={38} pointerEvents="none" style={StyleSheet.absoluteFill} tint="dark" />
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,7,18,0.35)" }]} />
+        <StartBackdrop target={bgTarget} />
       </View>
       {/* KeyboardAvoidingView z react-native-keyboard-controller: automaticOffset sam
           wynosi aktywny input (OTP „Dołącz do pokoju") nad klawiaturę. Wzorzec jak w sudoku. */}
@@ -121,7 +197,8 @@ export function StartScreen({ game }: { game: GameApi }) {
                 className="overflow-hidden rounded-full"
                 style={{ borderColor: "rgba(255,255,255,0.16)", borderWidth: 1 }}
               >
-                <BlurView
+                <GlassBlur
+                  fallbackColor="rgba(249,249,249,0.11)"
                   intensity={14}
                   style={{
                     alignItems: "center",
@@ -139,7 +216,7 @@ export function StartScreen({ game }: { game: GameApi }) {
                   >
                     {t("startScreen.cardsBadge").replace("{count}", String(cardK))}
                   </Text>
-                </BlurView>
+                </GlassBlur>
               </View>
             </View>
           ) : null}
@@ -161,11 +238,13 @@ export function StartScreen({ game }: { game: GameApi }) {
             }}
             style={({ pressed }) => ({
               borderRadius: 24,
-              shadowColor: neon.purple,
-              shadowOffset: { width: 0, height: 10 },
-              shadowOpacity: 0.5,
-              shadowRadius: 22,
-              elevation: 10,
+              ...glowStyle({
+                color: neon.purple,
+                elevation: 10,
+                offsetY: 10,
+                opacity: 0.5,
+                radius: 22,
+              }),
               transform: [{ scale: pressed ? 0.99 : 1 }],
             })}
           >
@@ -300,7 +379,8 @@ function FooterLink({
         className="overflow-hidden rounded-2xl"
         style={{ borderColor: "rgba(255,255,255,0.14)", borderWidth: 1 }}
       >
-        <BlurView
+        <GlassBlur
+          fallbackColor="rgba(249,249,249,0.09)"
           intensity={12}
           style={{ alignItems: "center", height: 46, justifyContent: "center", width: 46 }}
           tint="light"
@@ -310,7 +390,7 @@ function FooterLink({
             style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(255,255,255,0.03)" }]}
           />
           <Ionicons color="rgba(255,255,255,0.9)" name={icon} size={22} />
-        </BlurView>
+        </GlassBlur>
       </View>
       <Text className="text-xs font-medium text-muted">{label}</Text>
     </Pressable>

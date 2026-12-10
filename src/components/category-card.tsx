@@ -7,6 +7,7 @@ import { CATEGORY_IMAGES } from "@/game/category-images";
 import { ageBadge, mainName, mainTagline, type MainCategory } from "@/game/main-categories";
 import { t } from "@/game/ui-strings";
 import { neon } from "@/theme/colors";
+import { glowStyle } from "@/theme/glow";
 
 /** Kwadratowa karta głównej kategorii: obraz higgsfield + nazwa + podgląd podkategorii.
  *  Wyodrębniona od reszty kolorowym glow akcentu i obwódką. */
@@ -27,15 +28,16 @@ export function CategoryCard({
 
   return (
     <View
-      style={{
-        backgroundColor: neon.surface,
-        borderRadius: 26,
-        elevation: 14,
-        shadowColor: category.accent,
-        shadowOffset: { width: 0, height: 0 },
-        shadowOpacity: 0.6,
-        shadowRadius: 26,
-      }}
+      style={[
+        { backgroundColor: neon.surface, borderRadius: 26 },
+        glowStyle({
+          color: category.accent,
+          elevation: 14,
+          offsetY: 0,
+          opacity: 0.6,
+          radius: 26,
+        }),
+      ]}
     >
       <Pressable
         accessibilityLabel={`${t("categoryCard.categoryLabel")} ${mainName(category)}`}

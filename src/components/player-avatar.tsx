@@ -1,10 +1,12 @@
 import LottieView from "lottie-react-native";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 
 import { avatarSources } from "@/game/avatars";
 import { t } from "@/game/ui-strings";
 import type { AvatarId, Player } from "@/game/types";
 import { neon, playerPalette, type PlayerColorId } from "@/theme/colors";
+
+const IS_ANDROID = Platform.OS === "android";
 
 type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -66,7 +68,8 @@ export function AvatarVisual({
               shadowOffset: { width: 0, height: 0 },
               shadowOpacity: 0.9,
               shadowRadius: 14,
-              elevation: 10,
+              // Na iOS poświatę ucina overflow hidden (nie widać jej) — Android ma wyglądać tak samo.
+              elevation: IS_ANDROID ? 0 : 10,
             }
           : null,
       ]}

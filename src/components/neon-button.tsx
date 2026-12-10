@@ -2,10 +2,19 @@ import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { Spinner } from "heroui-native";
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import {
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
 
 import { hapticTap } from "@/lib/haptics";
 import { gradients, neon } from "@/theme/colors";
+import { glowStyle } from "@/theme/glow";
 
 export type NeonVariant = "violet" | "pink" | "ghost";
 
@@ -28,6 +37,12 @@ const glowByVariant: Record<Exclude<NeonVariant, "ghost">, string> = {
   pink: neon.magenta,
 };
 
+/**
+ * Android: Pressable bywa wyższy od powierzchni (rząd z przyciskiem ghost), a boxShadow wycina
+ * środek swojego widoku — poświata na Pressable zostawiałaby ciemny pasek pod powierzchnią.
+ */
+const GLOW_ON_SURFACE = Platform.OS === "android";
+
 export function NeonButton({
   label,
   onPress,
@@ -44,6 +59,16 @@ export function NeonButton({
   const tint = isGhost ? neon.white : "#FFFFFF";
   // loading blokuje klik (jak disabled), ale NIE wyszarza — przycisk zostaje żywy ze spinnerem.
   const blocked = disabled || loading;
+  const glow =
+    variant !== "ghost" && !disabled
+      ? glowStyle({
+          color: glowByVariant[variant],
+          elevation: 10,
+          offsetY: 8,
+          opacity: 0.55,
+          radius: 18,
+        })
+      : null;
 
   return (
     <Pressable
@@ -66,19 +91,11 @@ export function NeonButton({
           opacity: disabled ? 0.45 : pressed ? 0.9 : 1,
           transform: [{ scale: pressed ? 0.985 : 1 }],
         },
-        !isGhost && !disabled
-          ? {
-              shadowColor: glowByVariant[variant],
-              shadowOffset: { width: 0, height: 8 },
-              shadowOpacity: 0.55,
-              shadowRadius: 18,
-              elevation: 10,
-            }
-          : null,
+        GLOW_ON_SURFACE ? null : glow,
         style,
       ]}
     >
-      <ButtonSurface isGhost={isGhost} variant={variant}>
+      <ButtonSurface glow={GLOW_ON_SURFACE ? glow : null} isGhost={isGhost} variant={variant}>
         <View className="h-14 flex-row items-center justify-center gap-2 px-4">
           {loading ? (
             <Spinner color={tint} size="sm" />
@@ -105,10 +122,12 @@ export function NeonButton({
 
 function ButtonSurface({
   children,
+  glow,
   isGhost,
   variant,
 }: {
   children: ReactNode;
+  glow: ViewStyle | null;
   isGhost: boolean;
   variant: NeonVariant;
 }) {
@@ -130,7 +149,7 @@ function ButtonSurface({
   const colors = variant === "pink" ? gradients.pink : gradients.violet;
 
   return (
-    <View style={{ borderRadius: 16, overflow: "hidden" }}>
+    <View style={[{ borderRadius: 16, overflow: "hidden" }, glow]}>
       <LinearGradient colors={colors} end={{ x: 1, y: 1 }} start={{ x: 0, y: 0 }}>
         <LinearGradient
           colors={["rgba(255,255,255,0.28)", "rgba(255,255,255,0)"]}

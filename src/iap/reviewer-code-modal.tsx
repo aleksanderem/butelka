@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput } from "react-native";
+import { useRef, useState } from "react";
+import { Text, TextInput, View } from "react-native";
 
+import { INPUT_AUTO_FOCUS, KeyboardModal } from "@/components/keyboard-modal";
 import { NeonButton } from "@/components/neon-button";
 import { t } from "@/game/ui-strings";
 import { useIap } from "@/iap/use-iap";
@@ -19,6 +20,7 @@ export function ReviewerCodeModal({ visible, onClose }: ReviewerCodeModalProps) 
   const [code, setCode] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [busy, setBusy] = useState(false);
+  const inputRef = useRef<TextInput>(null);
 
   const close = (): void => {
     setCode("");
@@ -38,70 +40,62 @@ export function ReviewerCodeModal({ visible, onClose }: ReviewerCodeModalProps) 
   };
 
   return (
-    <Modal animationType="fade" onRequestClose={close} transparent visible={visible}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={{ flex: 1 }}
+    <KeyboardModal
+      initialFocusRef={inputRef}
+      onBackdropPress={close}
+      onRequestClose={close}
+      visible={visible}
+    >
+      <View
+        className="w-full max-w-xl gap-4 rounded-3xl p-5"
+        style={{
+          backgroundColor: neon.surface,
+          borderColor: "rgba(139,92,246,0.4)",
+          borderWidth: 1,
+        }}
       >
-        <Pressable
-          accessible={false}
-          className="flex-1 items-center justify-center px-6"
-          onPress={close}
-          style={{ backgroundColor: "rgba(4,2,10,0.8)" }}
-        >
-          <Pressable
-            accessible={false}
-            className="w-full max-w-xl gap-4 rounded-3xl p-5"
-            onPress={() => undefined}
-            style={{
-              backgroundColor: neon.surface,
-              borderColor: "rgba(139,92,246,0.4)",
-              borderWidth: 1,
-            }}
+        <TextInput
+          autoCapitalize="characters"
+          autoComplete="off"
+          autoCorrect={false}
+          autoFocus={INPUT_AUTO_FOCUS}
+          maxLength={32}
+          onChangeText={(v) => {
+            setCode(v);
+            if (status === "invalid") setStatus("idle");
+          }}
+          onSubmitEditing={() => void submit()}
+          ref={inputRef}
+          returnKeyType="done"
+          spellCheck={false}
+          value={code}
+          style={{
+            backgroundColor: "rgba(255,255,255,0.06)",
+            borderColor: "rgba(255,255,255,0.14)",
+            borderRadius: 16,
+            borderWidth: 1,
+            color: neon.white,
+            fontSize: 16,
+            paddingHorizontal: 16,
+            paddingVertical: 14,
+          }}
+        />
+        {status !== "idle" ? (
+          <Text
+            accessibilityLiveRegion="polite"
+            className="text-sm font-semibold"
+            style={{ color: status === "ok" ? neon.greenBright : neon.magenta }}
           >
-            <TextInput
-              autoCapitalize="characters"
-              autoComplete="off"
-              autoCorrect={false}
-              autoFocus
-              maxLength={32}
-              onChangeText={(v) => {
-                setCode(v);
-                if (status === "invalid") setStatus("idle");
-              }}
-              onSubmitEditing={() => void submit()}
-              returnKeyType="done"
-              spellCheck={false}
-              value={code}
-              style={{
-                backgroundColor: "rgba(255,255,255,0.06)",
-                borderColor: "rgba(255,255,255,0.14)",
-                borderRadius: 16,
-                borderWidth: 1,
-                color: neon.white,
-                fontSize: 16,
-                paddingHorizontal: 16,
-                paddingVertical: 14,
-              }}
-            />
-            {status !== "idle" ? (
-              <Text
-                accessibilityLiveRegion="polite"
-                className="text-sm font-semibold"
-                style={{ color: status === "ok" ? neon.greenBright : neon.magenta }}
-              >
-                {status === "ok" ? t("reviewerCode.success") : t("reviewerCode.invalid")}
-              </Text>
-            ) : null}
-            <NeonButton
-              disabled={busy}
-              label={t("reviewerCode.ok")}
-              onPress={() => void submit()}
-              variant="violet"
-            />
-          </Pressable>
-        </Pressable>
-      </KeyboardAvoidingView>
-    </Modal>
+            {status === "ok" ? t("reviewerCode.success") : t("reviewerCode.invalid")}
+          </Text>
+        ) : null}
+        <NeonButton
+          disabled={busy}
+          label={t("reviewerCode.ok")}
+          onPress={() => void submit()}
+          variant="violet"
+        />
+      </View>
+    </KeyboardModal>
   );
 }

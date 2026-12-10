@@ -151,8 +151,10 @@ export function OnboardingScreen({ game }: { game: GameApi }) {
       {/* Fixed dolny pasek z przyciskiem — flush, bez glow/obwódki od góry. */}
       <View className="gap-3 px-5 pb-2 pt-3" style={{ backgroundColor: neon.bg }}>
         <NeonButton
-          disabled={!game.canEnterRoom}
-          label={t("onboardingScreen.joinButton")}
+          disabled={!game.canEnterRoom || game.isEntering}
+          label={t(
+            game.isEntering ? "onboardingScreen.connecting" : "onboardingScreen.joinButton"
+          )}
           onPress={game.completeProfile}
           variant="pink"
         />

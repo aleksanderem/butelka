@@ -1,9 +1,11 @@
-import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 
+import { GlassBlur, useBlurMode } from "@/components/glass-blur";
 import { neon } from "@/theme/colors";
+
+const IS_ANDROID = Platform.OS === "android";
 
 type Glow = "violet" | "pink" | "none";
 
@@ -34,14 +36,18 @@ export function NeonCard({
   glass = false,
   style,
 }: NeonCardProps) {
+  const blurMode = useBlurMode();
+  const seeThrough = glass && blurMode !== "fallback";
+
   return (
     <View
       className={`overflow-hidden rounded-3xl p-5 ${className ?? ""}`}
       style={[
         {
-          // glass = przezroczysty: tlo robi BlurView nizej, View zostaje transparentny.
+          // glass = przezroczysty: tlo robi GlassBlur nizej, View zostaje transparentny.
           // Ramka i glow biora kolor z `glow` — swiecaca obwodka jak na kartach kategorii.
-          backgroundColor: glass ? "transparent" : neon.surface,
+          // Bez rozmycia (stary Android albo brak celu w kontekście) szkło ma pełne tło karty.
+          backgroundColor: seeThrough ? "transparent" : neon.surface,
           borderColor: glass
             ? glow === "none"
               ? "rgba(255,255,255,0.22)"
@@ -55,7 +61,8 @@ export function NeonCard({
               shadowOffset: { width: 0, height: 0 },
               shadowOpacity: 0.55,
               shadowRadius: 26,
-              elevation: 12,
+              // Na iOS poświatę ucina overflow hidden (nie widać jej) — Android ma wyglądać tak samo.
+              elevation: IS_ANDROID ? 0 : 12,
             }
           : glow === "none"
             ? {
@@ -69,14 +76,20 @@ export function NeonCard({
                 shadowOffset: { width: 0, height: 0 },
                 shadowOpacity: 0.5,
                 shadowRadius: 26,
-                elevation: 8,
+                elevation: IS_ANDROID ? 0 : 8,
               },
         style,
       ]}
     >
       {/* Frosted, PRZEZROCZYSTE tlo szkla: blur tla + minimalna kryjnosc (tint robi sheen nizej). */}
-      {glass ? (
-        <BlurView intensity={18} pointerEvents="none" style={StyleSheet.absoluteFill} tint="dark" />
+      {seeThrough ? (
+        <GlassBlur
+          fallbackColor={neon.surface}
+          intensity={18}
+          pointerEvents="none"
+          style={StyleSheet.absoluteFill}
+          tint="dark"
+        />
       ) : null}
       <LinearGradient
         colors={

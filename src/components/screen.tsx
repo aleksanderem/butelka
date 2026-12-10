@@ -33,6 +33,16 @@ export function Screen({
         style,
       ]}
     >
+      <ScreenBackground />
+      {children}
+    </View>
+  );
+}
+
+/** Tło ekranu: nieprzezroczysty gradient + poświaty. Wypełnia rodzica, rysowane od jego góry. */
+export function ScreenBackground() {
+  return (
+    <>
       <LinearGradient
         colors={[neon.bg, neon.bgDeep, "#05030B"]}
         locations={[0, 0.5, 1]}
@@ -40,8 +50,7 @@ export function Screen({
         style={StyleSheet.absoluteFill}
       />
       <AmbientGlow />
-      {children}
-    </View>
+    </>
   );
 }
 

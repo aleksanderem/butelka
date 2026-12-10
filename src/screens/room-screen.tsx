@@ -1,12 +1,15 @@
 import { Ionicons } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
+import { BlurTargetView } from "expo-blur";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GameCard } from "@/components/game-card";
+import { BlurTargetContext, GlassBlur, SUPPORTS_BLUR_TARGET } from "@/components/glass-blur";
 import { RoomHeader } from "@/components/room-header";
+import { ScreenBackground } from "@/components/screen";
+import { roomContentPaddingTop } from "@/game/room-content-padding";
 import type { Phase, Player } from "@/game/types";
 import type { GameApi } from "@/game/use-game";
 import { t } from "@/game/ui-strings";
@@ -18,7 +21,7 @@ import { ChallengeView } from "@/screens/room/challenge-view";
 import { CirculatingView } from "@/screens/room/circulating-view";
 import { LuckyView } from "@/screens/room/lucky-view";
 import { PlayersSheet } from "@/screens/players-sheet";
-import { neon } from "@/theme/colors";
+import { androidSolid, neon } from "@/theme/colors";
 
 export function RoomScreen({ game }: { game: GameApi }) {
   const highlightIndex =
@@ -35,61 +38,115 @@ export function RoomScreen({ game }: { game: GameApi }) {
   // (pop karty) odpaliło się dokładnie w momencie odsłonięcia, a nie pod spodem nakładki.
   const [drawNonce, setDrawNonce] = useState(0);
 
-  return (
-    <View className="flex-1">
-      <ScrollView
-        className="flex-1"
-        contentContainerStyle={{
-          // Treść w całości pod nagłówkiem, z małym marginesem. Nagłówek wchodzi pod status bar
-          // (top: -insets.top), więc odejmujemy inset z jego zmierzonej wysokości.
-          paddingTop: Math.max(0, headerHeight - insets.top) + 10,
-          paddingBottom: 28,
-          paddingHorizontal: 20,
-        }}
-        showsVerticalScrollIndicator={false}
-      >
-        {game.phase === "chosen" ? (
-          <LuckyView game={game} key={drawNonce} />
-        ) : game.phase === "task" ? (
-          <ChallengeView game={game} />
-        ) : (
-          <CirculatingView game={game} />
-        )}
-      </ScrollView>
+  // Cele rozmycia na Androidzie 12+ (gdzie indziej nieużywane). Każde szkło leży poza swoim celem:
+  // licznik rozmywa samo tło, nagłówek — tło z treścią, lista graczy — cały pokój z nagłówkiem.
+  const bgTarget = useRef<View>(null);
+  const roomTarget = useRef<View>(null);
+  const sheetTarget = useRef<View>(null);
 
-      {/* Frosted glass header: półprzezroczysty pasek z rozmyciem, rozciągnięty też pod status bar
-          (top: -insets.top), żeby notch nie był „innym fragmentem". Treść przewija się pod nim. */}
+  const content = (
+    <ScrollView
+      className="flex-1"
+      contentContainerStyle={{
+        // Treść w całości pod nagłówkiem, z małym marginesem.
+        paddingTop: roomContentPaddingTop({
+          headerHeight,
+          topInset: insets.top,
+          underStatusBar: SUPPORTS_BLUR_TARGET,
+        }),
+        paddingBottom: 28,
+        paddingHorizontal: 20,
+      }}
+      showsVerticalScrollIndicator={false}
+      // Warstwa pokoju na Androidzie sięga pod dolny pasek systemu — lista kończy się nad nim.
+      style={SUPPORTS_BLUR_TARGET ? { marginBottom: insets.bottom } : undefined}
+    >
+      {game.phase === "chosen" ? (
+        <LuckyView game={game} key={drawNonce} />
+      ) : game.phase === "task" ? (
+        <ChallengeView game={game} />
+      ) : (
+        <CirculatingView game={game} />
+      )}
+    </ScrollView>
+  );
+
+  // Frosted glass header: półprzezroczysty pasek z rozmyciem, rozciągnięty też pod status bar,
+  // żeby notch nie był „innym fragmentem". Treść przewija się pod nim.
+  const header = (
+    <View
+      className="absolute left-0 right-0 overflow-hidden"
+      onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}
+      style={{
+        // Warstwa pokoju na Androidzie sama zaczyna się pod status barem.
+        top: SUPPORTS_BLUR_TARGET ? 0 : -insets.top,
+        zIndex: 10,
+        borderBottomColor: "rgba(255,255,255,0.07)",
+        borderBottomWidth: 1,
+      }}
+    >
+      <GlassBlur
+        fallbackColor={androidSolid.bar}
+        intensity={55}
+        pointerEvents="none"
+        style={StyleSheet.absoluteFill}
+        target={roomTarget}
+        tint="dark"
+      />
       <View
-        className="absolute left-0 right-0 overflow-hidden"
-        onLayout={(e) => setHeaderHeight(e.nativeEvent.layout.height)}
-        style={{
-          top: -insets.top,
-          zIndex: 10,
-          borderBottomColor: "rgba(255,255,255,0.07)",
-          borderBottomWidth: 1,
-        }}
-      >
-        <BlurView intensity={55} pointerEvents="none" style={StyleSheet.absoluteFill} tint="dark" />
-        <View
-          pointerEvents="none"
-          style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,8,18,0.2)" }]}
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: "rgba(10,8,18,0.2)" }]}
+      />
+
+      <View className="gap-3 px-5 pb-3" style={{ paddingTop: insets.top + 8 }}>
+        <RoomHeader
+          highlightIndex={highlightIndex}
+          onBack={game.requestLeave}
+          onPlayers={() => game.setPlayersOpen(true)}
+          onSettings={() => game.setSettingsOpen(true)}
+          players={game.players}
+          roomCode={game.roomCode}
         />
 
-        <View className="gap-3 px-5 pb-3" style={{ paddingTop: insets.top + 8 }}>
-          <RoomHeader
-            highlightIndex={highlightIndex}
-            onBack={game.requestLeave}
-            onPlayers={() => game.setPlayersOpen(true)}
-            onSettings={() => game.setSettingsOpen(true)}
-            players={game.players}
-            roomCode={game.roomCode}
-          />
-
-          {game.isImpersonating ? <ImpersonationBanner game={game} /> : null}
-        </View>
+        {game.isImpersonating ? <ImpersonationBanner game={game} /> : null}
       </View>
+    </View>
+  );
 
-      <PlayersSheet game={game} />
+  return (
+    <View className="flex-1">
+      {SUPPORTS_BLUR_TARGET ? (
+        // Na całe okno (jak tło w Screen), bo BlurTargetView przycina treść do swoich granic,
+        // a gradient musi mieć tę samą wysokość co tło ekranu, żeby nie było przeskoku.
+        <BlurTargetView
+          ref={sheetTarget}
+          style={{
+            position: "absolute",
+            top: -insets.top,
+            bottom: -insets.bottom,
+            left: 0,
+            right: 0,
+          }}
+        >
+          <BlurTargetView ref={roomTarget} style={StyleSheet.absoluteFill}>
+            {/* pointerEvents na zwykłym View: BlurTargetView go nie obsługuje. */}
+            <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+              <BlurTargetView ref={bgTarget} style={StyleSheet.absoluteFill}>
+                <ScreenBackground />
+              </BlurTargetView>
+            </View>
+            <BlurTargetContext.Provider value={bgTarget}>{content}</BlurTargetContext.Provider>
+          </BlurTargetView>
+          {header}
+        </BlurTargetView>
+      ) : (
+        <>
+          {content}
+          {header}
+        </>
+      )}
+
+      <PlayersSheet blurTarget={sheetTarget} game={game} />
 
       <DrawOverlay
         amLucky={game.amLucky}

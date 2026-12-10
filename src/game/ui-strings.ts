@@ -40,6 +40,18 @@ export const UI: Record<string, Entry> = {
     pl: "Coś poszło nie tak. Spróbuj ponownie.",
     en: "Something went wrong. Try again.",
   },
+  "useGame.offline": {
+    pl: "Brak internetu. Sprawdź połączenie i spróbuj ponownie.",
+    en: "No internet. Check your connection and try again.",
+  },
+  "useGame.roomNotFound": {
+    pl: "Pokój o tym kodzie nie istnieje.",
+    en: "There's no room with this code.",
+  },
+  "androidBack.pressAgain": {
+    pl: "Naciśnij jeszcze raz, aby wyjść",
+    en: "Press again to exit",
+  },
   "startScreen.cardsBadge": {
     pl: "Ponad {count} tys. wyselekcjonowanych kart",
     en: "Over {count}k curated cards",
@@ -484,6 +496,10 @@ export const UI: Record<string, Entry> = {
     pl: "Dalej",
     en: "Next",
   },
+  "onboardingScreen.connecting": {
+    pl: "Łączenie…",
+    en: "Connecting…",
+  },
   "onboardingScreen.createRoom": {
     pl: "Tworzenie pokoju",
     en: "Create Room",
@@ -903,6 +919,34 @@ export const UI: Record<string, Entry> = {
   "subcategorySheet.subtitle": {
     pl: "Wybierz podkategorie do losowania",
     en: "Select subcategories to draw from",
+  },
+  "updateScreen.fixesHeading": {
+    pl: "Co poprawiliśmy",
+    en: "What we fixed",
+  },
+  "updateScreen.later": {
+    pl: "Później",
+    en: "Later",
+  },
+  "updateScreen.openStoreFailed": {
+    pl: "Nie udało się otworzyć sklepu",
+    en: "Couldn't open the store",
+  },
+  "updateScreen.openStoreFailedHint": {
+    pl: "Otwórz sklep z aplikacjami i wyszukaj grę Butelka.",
+    en: "Open your app store and search for Butelka.",
+  },
+  "updateScreen.title": {
+    pl: "Jest nowa wersja!",
+    en: "New version available!",
+  },
+  "updateScreen.update": {
+    pl: "Zaktualizuj",
+    en: "Update",
+  },
+  "updateScreen.version": {
+    pl: "Wersja {version} ({build})",
+    en: "Version {version} ({build})",
   },
 };
 

@@ -1,0 +1,23 @@
+{
+  "platform": "android",
+  "build": 5,
+  "version": "1.1.0",
+  "notesPl": [
+    "Rozmyte tła i szklane karty, tak jak na iPhonie",
+    "Świecące karty graczy, licznik i przyciski",
+    "Avatary ruszają się także przy wyłączonych animacjach telefonu",
+    "Czytelny komunikat, gdy nie ma internetu",
+    "Gra sama łączy się ponownie, gdy internet wróci",
+    "„Wstecz” na ekranie startowym pyta, zanim zamknie grę",
+    "Nowy ekran z informacją o aktualizacji"
+  ],
+  "notesEn": [
+    "Blurred backgrounds and glass cards, just like on iPhone",
+    "Glowing player cards, countdown and buttons",
+    "Avatars move even when phone animations are off",
+    "A clear message when there's no internet",
+    "The game reconnects on its own when the internet is back",
+    "“Back” on the start screen asks before closing the game",
+    "A new screen that tells you about updates"
+  ]
+}

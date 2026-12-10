@@ -1,7 +1,6 @@
-import { BlurView } from "expo-blur";
 import LottieView, { type AnimationObject } from "lottie-react-native";
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Platform, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 import d0 from "@/assets/flipboard/0.json";
 import d1 from "@/assets/flipboard/1.json";
@@ -13,17 +12,23 @@ import d6 from "@/assets/flipboard/6.json";
 import d7 from "@/assets/flipboard/7.json";
 import d8 from "@/assets/flipboard/8.json";
 import d9 from "@/assets/flipboard/9.json";
+import { GlassBlur } from "@/components/glass-blur";
+import { withoutTextLayers } from "@/game/lottie-text";
 import { neon } from "@/theme/colors";
 import { fonts } from "@/theme/fonts";
+import { glowStyle } from "@/theme/glow";
 
-const DIGITS = [d0, d1, d2, d3, d4, d5, d6, d7, d8, d9] as AnimationObject[];
+const RAW_DIGITS = [d0, d1, d2, d3, d4, d5, d6, d7, d8, d9] as AnimationObject[];
+
+// Android rysuje cyfrę z pliku Lottie pod naszym <Text> (podwójna cyfra) — tam ją wycinamy.
+const DIGITS = Platform.OS === "android" ? RAW_DIGITS.map(withoutTextLayers) : RAW_DIGITS;
 
 const MAX_TILE = 132; // górny limit boku klapki (na szerokich ekranach)
 const GAP = 3; // mały odstęp — klapki blisko siebie
 
 /**
  * Pojedyncza klapka flipboard: animowana tablica (Lottie) + akcentowy tint + nałożona cyfra.
- * Cyfra w samym Lottie to warstwa tekstu, której lottie-react-native nie renderuje,
+ * Cyfra w samym Lottie to warstwa tekstu, której iOS nie rysuje (na Androidzie jest wycięta),
  * więc liczbę rysujemy własnym <Text>. Key = cyfra → remount → ponowny obrót klapki.
  */
 function FlipDigit({ value, w, accent }: { value: number; w: number; accent: string }) {
@@ -126,17 +131,12 @@ export function FlipCountdown({
   return (
     // Zewnętrzna warstwa = neonowy glow (cień nie może być przycięty overflow:hidden).
     <View
-      style={{
-        alignSelf: "center",
-        borderRadius: 24,
-        elevation: 16,
-        shadowColor: accent,
-        shadowOffset: { height: 0, width: 0 },
-        shadowOpacity: 0.75,
-        shadowRadius: 28,
-      }}
+      style={[
+        { alignSelf: "center", borderRadius: 24 },
+        glowStyle({ color: accent, offsetY: 0, opacity: 0.75, radius: 28 }),
+      ]}
     >
-      {/* Wewnętrzna warstwa = szkło: frosted BlurView + akcentowy tint + obwódka, przycięte do rogów. */}
+      {/* Wewnętrzna warstwa = szkło: frosted GlassBlur + akcentowy tint + obwódka, przycięte do rogów. */}
       <View
         style={{
           borderColor: `${accent}80`,
@@ -147,7 +147,13 @@ export function FlipCountdown({
           paddingVertical: 14,
         }}
       >
-        <BlurView intensity={28} pointerEvents="none" style={StyleSheet.absoluteFill} tint="dark" />
+        <GlassBlur
+          fallbackColor="rgba(22,18,31,0.9)"
+          intensity={28}
+          pointerEvents="none"
+          style={StyleSheet.absoluteFill}
+          tint="dark"
+        />
         <View
           pointerEvents="none"
           style={[StyleSheet.absoluteFill, { backgroundColor: `${accent}1f` }]}

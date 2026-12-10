@@ -10,6 +10,7 @@ import {
   pickCardText,
   serializeSelection,
 } from "@/game/content-selection";
+import { RoomNotFoundError } from "@/game/error-message";
 import { appendHistory } from "@/game/round-history";
 import type { ApprovalAction, ApprovalThreshold, ChallengeType, Phase } from "@/game/types";
 
@@ -192,7 +193,7 @@ export async function enterRoom({
 
   if (!exists) {
     if (!asHost) {
-      throw new Error("Pokój o tym kodzie nie istnieje.");
+      throw new RoomNotFoundError();
     }
     await databases.createDocument(DB_ID, COL_ROOMS, code, {
       code,

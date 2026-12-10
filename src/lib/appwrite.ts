@@ -17,6 +17,8 @@ export const COL_PLAYERS = "players";
 export const COL_VOTES = "votes";
 // Lekka analityka (sygnał popytu, np. otwarcia kategorii). Fire-and-forget, bez wpływu na UX.
 export const COL_EVENTS = "events";
+// Informacja o nowej wersji gry: dokument "android" / "ios" (zapisuje scripts/publish-update.mjs).
+export const COL_APP_UPDATES = "app_updates";
 
 /** Kanał Realtime konkretnego pokoju (subskrybujemy dokument o ID = kod pokoju). */
 export function roomChannel(code: string): string {

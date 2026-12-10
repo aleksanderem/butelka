@@ -29,6 +29,20 @@ export const neon = {
   textMuted: "#A39BB8",
 } as const;
 
+/**
+ * Tło zamiast „szkła" tam, gdzie rozmycia nie ma (Android poniżej 12 albo brak celu rozmycia):
+ * prawie kryjące (≥ 0.94), w kolorach motywu, żeby treść pod spodem nie przebijała.
+ */
+export const androidSolid = {
+  /** neon.bg (#0A0712) — paski nachodzące na przewijaną treść. */
+  bar: "rgba(10,7,18,0.96)",
+  /** neon.surface (#16121F) — okna dialogowe. */
+  sheet: "rgba(22,18,31,0.97)",
+} as const;
+
+/** Odpowiednik `--backdrop` z global.css (hsl(260 50% 2% / 72%)) — przyciemnienie pod oknami. */
+export const dialogBackdrop = "rgba(4,3,8,0.72)";
+
 /** Gradienty przycisków i powierzchni (kierunek ustawiany na miejscu użycia). */
 export const gradients = {
   /** UTWÓRZ POKÓJ / PRAWDA — fioletowy primary. */

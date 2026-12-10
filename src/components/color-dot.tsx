@@ -1,6 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, View } from "react-native";
 
+import { glowStyle } from "@/theme/glow";
+
 type ColorDotProps = {
   color: string;
   selected: boolean;
@@ -24,13 +26,7 @@ export function ColorDot({ color, selected, onPress, size = 44 }: ColorDotProps)
             width: size,
           },
           selected
-            ? {
-                shadowColor: color,
-                shadowOffset: { width: 0, height: 0 },
-                shadowOpacity: 0.85,
-                shadowRadius: 12,
-                elevation: 8,
-              }
+            ? glowStyle({ color, elevation: 8, offsetY: 0, opacity: 0.85, radius: 12 })
             : null,
         ]}
       >

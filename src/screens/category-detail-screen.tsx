@@ -12,6 +12,7 @@ import type { Card, Category } from "@/game/content-types";
 import { cardText, catName } from "@/game/language";
 import { ageBadge, mainDesc, mainName, type MainCategory } from "@/game/main-categories";
 import type { ChallengeType } from "@/game/types";
+import { useHardwareBack } from "@/game/use-android-back";
 import type { GameApi } from "@/game/use-game";
 import { neon } from "@/theme/colors";
 
@@ -34,6 +35,11 @@ export function CategoryDetailScreen({
   const [previewType, setPreviewType] = useState<ChallengeType>("prawda");
   const [selectedSub, setSelectedSub] = useState<string | null>(null);
   const [shuffled, setShuffled] = useState<Card[] | null>(null);
+  // Android „wstecz": szczegół kategorii -> lista kategorii (rejestrowany po globalnym, więc wygrywa).
+  useHardwareBack(() => {
+    onBack();
+    return true;
+  });
 
   const bundle = game.contentBundle;
   const image: ImageSourcePropType | undefined = CATEGORY_IMAGES[category.key];

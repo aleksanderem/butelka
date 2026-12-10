@@ -15,7 +15,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { NeonButton } from "@/components/neon-button";
 import { t } from "@/game/ui-strings";
+import { useHardwareBack } from "@/game/use-android-back";
 import { neon } from "@/theme/colors";
+import { imageGlowStyle } from "@/theme/glow";
 
 export type OnboardingSlide = {
   icon: ImageSourcePropType;
@@ -39,6 +41,11 @@ export function OnboardingCarousel({
   const scrollRef = useRef<ScrollView>(null);
   const [page, setPage] = useState(0);
   const isLast = page >= slides.length - 1;
+  // Android „wstecz": zamyka karuzelę zamiast wychodzić z gry.
+  useHardwareBack(() => {
+    onClose();
+    return true;
+  });
 
   const onMomentum = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     setPage(Math.round(e.nativeEvent.contentOffset.x / width));
@@ -106,12 +113,7 @@ export function OnboardingCarousel({
             }}
           >
             <View
-              style={{
-                shadowColor: neon.purpleBright,
-                shadowOffset: { width: 0, height: 0 },
-                shadowOpacity: 0.6,
-                shadowRadius: 30,
-              }}
+              style={imageGlowStyle({ color: neon.purpleBright, opacity: 0.6, radius: 30 })}
             >
               <Image resizeMode="contain" source={slide.icon} style={{ height: 144, width: 144 }} />
             </View>
