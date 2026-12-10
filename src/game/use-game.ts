@@ -11,10 +11,12 @@ import {
   startAttempt,
 } from "@/game/enter-attempt";
 import { errorMessageKey } from "@/game/error-message";
+import { checkJoinCode } from "@/game/join-check";
 import { initLang, setLang as applyLang, type Lang } from "@/game/language";
 import { setSoundsEnabled as applySoundsEnabled } from "@/lib/sounds";
 import { t } from "@/game/ui-strings";
 import {
+  hasEnabledModes,
   parseSelection,
   serializeSelection,
   withCategoryEnabled,
@@ -324,6 +326,8 @@ export function useGame() {
     () => parseSelection(roomDoc?.contentSelection),
     [roomDoc?.contentSelection]
   );
+  // Czy w pokoju jest choć jeden włączony tryb. Bez niego nie losujemy ani gracza, ani karty.
+  const hasContent = hasEnabledModes(contentSelection);
 
   // Auto-start: host losuje automatycznie po krótkim odliczaniu, gdy włączone i są ≥2 gracze.
   // Refy (synchronizowane w efekcie), żeby polling (reload co 2,5 s) nie resetował timera —
@@ -336,7 +340,13 @@ export function useGame() {
   });
   const isHostDevice = !!roomDoc && roomDoc.hostClientId === clientId;
   useEffect(() => {
-    if (!isHostDevice || !settings.autoStart || phase !== "lobby" || players.length < 2) {
+    if (
+      !isHostDevice ||
+      !settings.autoStart ||
+      phase !== "lobby" ||
+      players.length < 2 ||
+      !hasContent
+    ) {
       return;
     }
     const id = setTimeout(() => {
@@ -349,7 +359,7 @@ export function useGame() {
       }
     }, AUTO_START_MS);
     return () => clearTimeout(id);
-  }, [isHostDevice, settings.autoStart, phase, players.length, reload]);
+  }, [isHostDevice, settings.autoStart, phase, players.length, hasContent, reload]);
 
   const approval: ApprovalState | null = useMemo(() => {
     if (!pendingApproval) {
@@ -444,7 +454,7 @@ export function useGame() {
   const normalizedName = playerName.trim();
   const normalizedJoinCode = joinCode.replace(/\D/g, "");
   const canEnterRoom = normalizedName.length >= 2;
-  const canSpin = phase === "lobby" && players.length >= 2;
+  const canSpin = phase === "lobby" && players.length >= 2 && hasContent;
 
   const approvalCount = useMemo(
     () =>
@@ -457,11 +467,14 @@ export function useGame() {
   // Wchodzenie do pokoju: ref działa od razu (blokuje drugie stuknięcie), stan odświeża przycisk.
   const enterStateRef = useRef(IDLE_ENTER_STATE);
   const [isEntering, setIsEntering] = useState(false);
+  // Sprawdzanie kodu pokoju na ekranie startowym (loader na przycisku „Dołącz”).
+  const [isCheckingJoin, setIsCheckingJoin] = useState(false);
 
   /** Gracz zrezygnował z wchodzenia — spóźniony wynik trwającej próby zostanie zignorowany. */
   const cancelEntering = useCallback(() => {
     enterStateRef.current = cancelAttempt(enterStateRef.current);
     setIsEntering(false);
+    setIsCheckingJoin(false);
   }, []);
 
   /** Wchodzi do pokoju z limitem czasu. true = udało się i gracz w międzyczasie nie zrezygnował. */
@@ -515,7 +528,7 @@ export function useGame() {
     setStage("profile");
   }, [cancelEntering, seedProfileFromGlobals]);
 
-  const joinRoom = useCallback(() => {
+  const joinRoom = useCallback(async (): Promise<void> => {
     // Ukryty przełącznik trybu testowego — kod „100704” nie dołącza do pokoju, tylko przełącza tryb.
     // Tylko w buildzie deweloperskim; w produkcji kod jest bezczynny (funkcje testowe niedostępne).
     if (normalizedJoinCode === TEST_MODE_CODE) {
@@ -538,12 +551,38 @@ export function useGame() {
     if (normalizedJoinCode.length < 6) {
       return;
     }
-    cancelEntering(); // jak w createRoom
-    setRoomCode(normalizedJoinCode);
+    // Najpierw sprawdzamy, czy pokój istnieje — dopiero potem tworzenie postaci.
+    // Ta sama próba co wejście do pokoju: drugie stuknięcie nic nie robi, cancelEntering unieważnia.
+    const started = startAttempt(enterStateRef.current);
+    if (!started) {
+      return;
+    }
+    enterStateRef.current = started;
+    setIsEntering(true);
+    setIsCheckingJoin(true);
+    const code = normalizedJoinCode;
+    const result = await checkJoinCode(code, roomApi.roomExists, ENTER_ROOM_TIMEOUT_MS);
+    const current = isCurrentAttempt(enterStateRef.current, started.attempt);
+    enterStateRef.current = finishAttempt(enterStateRef.current, started.attempt);
+    if (!current) {
+      return; // gracz w międzyczasie zrezygnował (np. „Utwórz pokój”) — spóźniony wynik ignorujemy
+    }
+    setIsEntering(false);
+    setIsCheckingJoin(false);
+    if (!result.ok) {
+      // Gracz zostaje na ekranie startowym.
+      toast.show({
+        variant: "danger",
+        label: t("useGame.joinFailed"),
+        description: t(result.messageKey),
+      });
+      return;
+    }
+    setRoomCode(code);
     setRoomTab("join");
     seedProfileFromGlobals();
     setStage("profile");
-  }, [cancelEntering, globalSettings.testMode, normalizedJoinCode, seedProfileFromGlobals, toast]);
+  }, [globalSettings.testMode, normalizedJoinCode, seedProfileFromGlobals, toast]);
 
   const completeProfile = useCallback(async () => {
     if (!canEnterRoom || !clientId || !roomCode) {
@@ -933,7 +972,9 @@ export function useGame() {
     approvalCount,
     canEnterRoom,
     isEntering,
+    isCheckingJoin,
     canSpin,
+    hasContent,
     normalizedName,
     normalizedJoinCode,
     // podgląd jako gracz testowy

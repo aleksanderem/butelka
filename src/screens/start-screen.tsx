@@ -319,7 +319,8 @@ function StartScreenBody({ game, bgTarget }: { game: GameApi; bgTarget: BlurTarg
               className="w-full"
               disabled={game.normalizedJoinCode.length < 6}
               label={t("startScreen.joinButton")}
-              onPress={game.joinRoom}
+              loading={game.isCheckingJoin}
+              onPress={() => void game.joinRoom()}
               variant="pink"
             />
           </NeonCard>

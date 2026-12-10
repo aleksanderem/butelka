@@ -7,6 +7,8 @@ import { COL_PLAYERS, COL_ROOMS, COL_VOTES, DB_ID, databases } from "@/lib/appwr
 import {
   cleanCardText,
   DEFAULT_SELECTION,
+  hasEnabledModes,
+  parseSelection,
   pickCardText,
   serializeSelection,
 } from "@/game/content-selection";
@@ -141,6 +143,24 @@ export async function updateRoom(code: string, patch: RoomPatch): Promise<void> 
   await databases.updateDocument(DB_ID, COL_ROOMS, code, patch);
 }
 
+/** Czy pokój o tym kodzie istnieje. 404 -> false; inne błędy (sieć, serwer) rzuca. */
+export async function roomExists(code: string): Promise<boolean> {
+  try {
+    await databases.getDocument(DB_ID, COL_ROOMS, code);
+    return true;
+  } catch (error) {
+    if (statusOf(error) === 404) {
+      return false;
+    }
+    throw error;
+  }
+}
+
+/** Czy w pokoju jest choć jeden włączony tryb treści (bez niego nie losujemy gracza ani karty). */
+export function roomHasContent(room: RoomDoc): boolean {
+  return hasEnabledModes(parseSelection(room.contentSelection));
+}
+
 /** Wczytuje pełny stan pokoju. Zwraca null, gdy pokój nie istnieje (404). Inne błędy rzuca. */
 export async function loadRoomState(code: string): Promise<RoomState | null> {
   let room: RoomDoc;
@@ -180,16 +200,8 @@ export async function enterRoom({
   contentSelection,
   singleDevice,
 }: EnterRoomParams): Promise<void> {
-  let exists = true;
-  try {
-    await databases.getDocument(DB_ID, COL_ROOMS, code);
-  } catch (error) {
-    if (statusOf(error) === 404) {
-      exists = false;
-    } else {
-      throw error;
-    }
-  }
+  // Sprawdzamy ponownie: pokój mógł zniknąć między ekranem startowym a profilem.
+  const exists = await roomExists(code);
 
   if (!exists) {
     if (!asHost) {
@@ -318,7 +330,7 @@ function spinPatch(targetClientId: string): RoomPatch {
 }
 
 export async function startSpin(room: RoomDoc, players: PlayerDoc[]): Promise<void> {
-  if (room.phase !== "lobby" || players.length < 2) {
+  if (room.phase !== "lobby" || players.length < 2 || !roomHasContent(room)) {
     return;
   }
   const target = players[Math.floor(Math.random() * players.length)];
@@ -326,7 +338,7 @@ export async function startSpin(room: RoomDoc, players: PlayerDoc[]): Promise<vo
 }
 
 export async function rerollLucky(room: RoomDoc, players: PlayerDoc[]): Promise<void> {
-  if (players.length < 2) {
+  if (players.length < 2 || !roomHasContent(room)) {
     return;
   }
   await clearVotes(room.code);
@@ -351,20 +363,22 @@ export async function pickChallenge(room: RoomDoc, type: ChallengeType): Promise
   if (room.phase !== "chosen") {
     return;
   }
-  await updateRoom(room.code, {
-    challengeType: type,
-    challengeText: pickCardText(room.contentSelection, type),
-    phase: "task",
-  });
+  const challengeText = pickCardText(room.contentSelection, type);
+  if (challengeText === null) {
+    return; // gospodarz wyłączył wszystkie tryby — nie ma z czego losować
+  }
+  await updateRoom(room.code, { challengeType: type, challengeText, phase: "task" });
 }
 
 export async function rerollChallenge(room: RoomDoc): Promise<void> {
   if (room.phase !== "task" || !room.challengeType) {
     return;
   }
-  await updateRoom(room.code, {
-    challengeText: pickCardText(room.contentSelection, room.challengeType, room.challengeText),
-  });
+  const challengeText = pickCardText(room.contentSelection, room.challengeType, room.challengeText);
+  if (challengeText === null) {
+    return;
+  }
+  await updateRoom(room.code, { challengeText });
 }
 
 function settingRequiresApproval(room: RoomDoc, action: ApprovalAction): boolean {
@@ -396,9 +410,15 @@ export async function applyAction(
     return;
   }
   const type: ChallengeType = action === "nextTruth" ? "prawda" : "wyzwanie";
+  const challengeText = pickCardText(room.contentSelection, type);
+  if (challengeText === null) {
+    // Pusty dobór: karta zostaje bez zmian, tylko zamykamy głosowanie.
+    await updateRoom(room.code, { pendingAction: null });
+    return;
+  }
   await updateRoom(room.code, {
     challengeType: type,
-    challengeText: pickCardText(room.contentSelection, type),
+    challengeText,
     phase: "task",
     pendingAction: null,
   });

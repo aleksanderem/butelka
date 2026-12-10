@@ -127,19 +127,26 @@ function parseFilters(raw: unknown): Partial<Record<ContentFilterId, boolean>> {
   return out;
 }
 
-/** Parsuje pole contentSelection pokoju; obsługuje nowy kształt i stary płaski {modeGroup: level}. */
+/**
+ * Parsuje pole contentSelection pokoju; obsługuje nowy kształt i stary płaski {modeGroup: level}.
+ * Nowy kształt (z polem `levels`) z wyłączonymi wszystkimi trybami zostaje PUSTY — to świadomy
+ * wybór gospodarza. Domyślny Classic tylko przy braku pola, zepsutym JSON-ie albo pustym starym kształcie.
+ */
 export function parseSelection(json: string | undefined | null): ContentSelection {
   if (!json) return cloneDefault();
   try {
-    const raw = JSON.parse(json) as Record<string, unknown>;
-    const isNewShape = raw && typeof raw === "object" && "levels" in raw;
-    const levels = parseLevels(isNewShape ? raw.levels : raw);
-    const selection: ContentSelection = {
-      levels: Object.keys(levels).length ? levels : { ...DEFAULT_SELECTION.levels },
-      disabledCategories: isNewShape ? parseStringArray(raw.disabledCategories) : [],
-      filters: isNewShape ? parseFilters(raw.filters) : {},
+    const raw: unknown = JSON.parse(json);
+    if (!raw || typeof raw !== "object") return cloneDefault();
+    const obj = raw as Record<string, unknown>;
+    if (!("levels" in obj)) {
+      const legacy = parseLevels(obj);
+      return Object.keys(legacy).length ? { ...cloneDefault(), levels: legacy } : cloneDefault();
+    }
+    return {
+      levels: parseLevels(obj.levels),
+      disabledCategories: parseStringArray(obj.disabledCategories),
+      filters: parseFilters(obj.filters),
     };
-    return selection;
   } catch {
     return cloneDefault();
   }
@@ -154,6 +161,11 @@ export function enabledModeKeys(selection: ContentSelection): string[] {
   return Object.entries(selection.levels)
     .filter(([, level]) => level > 0)
     .map(([key]) => key);
+}
+
+/** Czy w doborze jest choć jeden włączony tryb. Bez niego nie da się losować gracza ani karty. */
+export function hasEnabledModes(selection: ContentSelection): boolean {
+  return enabledModeKeys(selection).length > 0;
 }
 
 /** Czy podkategoria jest aktywna (domyślnie tak — wyłączone trzymamy w disabledCategories). */
@@ -230,25 +242,29 @@ export function cardPool(
   });
 }
 
-/**
- * Losuje treść karty zgodnie z doborem pokoju i typem.
- * Fallback do wbudowanych promptów, gdy brak paczki w pamięci lub pula pusta (offline / dziwny dobór).
- */
 /** Usuwa końcowe tagi w nawiasach kwadratowych z tekstu karty
  *  (np. „Zrób przysiady [grupowe]” -> „Zrób przysiady”). */
 export function cleanCardText(text: string): string {
   return text.replace(/(?:\s*\[[^\]]*\])+\s*$/u, "").trim();
 }
 
+/**
+ * Losuje treść karty zgodnie z doborem pokoju i typem.
+ * null = w doborze nie ma żadnego włączonego trybu (gospodarz wszystko wyłączył) — nic nie losujemy.
+ * Fallback do wbudowanych promptów, gdy brak paczki w pamięci lub pula pusta (offline / dziwny dobór).
+ */
 export function pickCardText(
   selectionJson: string | undefined | null,
   type: ChallengeType,
   exclude?: string | null
-): string {
+): string | null {
+  const selection = parseSelection(selectionJson);
+  if (!hasEnabledModes(selection)) return null;
+
   const bundle = getCachedContent();
   if (!bundle) return pickPrompt(type, exclude);
 
-  const pool = cardPool(bundle, parseSelection(selectionJson), type);
+  const pool = cardPool(bundle, selection, type);
   if (pool.length === 0) return pickPrompt(type, exclude);
 
   // Tekst karty wg bieżącego języka (EN z fallbackiem do PL). `exclude` to ostatnio

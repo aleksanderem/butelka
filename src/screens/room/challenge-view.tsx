@@ -95,7 +95,7 @@ export function ChallengeView({ game }: { game: GameApi }) {
             <View className="flex-row gap-3">
               <NeonButton
                 className="flex-1"
-                disabled={pending === "pass"}
+                disabled={pending === "pass" || !game.hasContent}
                 icon="dice-outline"
                 label={t("challengeView.reroll")}
                 loading={pending === "reroll"}

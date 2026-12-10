@@ -340,6 +340,18 @@ export const UI: Record<string, Entry> = {
     pl: "Mamy 18+",
     en: "We're 18+",
   },
+  "noContent.host": {
+    pl: "Włącz co najmniej jedną kategorię w ustawieniach pokoju, aby losować.",
+    en: "Turn on at least one category in the room settings to draw.",
+  },
+  "noContent.guest": {
+    pl: "Host wyłączył wszystkie kategorie. Losowanie ruszy, gdy włączy choć jedną.",
+    en: "The host turned off all categories. Drawing starts once they turn one on.",
+  },
+  "noContent.openSettings": {
+    pl: "Ustawienia pokoju",
+    en: "Room settings",
+  },
   "contentSummary.change": {
     pl: "Zmień",
     en: "Change",

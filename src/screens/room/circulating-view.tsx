@@ -7,6 +7,7 @@ import { CardFan } from "@/components/card-fan";
 import { ContentSummary } from "@/components/content-summary";
 import { GameCard } from "@/components/game-card";
 import { NeonButton } from "@/components/neon-button";
+import { NoContentNotice } from "@/components/no-content-notice";
 import { RoundHistory } from "@/components/round-history";
 import { t } from "@/game/ui-strings";
 import type { GameApi } from "@/game/use-game";
@@ -56,7 +57,9 @@ export function CirculatingView({ game }: { game: GameApi }) {
 
       {isLobby && game.amHost ? (
         <View className="gap-3">
-          {autoStart ? (
+          {!game.hasContent ? (
+            <NoContentNotice game={game} />
+          ) : autoStart ? (
             <View className="flex-row items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-4">
               <Ionicons color={neon.purpleBright} name="sparkles" size={18} />
               <Text className="text-sm font-medium text-foreground">
@@ -105,6 +108,8 @@ export function CirculatingView({ game }: { game: GameApi }) {
             />
           ) : null}
         </View>
+      ) : isLobby && !game.hasContent ? (
+        <NoContentNotice game={game} />
       ) : isLobby ? (
         <View className="flex-row items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-4">
           <Ionicons color={neon.textMuted} name="hourglass-outline" size={18} />

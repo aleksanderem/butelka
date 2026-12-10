@@ -5,6 +5,7 @@ import { Animated, Text, View } from "react-native";
 import { Confetti } from "@/components/confetti";
 import { GameCard } from "@/components/game-card";
 import { NeonButton } from "@/components/neon-button";
+import { NoContentNotice } from "@/components/no-content-notice";
 import { t } from "@/game/ui-strings";
 import type { GameApi } from "@/game/use-game";
 import { neon } from "@/theme/colors";
@@ -63,7 +64,11 @@ export function LuckyView({ game }: { game: GameApi }) {
           </Text>
         </View>
 
-        {controls ? (
+        {!game.hasContent ? (
+          <View className="w-full">
+            <NoContentNotice game={game} />
+          </View>
+        ) : controls ? (
           <View className="w-full gap-3">
             <Text className="text-center text-sm font-medium text-muted">
               {amLucky
