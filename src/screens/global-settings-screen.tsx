@@ -128,6 +128,12 @@ function ProfileTab({ game }: { game: GameApi }) {
             autoCapitalize="words"
             maxLength={20}
             onChangeText={(name) => game.updateGlobalSettings({ name })}
+            // Spacje na brzegach ucinamy dopiero po zakończeniu edycji — w trakcie pisania
+            // spacja między słowami musi działać.
+            onEndEditing={() => {
+              const trimmed = gs.name.trim();
+              if (trimmed !== gs.name) game.updateGlobalSettings({ name: trimmed });
+            }}
             placeholder={t("globalSettingsScreen.namePlaceholder")}
             value={gs.name}
           />

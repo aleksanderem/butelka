@@ -152,12 +152,15 @@ export function OnboardingScreen({ game }: { game: GameApi }) {
       <View className="gap-3 px-5 pb-2 pt-3" style={{ backgroundColor: neon.bg }}>
         <NeonButton
           disabled={!game.canEnterRoom || game.isEntering}
-          label={t(
-            game.isEntering ? "onboardingScreen.connecting" : "onboardingScreen.joinButton"
-          )}
+          label={t(game.isEntering ? "onboardingScreen.connecting" : "onboardingScreen.joinButton")}
           onPress={game.completeProfile}
           variant="pink"
         />
+        {!game.canEnterRoom && !game.isEntering ? (
+          <Text className="text-center text-xs" style={{ color: neon.magenta }}>
+            {t("onboardingScreen.nameRequiredHint")}
+          </Text>
+        ) : null}
         <View className="flex-row items-center justify-center gap-2">
           <Ionicons color={neon.textMuted} name="shield-checkmark-outline" size={16} />
           <Text className="text-center text-xs text-muted">

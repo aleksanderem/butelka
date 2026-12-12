@@ -59,3 +59,20 @@ describe("domyślny dobór treści w ustawieniach globalnych", () => {
     expect((await loadGlobalSettings()).contentSelection.levels).toEqual({ classic: 1 });
   });
 });
+
+describe("domyślne imię w ustawieniach globalnych", () => {
+  it("zapisane same spacje wczytują się jako puste imię", async () => {
+    store.set("butelka.globalSettings.v1", JSON.stringify({ name: "   " }));
+    expect((await loadGlobalSettings()).name).toBe("");
+  });
+
+  it('spacje na brzegach są ucinane: " Ola " -> "Ola"', async () => {
+    store.set("butelka.globalSettings.v1", JSON.stringify({ name: " Ola " }));
+    expect((await loadGlobalSettings()).name).toBe("Ola");
+  });
+
+  it("spacja między słowami zostaje", async () => {
+    store.set("butelka.globalSettings.v1", JSON.stringify({ name: " Ola Nowak " }));
+    expect((await loadGlobalSettings()).name).toBe("Ola Nowak");
+  });
+});

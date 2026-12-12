@@ -50,7 +50,8 @@ export async function loadGlobalSettings(): Promise<GlobalSettings> {
     if (!raw) return { ...EMPTY_GLOBAL_SETTINGS, contentSelection: defaultContentSelection() };
     const obj = JSON.parse(raw) as Record<string, unknown>;
     return {
-      name: typeof obj.name === "string" ? obj.name : "",
+      // Imię po trim: stare zapisane „   ” wczytuje się jako puste.
+      name: typeof obj.name === "string" ? obj.name.trim() : "",
       avatarId: (obj.avatarId as AvatarId | null) ?? null,
       colorId: (obj.colorId as PlayerColorId | null) ?? null,
       contentSelection: parseSelection(JSON.stringify(obj.contentSelection ?? {})),

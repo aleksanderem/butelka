@@ -548,6 +548,10 @@ export const UI: Record<string, Entry> = {
     pl: "Twoje imię",
     en: "Your name",
   },
+  "onboardingScreen.nameRequiredHint": {
+    pl: "Wpisz imię (co najmniej 2 znaki), aby wejść do pokoju.",
+    en: "Enter a name (at least 2 characters) to join the room.",
+  },
   "onboardingScreen.privacyNote": {
     pl: "Twoje imię i avatar będą widoczne dla innych graczy w pokoju",
     en: "Your name and avatar will be visible to other players in the room",

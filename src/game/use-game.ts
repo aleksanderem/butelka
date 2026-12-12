@@ -37,6 +37,7 @@ import { colorOrder, defaultSettings, makeRoomCode } from "@/game/data";
 import * as roomApi from "@/game/room-api";
 import { SPIN_MS } from "@/game/room-api";
 import type { EnterRoomParams, PlayerDoc, RoomDoc, VoteDoc } from "@/game/room-api";
+import { pickFreeAvatar, uniquePlayerName } from "@/game/player-names";
 import { parseHistory } from "@/game/round-history";
 import { withTimeout } from "@/game/with-timeout";
 import type {
@@ -512,7 +513,8 @@ export function useGame() {
 
   /** Auto-wypełnia onboarding domyślnym profilem z globalnych ustawień (jeśli ustawiony). */
   const seedProfileFromGlobals = useCallback(() => {
-    if (globalSettings.name) setPlayerName(globalSettings.name);
+    const defaultName = globalSettings.name.trim();
+    if (defaultName) setPlayerName(defaultName);
     if (globalSettings.avatarId) setAvatarId(globalSettings.avatarId);
     if (globalSettings.colorId) setColorId(globalSettings.colorId);
   }, [globalSettings]);
@@ -713,19 +715,25 @@ export function useGame() {
       }
       const i = playerDocs.length;
       const trimmed = name?.trim();
+      // Imię i avatar unikalne w pokoju — inaczej na jednym telefonie nie wiadomo, czyja tura.
+      const takenNames = playerDocs.map((p) => p.name);
+      const wanted = trimmed && trimmed.length > 0 ? trimmed : `Gracz ${i + 1}`;
       return roomApi
         .enterRoom({
           code: roomCode,
           asHost: false,
           clientId: botClientId(),
-          name: trimmed && trimmed.length > 0 ? trimmed : `Gracz ${i + 1}`,
-          avatarId: avatarOrder[i % avatarOrder.length],
+          name: uniquePlayerName(wanted, takenNames),
+          avatarId: pickFreeAvatar(
+            playerDocs.map((p) => p.avatarId),
+            avatarOrder
+          ),
           colorId: colorOrder[i % colorOrder.length],
         })
         .then(() => reload(roomCode))
         .catch(ignoreNetworkError);
     },
-    [playerDocs.length, reload, roomCode]
+    [playerDocs, reload, roomCode]
   );
 
   const spin = useCallback((): Promise<void> => {
