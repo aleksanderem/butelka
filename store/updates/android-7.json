@@ -1,0 +1,13 @@
+{
+  "platform": "android",
+  "build": 7,
+  "version": "1.1.0",
+  "notesPl": [
+    "Gracze dodani na jednym telefonie dostają różne imiona i różne awatary",
+    "Imię z samych spacji nie blokuje już przycisku bez słowa: gra mówi, że trzeba wpisać imię"
+  ],
+  "notesEn": [
+    "Players added on one phone get different names and different avatars",
+    "A name made only of spaces no longer blocks the button silently: the game tells you to enter a name"
+  ]
+}
