@@ -305,7 +305,7 @@ describe("publish", () => {
   });
 });
 
-describe.each([5, 6, 7])("store/updates/android-%i.json", (build) => {
+describe.each([5, 6, 7, 8])("store/updates/android-%i.json", (build) => {
   const path = fileURLToPath(new URL(`../../store/updates/android-${build}.json`, import.meta.url));
 
   it("przechodzi sprawdzenie skryptu i daje w grze wszystkie poprawki w obu językach", () => {

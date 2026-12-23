@@ -1,0 +1,13 @@
+{
+  "platform": "android",
+  "build": 8,
+  "version": "1.1.0",
+  "notesPl": [
+    "Na telefonie z angielskim gra od razu uruchamia się po angielsku",
+    "Po zmianie języka wszystkie napisy są w tym samym języku"
+  ],
+  "notesEn": [
+    "On a phone set to English, the game now starts in English right away",
+    "After you change the language, all text is in the same language"
+  ]
+}

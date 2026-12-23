@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 
 import { FullscreenClip } from "@/components/fullscreen-clip";
+import { initLang } from "@/game/language";
 import { IapProvider } from "@/iap/use-iap";
 
 import "../global.css";
@@ -34,8 +35,15 @@ export default function RootLayout(): JSX.Element | null {
 
   // Renderuj, gdy fonty się wczytają LUB gdy ich ładowanie zawiedzie — nigdy nie
   // zostawiaj użytkownika na czarnym ekranie, gdy font nie wstanie (np. na natywie).
-  const ready = fontsLoaded || fontError !== null;
+  const fontsReady = fontsLoaded || fontError !== null;
+  // Język ustalamy przed pierwszym renderem ekranów, żeby nie zaczęły po polsku.
+  const [langReady, setLangReady] = useState(false);
+  const ready = fontsReady && langReady;
   const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    void initLang().then(() => setLangReady(true));
+  }, []);
 
   useEffect(() => {
     if (ready) {

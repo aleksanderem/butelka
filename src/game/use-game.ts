@@ -12,7 +12,7 @@ import {
 } from "@/game/enter-attempt";
 import { errorMessageKey } from "@/game/error-message";
 import { checkJoinCode } from "@/game/join-check";
-import { initLang, setLang as applyLang, type Lang } from "@/game/language";
+import { getLang, setLang as applyLang, type Lang } from "@/game/language";
 import { setSoundsEnabled as applySoundsEnabled } from "@/lib/sounds";
 import { t } from "@/game/ui-strings";
 import {
@@ -148,17 +148,9 @@ export function useGame() {
   }, [globalSettings.soundsEnabled]);
 
   // Język treści (PL/EN). Moduł language trzyma stan dla pickera; tu mirror w stanie Reacta,
-  // żeby zmiana języka przerenderowała ekrany czytające helpery (catName/cardText itd.).
-  const [lang, setLangState] = useState<Lang>("pl");
-  useEffect(() => {
-    let alive = true;
-    void initLang().then((l) => {
-      if (alive) setLangState(l);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
+  // żeby zmiana języka przemontowała ekrany (key w app/index). initLang() kończy się w _layout,
+  // przed pierwszym renderem tego hooka.
+  const [lang, setLangState] = useState<Lang>(getLang);
   const setLanguage = useCallback(async (next: Lang) => {
     await applyLang(next);
     setLangState(next);

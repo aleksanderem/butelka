@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { Fragment, type JSX } from "react";
 
 import { Screen } from "@/components/screen";
 import { canShowUpdateScreen } from "@/game/app-update";
@@ -23,33 +23,35 @@ export default function HomeScreen(): JSX.Element {
 
   return (
     <Screen>
-      {game.stage === "entry" ? (
-        game.globalSettingsOpen ? (
-          <GlobalSettingsScreen game={game} />
-        ) : game.categoriesOpen ? (
-          <CategoriesScreen game={game} />
-        ) : visibleUpdate ? (
-          // key: zmiana języka montuje ekran od nowa, żeby wszystkie teksty były w jednym języku.
-          <UpdateScreen
-            key={game.lang}
-            lang={game.lang}
-            onLater={dismiss}
-            onUpdate={openStore}
-            update={visibleUpdate}
-          />
+      {/* key: zmiana języka montuje ekrany od nowa. React Compiler zapamiętuje wyniki t(),
+          więc zwykły rerender zostawiłby część tekstów w poprzednim języku. */}
+      <Fragment key={game.lang}>
+        {game.stage === "entry" ? (
+          game.globalSettingsOpen ? (
+            <GlobalSettingsScreen game={game} />
+          ) : game.categoriesOpen ? (
+            <CategoriesScreen game={game} />
+          ) : visibleUpdate ? (
+            <UpdateScreen
+              lang={game.lang}
+              onLater={dismiss}
+              onUpdate={openStore}
+              update={visibleUpdate}
+            />
+          ) : (
+            <StartScreen game={game} />
+          )
+        ) : game.stage === "profile" ? (
+          <OnboardingScreen game={game} />
+        ) : game.settingsOpen ? (
+          <SettingsScreen game={game} />
         ) : (
-          <StartScreen game={game} />
-        )
-      ) : game.stage === "profile" ? (
-        <OnboardingScreen game={game} />
-      ) : game.settingsOpen ? (
-        <SettingsScreen game={game} />
-      ) : (
-        <RoomScreen game={game} />
-      )}
+          <RoomScreen game={game} />
+        )}
 
-      <ApprovalModal game={game} />
-      <LeaveConfirmDialog game={game} />
+        <ApprovalModal game={game} />
+        <LeaveConfirmDialog game={game} />
+      </Fragment>
     </Screen>
   );
 }

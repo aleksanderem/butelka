@@ -3,7 +3,7 @@
 // jest puste — fallback do PL. UI-stringi samej aplikacji NIE są tu objęte (osobny zakres).
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { NativeModules, Platform } from "react-native";
+import { I18nManager, Platform, Settings } from "react-native";
 
 import type { Card, Category, ModeGroupRef, Setting } from "@/game/content-types";
 
@@ -16,10 +16,9 @@ let current: Lang = "pl";
 function deviceLocale(): string {
   try {
     if (Platform.OS === "ios") {
-      const s = NativeModules.SettingsManager?.settings;
-      return String(s?.AppleLocale ?? s?.AppleLanguages?.[0] ?? "");
+      return String(Settings.get("AppleLocale") ?? Settings.get("AppleLanguages")?.[0] ?? "");
     }
-    return String(NativeModules.I18nManager?.localeIdentifier ?? "");
+    return String(I18nManager.getConstants().localeIdentifier ?? "");
   } catch {
     return "";
   }
