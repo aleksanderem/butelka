@@ -40,7 +40,7 @@ Zbierz ekipę i odpal Butelkę. Reszta zrobi się sama.
 
 ## 1b. Store listing (EN — en-US, tłumaczenie; wgrane 2026-12-02)
 
-Grafiki: te same co PL (Play bierze grafiki z języka domyślnego).
+Ikona i baner: te same co PL. Zrzuty telefonu: własne, angielskie (`store/play/screenshots/en-US/`, od 2026-12-23).
 
 - App name (≤30): `Butelka: Truth or Dare` (22 zn.)
 - Short description (≤80): `Truth or dare for house parties — create a room, share the code, play together.` (79 zn.)
@@ -51,7 +51,7 @@ Grafiki: te same co PL (Play bierze grafiki z języka domyślnego).
 
 - Ikona: 512×512 PNG (mam `assets/images/icon.png` — przeskaluję do 512).
 - Feature graphic: 1024×500 PNG — WYMAGANE, Android-specyficzne, nie istnieje → dorobię (neonowy baner z logo/tytułem).
-- Zrzuty telefonu: min 2, maks 8. Uwaga: proporcja Play maks 2:1; zrzuty iOS 1284×2778 (2.16:1) są ciut za wysokie → przytnę do ≤2:1 (np. 1284×2568). Zestaw przygotuję z istniejących.
+- Zrzuty telefonu: 8 plansz 1440×2560 na język w `store/play/screenshots/{pl-PL,en-US}/`; generuje je `node store/play/render.cjs` z ujęć w `store/play/captures/`.
 - (Opcjonalnie) zrzuty tabletu 7"/10" — nieobowiązkowe (telefon-only).
 
 ## 3. Data Safety (kwestionariusz — odpowiednik App Privacy)
