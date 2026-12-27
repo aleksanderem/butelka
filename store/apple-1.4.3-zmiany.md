@@ -8,7 +8,7 @@ Nic nie zostało zgłoszone do Apple ani opublikowane w panelu treści.
 
 ## 1. Karty gry (paczka z content API, version 7)
 
-Karty są na serwerze (butelka-admin), nie w repozytorium. Aplikacja filtruje je teraz po stronie klienta: `src/game/alcohol-filter.ts`, wywołanie w `src/game/content-client.ts` (także dla starej paczki z cache). Wynik na paczce version 7: przed 5322 kart, po 5183, usunięte 139.
+Karty są na serwerze (butelka-admin), nie w repozytorium. Aplikacja filtruje je teraz po stronie klienta: `src/game/alcohol-filter.ts`, wywołanie w `src/game/content-client.ts` (także dla starej paczki z cache). Wynik pierwszej wersji (8070cffe) na paczce version 7: przed 5322 kart, po 5183, usunięte 139. Po poprawce (sekcja 1a): po 5131, usunięte 191.
 
 Usunięte według kategorii: party_melanz 33, party_melanz_hard 30, party_secrets 27, party_improv 16, group_vote_hot 8, no_touch_hot_group 3, party_no_filter 3, couple_explicit_public_risk 2, couple_very_hot_challenges 2, hot_contact_group 2, party_roast 2, after_dark_group 1, classic_no_drama 1, classic_vote 1, couple_explicit_roleplay 1, couple_private_tasks 1, group_private_invite 1, hot_questions_group 1, party_drama 1, party_karaoke 1, teen_creative 1, teen_performance 1.
 
@@ -155,6 +155,69 @@ Trwałe rozwiązanie (do decyzji Alexa): wyłączyć albo przepisać te karty w 
 | party_secrets_r094               | Zadzwoń teraz do kogoś, kto był z tobą na ostatniej mocnej imprezie, i poproś o jedną historię o sobie, której sam nie pamiętasz — albo wypij.                 | usunięta z gry (filtr) |
 | teen_creative_r019               | Jesteś komentatorem sportowym — zrelacjonuj na żywo i z pełnym przejęciem, jak osoba obok sięga po szklankę i robi łyk.                                        | usunięta z gry (filtr) |
 | teen_performance_r033            | Wciel się w narratora filmu przyrodniczego i ściszonym głosem opisuj, jak osoba z grupy sięga po napój w swoim naturalnym środowisku.                          | usunięta z gry (filtr) |
+
+### 1a. Poprawka po uwagach Reviewera: karty o upojeniu (52 karty)
+
+Reviewer wskazał karty, które po pierwszym filtrze pokazywały upojenie jako zabawę („trzeźwy”, „nietrzeźwy”, „zalany”, „drink in hand”). Filtr zna teraz te słowa (PL: trzeźw*, zalan*, upi*, zakrapian*, nawalon/naprut/schlan; EN: sober, drink in hand, heavy night, round's on me, more gone than, messed-up state, woke up after a party, don't remember a thing), a karty, które mówią o upojeniu tylko kontekstem (luki w pamięci, kac, „jeszcze jedna”, „świat wiruje”), są na liście `BLOCKED_CARD_IDS`. Przejrzałem wszystkie 5322 karty paczki version 7 szerokim wyszukiwaniem słów o alkoholu, upojeniu i ich skutkach oraz ręcznie całe kategorie party_melanz i party_melanz_hard.
+
+Nowy wynik na paczce version 7: przed 5322 kart, po 5131, usunięte 191 (139 z pierwszej wersji + 52 poniżej).
+
+Dodatkowo usunięte według kategorii: party_melanz_hard 21, party_melanz 11, party_secrets 9, party_improv 5, party_karaoke 2, classic_vote 1, consent_play_group 1, hot_questions_group 1, party_drama 1.
+
+| cardId                   | przed (PL)                                                                                                                                                           | po                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| classic_vote_r051        | Która osoba w grupie najczęściej mówi "ja stawiam" i potem dyskretnie liczy, kto jest jej winien?                                                                    | usunięta z gry (filtr) |
+| consent_play_group_r032  | Powiedz wprost, czego chcesz dziś dotknąć u jednej z osób w tym pokoju — a potem przyznaj, czy odważyłbyś się o to poprosić na trzeźwo.                              | usunięta z gry (filtr) |
+| hot_questions_group_r023 | Pierwsza rzecz, na którą zwracasz uwagę u kogoś nago — i ta, do której nigdy się nie przyznasz na trzeźwo?                                                           | usunięta z gry (filtr) |
+| party_drama_r079         | Typujcie, kto z grupy potrafiłby pocałować kogoś na imprezie, a rano przekonywać wszystkich, że nic nie pamięta.                                                     | usunięta z gry (filtr) |
+| party_improv_r005        | Jesteś trzeźwym przyjacielem, który odbiera kogoś z imprezy o 5 rano — zagraj tę scenę solo, łącznie z monologiem w drodze do domu.                                  | usunięta z gry (filtr) |
+| party_improv_r024        | Wcielcie się z osobą po lewej w dwie osoby, które rano nie pamiętają, skąd się znają, i na siłę udają, że wszystko jest oczywiste.                                   | usunięta z gry (filtr) |
+| party_improv_r050        | Zagraj instruktażowy film, jak prawidłowo udawać trzeźwego przed rodzicami — pokaż krok po kroku każdą technikę na sobie.                                            | usunięta z gry (filtr) |
+| party_improv_r052        | Odegraj scenę porannego telefonu od osoby, z którą wczoraj wymieniłeś numery, ale kompletnie nie pamiętasz, kto to jest — blefuj, aż się wyda.                       | usunięta z gry (filtr) |
+| party_improv_r091        | Zagłosujcie, kto z grupy najbardziej przekonująco udałby trzeźwego na porannej rozmowie o pracę — zwycięzca ma 30 sekund, żeby udowodnić wybór.                      | usunięta z gry (filtr) |
+| party_karaoke_r009       | Zanuć hymn Polski, ale w rytmie reggae, kiwając się jak na plaży.                                                                                                    | usunięta z gry (filtr) |
+| party_karaoke_r073       | Wyznaj, którą piosenkę znasz słowo w słowo, choć nigdy nie przyznałbyś się do tego trzeźwy.                                                                          | usunięta z gry (filtr) |
+| party_melanz_hard_r012   | Odegraj rekonstrukcję momentu, w którym ostatnio powiedziałeś „obiecuję, że to już ostatni” — łącznie z tym, co było potem.                                          | usunięta z gry (filtr) |
+| party_melanz_hard_r018   | Opowiedz o nocy, której fragment do dziś masz wyłącznie z relacji świadków, bo sam nic nie pamiętasz.                                                                | usunięta z gry (filtr) |
+| party_melanz_hard_r029   | Wskazujemy jednocześnie osobę, która prędzej zgubi telefon, klucze i godność, niż przyzna, że pora do domu.                                                          | usunięta z gry (filtr) |
+| party_melanz_hard_r030   | Opisz najgorszy poranek po, jaki pamiętasz — gdzie się obudziłeś, w czym i z jakim pierwszym pytaniem w głowie.                                                      | usunięta z gry (filtr) |
+| party_melanz_hard_r038   | Na trzy wskazujemy osobę, która dziś jako pierwsza powie „ja stawiam” i zostanie z tym rachunkiem zupełnie sama.                                                     | usunięta z gry (filtr) |
+| party_melanz_hard_r039   | Opowiedz, jak wyglądała twoja ostatnia podróż taksówką do domu nad ranem — i czy kierowca zasłużył na napiwek, czy na medal za cierpliwość.                          | usunięta z gry (filtr) |
+| party_melanz_hard_r040   | Odegraj scenę zamawiania kebaba o trzeciej w nocy: od momentu, gdy nie możesz zdecydować, po chwilę, gdy próbujesz wytłumaczyć panu, że jesteś trzeźwy.              | usunięta z gry (filtr) |
+| party_melanz_hard_r046   | Opisz najbardziej kreatywne miejsce, w którym kiedykolwiek obudziłeś się po imprezie, nie pamiętając, jak tam dotarłeś.                                              | usunięta z gry (filtr) |
+| party_melanz_hard_r049   | Wciel się na minutę w tę osobę z każdej ekipy, która na koniec nocy chce „jeszcze gdzieś iść”, gdy reszta ledwo stoi — przekonuj grupę z pełnym przekonaniem.        | usunięta z gry (filtr) |
+| party_melanz_hard_r050   | Jaki masz osobisty próg, po przekroczeniu którego z całą pewnością wiesz, że jutro będzie bolało — i czy kiedykolwiek się przy nim zatrzymałeś?                      | usunięta z gry (filtr) |
+| party_melanz_hard_r053   | Jaki gatunek imprezowicza z ciebie wychodzi po przekroczeniu pewnej granicy: filozof, płaczek, wojownik czy ten, co śpi w kącie? Opowiedz konkretny przykład.        | usunięta z gry (filtr) |
+| party_melanz_hard_r054   | Pokaż na żywo, jak tłumaczysz znajomemu skiomplikowaną teorię o życiu o piątej nad ranem — z pełnym przekonaniem, że właśnie odkryłeś sens wszechświata.             | usunięta z gry (filtr) |
+| party_melanz_hard_r055   | Opowiedz o przypadkowej osobie z imprezy, z którą przegadałeś pół nocy jak z najlepszym przyjacielem, a której imienia rano nie potrafiłeś sobie przypomnieć.        | usunięta z gry (filtr) |
+| party_melanz_hard_r064   | Opowiedz o najdroższej rundzie, jaką kiedykolwiek postawiłeś z fantazji, i czy ktoś w ogóle docenił ten gest, czy wszystko poszło w niepamięć.                       | usunięta z gry (filtr) |
+| party_melanz_hard_r066   | Wciel się w siebie próbującego zachować powagę podczas rozmowy z kimś, na kim ci zależy, w momencie, gdy świat lekko wiruje — pokaż tę walkę o godność.              | usunięta z gry (filtr) |
+| party_melanz_hard_r070   | Odegraj scenę porannego odnajdywania własnych rzeczy po imprezie: telefon, klucze, jedna noga buta i resztki godności rozsiane po mieszkaniu.                        | usunięta z gry (filtr) |
+| party_melanz_hard_r080   | Pokaż w jednej krótkiej scenie, jak wygląda twoje przejście od „jeszcze tylko jeden” do „dobra, ostatni, serio”, które oboje wiecie, że nie jest ostatni.            | usunięta z gry (filtr) |
+| party_melanz_hard_r083   | Opowiedz o sytuacji, w której to ty byłeś tym, kto musiał ogarniać kogoś bardziej zalanego od siebie — i czy żałowałeś, że w ogóle się tego podjąłeś.                | usunięta z gry (filtr) |
+| party_melanz_hard_r089   | Opowiedz o najgorszym połączeniu jedzenia, jakie pochłonąłeś po nocy, kierując się wyłącznie głodem, a nie zdrowym rozsądkiem.                                       | usunięta z gry (filtr) |
+| party_melanz_hard_r091   | Odegraj rozmowę telefoniczną z bliskim, w której z całych sił udajesz, że wszystko jest pod kontrolą, choć tło i twój stan mówią coś zupełnie innego.                | usunięta z gry (filtr) |
+| party_melanz_hard_r092   | Komu z obecnych zrobiłeś kiedyś na imprezie coś, za co nigdy formalnie nie przeprosiłeś, bo łatwiej było udawać, że żadne z was tego nie pamięta?                    | usunięta z gry (filtr) |
+| party_melanz_r016        | Odegraj scenkę dzwonienia po taksówkę o czwartej nad ranem, kiedy nie pamiętasz, gdzie jesteś ani jak się nazywa ulica.                                              | usunięta z gry (filtr) |
+| party_melanz_r024        | Pokaż minę, jaką robisz, gdy ktoś o świcie proponuje 'jeszcze jedną i kończymy' — i zagraj cały moment kapitulacji.                                                  | usunięta z gry (filtr) |
+| party_melanz_r025        | Kto z grupy następnego dnia napisze najdłuższą wiadomość z przeprosinami za rzeczy, których nikt nawet nie pamięta?                                                  | usunięta z gry (filtr) |
+| party_melanz_r035        | Odegraj rozmowę telefoniczną z mamą o dziewiątej rano, gdy jeszcze nie dotarłeś do domu — postaraj się brzmieć trzeźwo i godnie.                                     | usunięta z gry (filtr) |
+| party_melanz_r036        | Kogo z obecnych musiałeś kiedyś odprowadzić do domu i jak bardzo było to widowiskowe?                                                                                | usunięta z gry (filtr) |
+| party_melanz_r063        | Odegraj poranne spojrzenie w lustro po naprawdę mocnej nocy — całą gamę emocji od szoku, przez wstyd, po niepokojącą akceptację.                                     | usunięta z gry (filtr) |
+| party_melanz_r067        | Odegraj scenkę zamawiania kebaba o czwartej nad ranem, kiedy ledwo składasz zdanie, a bardzo zależy ci, żeby wszystko było idealnie.                                 | usunięta z gry (filtr) |
+| party_melanz_r068        | Opowiedz o najbardziej żenującym sposobie, w jaki ktoś przyłapał cię w mocno nietrzeźwym stanie.                                                                     | usunięta z gry (filtr) |
+| party_melanz_r071        | Po której imprezie obudziłeś się w miejscu, którego się zupełnie nie spodziewałeś, i jak wybrnąłeś?                                                                  | usunięta z gry (filtr) |
+| party_melanz_r072        | Wybierz osobę, której pozwoliłbyś przeczytać twoją historię wiadomości z ostatniej mocno zakrapianej nocy — i powiedz, czego najbardziej się boisz, że tam znajdzie. | usunięta z gry (filtr) |
+| party_melanz_r078        | Odegraj scenkę, w której o świcie przekonujesz samego siebie w lustrze, że dasz radę pójść jutro do pracy — i przegrywasz tę kłótnię.                                | usunięta z gry (filtr) |
+| party_secrets_r003       | Co ostatnio zwróciłeś na czyjejś imprezie i gdzie dokładnie to wylądowało?                                                                                           | usunięta z gry (filtr) |
+| party_secrets_r004       | Opowiedz o nocy, której fragmentu do dziś nie pamiętasz, i co ludzie Ci potem o niej powiedzieli.                                                                    | usunięta z gry (filtr) |
+| party_secrets_r007       | Gdzie obudziłeś się po imprezie, kompletnie nie wiedząc, jak się tam znalazłeś?                                                                                      | usunięta z gry (filtr) |
+| party_secrets_r033       | Do kogo wśród nas czułeś kiedyś po imprezie coś, czego nigdy nie przyznałeś tej osobie na trzeźwo?                                                                   | usunięta z gry (filtr) |
+| party_secrets_r048       | Komu fałszywie przysięgałeś, że nic nie pamiętasz z tamtej nocy, choć pamiętasz każdą sekundę?                                                                       | usunięta z gry (filtr) |
+| party_secrets_r054       | Co odwaliłeś jako rzekomo trzeźwy kierowca albo opiekun grupy, choć sam ledwo trzymałeś się na nogach?                                                               | usunięta z gry (filtr) |
+| party_secrets_r062       | Jaki najgorszy stan zataiłeś przed rodziną albo współlokatorem, wślizgując się do domu nad ranem?                                                                    | usunięta z gry (filtr) |
+| party_secrets_r068       | Kogo musiałeś kiedyś nad ranem odwozić, czyścić albo pilnować i do dziś masz mu to za złe, choć nigdy nie powiedziałeś?                                              | usunięta z gry (filtr) |
+| party_secrets_r092       | Wciel się w siebie z imprezy, gdy próbujesz wyglądać na zupełnie trzeźwego przed kimś, przed kim absolutnie nie chciałeś się skompromitować.                         | usunięta z gry (filtr) |
 
 ## 2. Nazwy kategorii z paczki (podmieniane w aplikacji)
 

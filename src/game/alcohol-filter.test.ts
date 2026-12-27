@@ -62,7 +62,48 @@ const MUST_KEEP = [
   "classic_dare_r090", // strzał na meczu
   "couple_aftercare_r012", // woda / coś do picia w opiece
   "teen_performance_r008", // reklama szklanki wody
-  "party_melanz_hard_r039", // „napiwek”
+];
+
+// Karty o upojeniu jako żarcie lub temacie (uwagi Reviewera do 8070cffe i przegląd paczki v7).
+const MUST_BLOCK_INTOXICATION = [
+  // wskazane przez Reviewera
+  "party_secrets_r054", // „rzekomo trzeźwy kierowca”
+  "party_improv_r050", // udawanie trzeźwego przed rodzicami
+  "party_improv_r005", // „trzeźwy przyjaciel” o 5 rano
+  "party_improv_r091", // udawanie trzeźwego na rozmowie o pracę
+  "party_karaoke_r009", // EN „with a drink in hand”
+  "party_karaoke_r073", // „nie przyznałbyś się trzeźwy”
+  "party_melanz_r035", // „brzmieć trzeźwo” o 9 rano
+  "party_melanz_r068", // „mocno nietrzeźwy stan”
+  "party_melanz_hard_r040", // kebab o 3 w nocy, „jestem trzeźwy”
+  "party_melanz_hard_r083", // „bardziej zalanego od siebie”
+  "party_secrets_r033", // „na trzeźwo”
+  "party_secrets_r092", // udawanie trzeźwego
+  // znalezione w przeglądzie wszystkich 5322 kart
+  "consent_play_group_r032", // „na trzeźwo”
+  "hot_questions_group_r023", // „na trzeźwo”
+  "party_melanz_r072", // „mocno zakrapiana noc”
+  "party_melanz_hard_r018", // noc, której nie pamiętasz
+  "party_melanz_hard_r046", // obudziłeś się, nie pamiętając jak
+  "party_secrets_r007", // obudziłeś się, nie wiedząc jak
+  "party_drama_r079", // „nic nie pamięta”
+  "party_melanz_hard_r092", // udawanie, że nikt nie pamięta
+  "party_melanz_hard_r039", // taksówka nad ranem, medal za cierpliwość
+  "party_melanz_hard_r066", // „świat lekko wiruje”
+  "party_melanz_hard_r080", // „jeszcze tylko jeden” → „ostatni, serio”
+  "party_melanz_r024", // „jeszcze jedną i kończymy”
+  "party_melanz_hard_r064", // najdroższa runda
+  "party_secrets_r003", // co „zwróciłeś” na imprezie
+  "party_secrets_r062", // „w jakim stanie” wróciłeś
+  "classic_vote_r051", // EN „this round's on me”
+];
+
+// Karty neutralne mimo podobnych słów — mają zostać.
+const MUST_KEEP_EXTRA = [
+  "classic_vote_r006", // „jeszcze jeden odcinek”
+  "party_karaoke_r029", // „ostatnia piosenka”
+  "party_melanz_r083", // podziękowanie za bezpieczny powrót
+  "couple_gratitude_r034", // „podałem ci coś do picia” (opieka)
 ];
 
 describe("alcohol-filter", () => {
@@ -72,6 +113,31 @@ describe("alcohol-filter", () => {
 
   it.each(MUST_KEEP)("zostawia kartę bez alkoholu: %s", (id) => {
     expect(isAlcoholCard(byId(id))).toBe(false);
+  });
+
+  it.each(MUST_BLOCK_INTOXICATION)("odrzuca kartę o upojeniu: %s", (id) => {
+    expect(isAlcoholCard(byId(id))).toBe(true);
+  });
+
+  it.each(MUST_KEEP_EXTRA)("zostawia neutralną kartę: %s", (id) => {
+    expect(isAlcoholCard(byId(id))).toBe(false);
+  });
+
+  it("po filtrze żadna karta nie mówi o trzeźwości ani upojeniu", () => {
+    const intox =
+      /trzeźw|zalan|zakrapian|\bsober\b|drink\s+in\s+hand|more\s+gone\s+than|messed-up\s+state/iu;
+    const fields = [
+      "textPl",
+      "altSoftPl",
+      "altHardPl",
+      "textEn",
+      "altSoftEn",
+      "altHardEn",
+    ] as const;
+    const left = cards.filter((c) => !isAlcoholCard(c));
+    expect(
+      left.filter((c) => fields.some((f) => intox.test(c[f] ?? ""))).map((c) => c.cardId)
+    ).toEqual([]);
   });
 
   it("po filtrze żadna karta nie zawiera słów z kryterium odbioru w znaczeniu alkoholowym", () => {
@@ -99,6 +165,10 @@ describe("alcohol-filter", () => {
       "drunk",
       "booze",
       "or takes a sip",
+      "na trzeźwo",
+      "nietrzeźwy",
+      "bardziej zalanego",
+      "act sober",
     ]) {
       expect(mentionsAlcohol(text)).toBe(true);
     }
