@@ -1,0 +1,1706 @@
+{
+ "source": "content API v1, paczka version 7 (pobrana 2026-12-27), karty pasujące do szerokiego wyszukiwania słów o alkoholu i piciu",
+ "cards": [
+  {
+   "cardId": "after_dark_group_r043",
+   "textPl": "Wypij łyk drinka z ust wybranej osoby — ona trzyma go między wargami, a Ty bierzesz tyle, ile sama zechce Ci oddać.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Take a sip of their drink straight from your chosen person's lips — they hold it between their teeth, and you take only as much as they're willing to give.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_chaos_r009",
+   "textPl": "Ogłoś, że od teraz nikomu nie wolno pokazać zębów w uśmiechu; pierwsza osoba, która się zapomni, przejmuje twoją kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Announce that from now on nobody is allowed to show their teeth when smiling — the first person who slips up takes your turn.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_chaos_r029",
+   "textPl": "Wprowadź zasadę, że do końca rundy nikt nie może używać rąk; kto ich użyje, oddaje swoją kolejkę tobie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "New rule: for the rest of the round nobody is allowed to use their hands — anyone who does forfeits their turn to you.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_chaos_r049",
+   "textPl": "Rzuć w grupę kategorią, na przykład owoce, i każ każdemu szybko podać hasło; kto się zawaha lub powtórzy, przejmuje twoją kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Throw out a category — say, fruits — and have everyone rapid-fire a word; anyone who hesitates or repeats one takes your turn.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_dare_r011",
+   "textPl": "Pokaż samą mimiką i gestami, jak wygląda Twój poranek, zanim wypijesz pierwszą kawę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Using only your face and gestures, show what your morning looks like before your first cup of coffee.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_dare_r019",
+   "textPl": "Zrób toast, który zaczyna się wzniośle, a kończy całkowicie absurdalnie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a toast that starts off deeply heartfelt and ends in complete absurdity.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_dare_r043",
+   "textPl": "Zrelacjonuj na żywo jak komentator sportowy to, że osoba obok sięga po szklankę i bierze łyk.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Commentate live, sports-style, as the person next to you picks up their glass and takes a sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_dare_r073",
+   "textPl": "Odegraj kelnera w wytwornej restauracji, który z namaszczeniem podaje grupie wodę z kranu jak najdroższe wino.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a waiter at an upscale restaurant who ceremoniously presents tap water to the group as if it's the finest wine in the cellar.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_dare_r090",
+   "textPl": "Naśladuj reakcję widowni na mecz: ciszę przed strzałem, narastający pomruk i wybuch radości — wszystko sam, w piętnaście sekund.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Imitate a crowd at a soccer match: the silence before the shot, the rising murmur, and the eruption of joy — all by yourself, in fifteen seconds.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_no_drama_r041",
+   "textPl": "Co kupiłeś kompletnie pod wpływem chwili i ani razu tego nie żałowałeś?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's something you bought on a total impulse that you've never once regretted?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_no_drama_r077",
+   "textPl": "Wymyśl na poczekaniu nazwę i charakter koktajlu, który najlepiej oddawałby nastrój dzisiejszego wieczoru.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Invent a name and personality for a cocktail that perfectly captures the vibe of tonight.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_performance_r024",
+   "textPl": "Wygłoś toast weselny dla dwóch losowych osób z grupy, wymyślając historię ich wielkiej miłości na poczekaniu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a wedding toast for two random people in the group, inventing their great love story on the spot.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "classic_vote_r025",
+   "textPl": "Typujcie, kto z grupy najbardziej zmienia się po dwóch piwach, a kto wygląda dokładnie tak samo. Pokażcie obie osoby.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Guess who transforms most after two drinks — and who looks exactly the same. Point to both.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "consent_play_group_r038",
+   "textPl": "Wybierz osobę i zdecyduj wspólnie: ona dyktuje warunki tej rundy, czy ty — ten, kto nie wybiera, ma prawo w każdej chwili powiedzieć \"koniec\".",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick someone and decide together: does she call the shots this round, or do you — but whoever doesn't get to choose has the right to say 'done' at any point.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_aftercare_r012",
+   "textPl": "Przynieś drugiej osobie wodę albo coś dobrego do picia, zanim zapyta — po prostu zadbaj o nią pierwszy.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Bring the other person water or something nice to drink before they even ask -- just take care of them first.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_choice_cards_r045",
+   "textPl": "Co dziś wybierasz na deser: kostkę czekolady topioną na skórze partnera, czy łyk zimnego napoju trzymany w ustach tuż przed pocałunkiem?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What do you want for dessert: a square of chocolate melted slowly on your partner's skin, or a sip of something ice cold held in your mouth right before a kiss?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_deep_talk_r081",
+   "textPl": "Wybierz jedno: opowiedzieć mi o swoim największym żalu wobec mnie albo o najgłębszej wdzięczności — i nie wybieraj łatwiejszego.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick one: tell me about your deepest regret toward me, or your deepest gratitude — and don't pick the easier one.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_oral_r010",
+   "textPl": "Weź do ust kostkę lodu albo łyk czegoś zimnego i dopiero potem zacznij go pieścić — niech poczuje kontrast na własnej skórze.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Take a sip of something ice cold or pop a cube in your mouth, then go down on him — let him feel the contrast on his most sensitive skin.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_oral_r025",
+   "textPl": "Powiedz wprost, czy wolisz, gdy partner po skończeniu połyka, czy gdy spuszczasz mu się na pierś — i dlaczego właśnie to cię kręci.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be honest: do you prefer when your partner swallows after you finish, or when you come on their chest — and why does that specific thing get you off?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_oral_r047",
+   "textPl": "Weź łyk musującego napoju i trzymaj go w ustach, gdy zaczynasz mu robić loda — niech bąbelki pracują razem z twoim językiem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Take a sip of something fizzy and keep it in your mouth when you start going down on him — let the bubbles work alongside your tongue.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_oral_r078",
+   "textPl": "Wybierz dla siebie zakład: jeśli wytrzymasz pięć minut jego ust bez dojścia, ty rządzisz resztą nocy; jeśli pękniesz wcześniej, robisz wszystko, co on każe.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Make a bet: if you can last five minutes of his mouth without coming, you call the shots for the rest of the night — if you crack early, you do whatever he says.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_oral_r086",
+   "textPl": "Wybierz finał dla tej rundy: kończysz go w ustach i przełykasz wszystko, czy doprowadzasz go ręką, kierując strumień dokładnie tam, gdzie chcesz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Choose how this round ends: you finish him in your mouth and swallow everything, or you bring him with your hand and direct where he comes.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_public_risk_r029",
+   "textPl": "Zamów drugiej osobie drinka i podając go, szepnij jej do ucha jedną brudną obietnicę na później — tak cicho, żeby barman widział tylko niewinny uśmiech.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Order your partner a drink, and when you hand it to them, whisper one dirty promise for later — quiet enough that the bartender only sees an innocent smile.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_public_risk_r060",
+   "textPl": "Zaproponuj toast, którego prawdziwego sensu nie zna nikt poza wami — tak dobrany, żeby druga osoba zarumieniła się, podnosząc kieliszek.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Propose a toast whose real meaning only the two of you know — pick it well enough that your partner blushes when they raise their glass.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_public_risk_r070",
+   "textPl": "Wybierz: oddajesz dziś drugiej osobie pełną kontrolę i robisz dokładnie to, co ci szepnie, czy przejmujesz ją całą i przez resztę nocy to ty wydajesz polecenia.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Choose: you give your partner complete control tonight and do exactly what they whisper — or you take it all and call every shot for the rest of the night, no arguments.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_roleplay_r025",
+   "textPl": "Fotograf i modelka na zamkniętej sesji: jedno wydaje suche komendy o pozach, drugie wykonuje każdą, aż „ostatnie ujęcie” okazuje się czymś, czego aparat już nie nagrywa.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Photographer and model at a closed-door shoot: one issues dry instructions about poses, the other executes every single one, until the \"final shot\" turns out to be something the camera isn't recording.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_explicit_roleplay_r030",
+   "textPl": "Barman zna jeden drink, który „działa od razu”, i podaje go nieznajomej przy zamkniętym już lokalu; resztę nocy gracie tak, jakby naprawdę zadziałał.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "The bartender knows one drink that \"hits instantly\" and serves it to a stranger after last call; play the rest of the night as if it actually worked.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_fantasies_r005",
+   "textPl": "W swojej ulubionej fantazji wolisz prowadzić i dyktować każdy ruch, czy oddać kontrolę i robić dokładnie to, co ci każą?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "In your favorite fantasy, do you prefer to be in charge and call every shot, or do you hand over control and do exactly what you're told?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_fantasies_r075",
+   "textPl": "Gdybyś miał(a) wyreżyserować naszą najgorętszą scenę jak film — od pierwszego ujęcia po ostatnie — jak brzmi pierwsze zdanie, które mówię na wejściu?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "If you were directing our hottest scene like a film — from the first shot to the last — what's the opening line I deliver when I walk in?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_gratitude_r034",
+   "textPl": "Kiedy ostatnio zrobiłem Ci coś do jedzenia albo nalałem picia bez pytania, a Ty poczułeś, że jestem obok?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "When did I last make you something to eat or pour you a drink without being asked, and did you feel me there in that moment?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_gratitude_r047",
+   "textPl": "Za jaki Twój gest pojednania, który zrobiłeś pierwszy, choć to nie była Twoja wina, jesteś sobie dziś wdzięczny?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Which peace offering you made first — even though it wasn't your fault — are you grateful to yourself for today?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_private_tasks_r040",
+   "textPl": "Zdecyduj, kto dziś jako pierwszy zostaje całkowicie nagi, a kto pozostaje ubrany i dyktuje warunki.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Decide who gets completely naked first tonight, and who stays dressed and calls the shots.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_private_tasks_r046",
+   "textPl": "Zagłosujcie, które z Was szybciej traci kontrolę pod wpływem dotyku — i właśnie ten ktoś dziś dostaje dłuższą grę wstępną.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote on who loses control faster under their partner's touch — that person gets the longer foreplay tonight.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_very_hot_challenges_r025",
+   "textPl": "Niech wybierze rolę na tę rundę: ona rozkazuje, a ty słuchasz, czy odwrotnie — i ten ktoś rządzi do końca.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "She picks the dynamic for this round: she calls the shots and you obey, or you do — whoever chooses is in charge until the end.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_very_hot_challenges_r043",
+   "textPl": "Nalej odrobinę wina na jej skórę i zlizuj je powoli, nie pomijając ani jednej kropli.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pour a little wine on her skin and lick it off slowly, not missing a single drop.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_very_hot_challenges_r047",
+   "textPl": "Zawiąż jej oczy i podawaj do ust różne rzeczy — kostkę lodu, łyk wina, kawałek owocu — a ona ma zgadnąć, nie patrząc.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Blindfold her and put different things in her mouth — an ice cube, a sip of wine, a piece of fruit — and she has to guess without looking.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "couple_very_hot_questions_r078",
+   "textPl": "Gdybyś dziś dyktował(a) wszystkie zasady, ile razy kazał(byś) mi prosić, zanim w końcu pozwolił(byś) mi dojść?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "If you were calling all the shots tonight, how many times would you make me beg before finally letting me come?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_private_invite_r060",
+   "textPl": "Zdradź, do kogo z grupy podszedłbyś z drinkiem jako pretekstem, gdybyś chciał tylko zostać przy nim chwilę dłużej.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Admit who in this group you'd walk over to with a drink as an excuse, just to stand next to them a little longer.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r026",
+   "textPl": "Typujcie osobę, która uprawiała seks w najdziwniejszym miejscu — wskazany zdradza miejsce albo dopłaca łykiem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote for the person who's had sex in the most unusual place — the nominee reveals the location or takes a sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r032",
+   "textPl": "Głosowanie: kto najchętniej zgodziłby się tu na trójkąt? Wytypowany odpowiada szczerze albo bierze łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote: who here would be most down for a threesome? The nominee answers honestly — or drinks.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r046",
+   "textPl": "Typujcie osobę, która zrobiłaby tu najwięcej, gdyby nikt potem nie pamiętał — wskazany zdradza jedną rzecz albo bierze łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote for who would do the most tonight if nobody remembered it tomorrow — the nominee reveals one thing or takes a sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r056",
+   "textPl": "Typujcie osobę, która zdradziła kiedyś partnera i nigdy się nie przyznała — wskazany odpowiada szczerze albo bierze podwójnego łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote for who has cheated on a partner and never told anyone — the nominee answers honestly or takes a double sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r062",
+   "textPl": "Wskażcie osobę, która ma najdłuższą listę miejsc, gdzie marzy o seksie — wytypowany zdradza jedno albo bierze łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Point to who has the longest bucket list of places to have sex — the nominee reveals one spot or takes a sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r068",
+   "textPl": "Typujcie osobę, która zgodziłaby się tu rozebrać do bielizny za podwójnego shota — wskazany decyduje, czy to zrobić.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote for who would strip down to their underwear for a double shot right now — the nominee decides whether to go for it.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r071",
+   "textPl": "Głosowanie: kto tu uprawiałby seks codziennie, gdyby tylko miał z kim? Wytypowany odpowiada szczerze albo bierze łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote: who would have sex every single day if they had someone to do it with? The nominee answers honestly or drinks.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r072",
+   "textPl": "Wskażcie osobę, która najszybciej zdradziłaby najgłębszą fantazję, gdyby ktoś ją tu pocałował — wytypowany się broni.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Point to who would spill their deepest fantasy fastest if someone kissed them right now — the nominee makes their case.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "group_vote_hot_r078",
+   "textPl": "Głosowanie: kto tu nigdy nie odmówiłby seksu po kłótni? Wytypowany odpowiada szczerze albo bierze łyka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote: who here would never turn down makeup sex after a fight? The nominee answers honestly or drinks.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "hot_contact_group_r032",
+   "textPl": "Wybierz osobę i daj jej wybór: liże Ci sól z dłoni jak do tequili albo zdejmuje Ci zębami coś, co masz na nadgarstku.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give your chosen person a choice: they lick salt off your hand tequila-style, or they use their teeth to take something off your wrist.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "hot_contact_group_r067",
+   "textPl": "Weź łyk swojego drinka i podaj go wybranej osobie prosto z ust do ust, jeśli oboje tego chcecie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Take a sip of your drink and pass it directly from your mouth to your chosen person's — if you're both into it.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "hot_questions_group_r005",
+   "textPl": "Flirt na trzeźwo czy flirt po dwóch drinkach — kiedy jesteś groźniejszy?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Flirting sober vs. flirting after two drinks — when are you actually dangerous?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "no_touch_hot_group_r005",
+   "textPl": "Wybierz osobę, z którą po pijaku miałbyś najgroźniejszą chemię, i powiedz w jednym zdaniu, dlaczego to byłby zły pomysł.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick the person you'd have the most dangerous chemistry with when drunk, and explain in one sentence exactly why it would be a terrible idea.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "no_touch_hot_group_r013",
+   "textPl": "Wygłoś trzydziestosekundowy flirtujący tekst poderwania skierowany do lampy albo butelki, ale tak, jakby od tego zależało Twoje życie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Deliver a 30-second pick-up monologue aimed at a lamp or a bottle, but perform it like your life depends on landing it.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "no_touch_hot_group_r031",
+   "textPl": "Zamów u wybranej osoby drinka wyłącznie spojrzeniem i mimiką, bez jednego słowa, aż zgadnie, czego chcesz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Order a drink from the person you pick using only your eyes and facial expressions — no words — until they guess what you want.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "no_touch_hot_group_r080",
+   "textPl": "Wybierz osobę, z którą zostałbyś na ostatniego drinka po wyjściu wszystkich, i powiedz, czego naprawdę dotyczyłaby ta ostatnia rozmowa.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick the person you'd stay for one last drink with after everyone leaves, and say what the conversation would actually be about.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_drama_r040",
+   "textPl": "Typujcie: kto z grupy najprędzej wdałby się w romans z kimś zajętym i przekonywał wszystkich, że to nie jego wina?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Place your bets: who in the group would most likely get involved with someone who's taken and convince everyone it's not their fault?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_drama_r060",
+   "textPl": "Jaką wiadomość typu 'tęsknię' wysłałeś po pijaku osobie, która już dawno nie powinna była tego dostać?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What drunk 'I miss you' text did you send to someone who absolutely should not have been getting it anymore?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_drama_r082",
+   "textPl": "Wygłoś toast za parę, której obie strony tu nie ma, tak żeby zabrzmiał jak życzenia, a był złośliwą prognozą rozpadu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a toast to a couple who aren't here — make it sound like warm wishes while every word is actually a vicious prediction that they won't last.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r001",
+   "textPl": "Wciel się w samozwańczego króla tego melanżu i przez minutę wygłaszaj orędzie do poddanych — wymieniaj zasady, których wszyscy muszą od dziś przestrzegać.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Appoint yourself the self-proclaimed king of this party and spend one minute delivering a royal decree to your subjects — lay down the laws everyone must follow from this moment on.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r003",
+   "textPl": "Sprzedaj grupie kaca jak luksusowy pakiet spa: nazwa, cena, co wchodzi w zestaw i dlaczego każdy powinien go mieć.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pitch the group on a hangover as if it were a luxury spa package — give it a name, a price, list what's included, and explain why everyone needs to sign up.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r008",
+   "textPl": "Zagraj swoje pijane alter ego o 3 nad ranem, które właśnie postanowiło napisać do kogoś wiadomość — czytaj ją na głos, redagując w locie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Channel your drunk alter-ego at 3 AM who has just decided to text someone — read it out loud while editing it on the fly.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r010",
+   "textPl": "Zostań trenerem motywacyjnym i przez minutę pompuj grupę przed „najtrudniejszym wyzwaniem życia”, czyli pójściem po następną kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Become a motivational coach and spend one minute hyping the group up for 'the greatest challenge of your lives' — walking to the fridge for the next round.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r013",
+   "textPl": "Zagraj komentatora sportowego relacjonującego na żywo, jak ktoś z grupy próbuje otworzyć butelkę bez otwieracza.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a sports commentator giving a live blow-by-blow of someone in the group trying to open a bottle without a bottle opener.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r017",
+   "textPl": "Zostań sommelierem i z pełną powagą opisz „bukiet, nuty i posmak” napoju, który właśnie trzymasz w ręce.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Become a sommelier and with complete seriousness describe the 'bouquet, notes, and finish' of whatever drink you're currently holding.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r020",
+   "textPl": "Zagraj instruktora jogi prowadzącego grupę przez „poranne pozdrowienie kaca” — wymyślaj nazwy pozycji na bieżąco.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a yoga instructor leading the group through a 'Morning Hangover Salutation' — make up pose names on the spot.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r022",
+   "textPl": "Wygłoś toast tak patetyczny, jakbyś żegnał przyjaciela odlatującego na Marsa, ale dotyczy on ostatniej butelki w lodówce.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a toast so heartbreakingly tragic it sounds like you're saying goodbye to a friend departing for Mars — but it's about the last bottle in the fridge.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r023",
+   "textPl": "Zagraj reklamę nowego energetyka „dla tych, co już nie dają rady” — wymyśl nazwę, slogan i scenę z zadowolonym klientem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Film a commercial for a new energy drink 'for people who are absolutely done' — invent a name, a slogan, and act out the satisfied customer scene.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r027",
+   "textPl": "Wciel się w nawigację GPS prowadzącą pijanego kierowcę… do lodówki, recytując zakręty po drodze.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Become a GPS navigation system guiding a drunk person to the fridge — announce every turn along the way.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r033",
+   "textPl": "Wskaż osobę z grupy, która wcieli się teraz w Ciebie po trzech głębszych — niech odegra Twoje typowe zachowanie z imprezy, a Ty oceń, czy trafiła.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Point to someone who will now impersonate you after a few too many — they act out your signature drunk behavior, and you rate their accuracy.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r036",
+   "textPl": "Zagłosujcie, kto z grupy najbardziej przekonująco zagrałby pijanego polityka na konferencji prasowej — zwycięzca od razu wchodzi w rolę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote on who in the group would be most convincing as a drunk politician at a press conference — the winner steps into character immediately.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r038",
+   "textPl": "Zostań tłumaczem na żywo i przekładaj „z pijanego na trzeźwy” dowolne zdanie, które za chwilę powie osoba po Twojej prawej.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a live interpreter translating 'drunk' into 'sober' — whatever the person to your right says next, you provide the official translation.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r041",
+   "textPl": "Poprowadź odcinek programu kryminalnego o niewyjaśnionej zagadce: kto zostawił w zlewie tę jedną brudną szklankę — buduj napięcie jak w prawdziwym śledztwie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Host an episode of a true-crime show investigating the unsolved mystery of who left that one dirty glass in the sink — build the tension like a real detective thriller.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r044",
+   "textPl": "Zostań lektorem audiobooka i przeczytaj na głos skład dowolnego napoju ze stołu tak, jakby to był najbardziej wciągający thriller dekady.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be an audiobook narrator and read the ingredients list of any drink on the table as if it were the most gripping thriller of the decade.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r046",
+   "textPl": "Zagraj prowadzącego reality show, który na żywo eliminuje jednego uczestnika tego melanżu — uzasadnij brutalnie, dlaczego to właśnie on odpada.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a reality show host who eliminates one party guest live — brutally justify exactly why they're the one getting voted off.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r060",
+   "textPl": "Zagraj scenę randki w ciemno, na której okazuje się, że druga osoba to Twój własny kac — graj obie role i ratuj ten wieczór, jak się da.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out a blind date where it turns out the other person is your own hangover — play both roles and try to salvage the evening somehow.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r073",
+   "textPl": "Zagraj scenę, w której negocjujesz sam ze sobą warunki kapitulacji przed pójściem spać — jedna Twoja strona błaga o jeszcze jedną kolejkę, druga o łóżko.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out negotiating the terms of your own surrender at bedtime — one side of you begs for one more round, the other pleads for the bed.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_improv_r094",
+   "textPl": "Wyznaj, jaką scenę odegraną kiedyś przez Ciebie na melanżu chciałbyś najbardziej wymazać z pamięci wszystkich świadków — i opisz, co dokładnie poszło nie tak.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Confess which scene you pulled at a past party that you most wish you could erase from every witness's memory — and describe exactly what went wrong.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_karaoke_r009",
+   "textPl": "Zanuć hymn Polski, ale w rytmie reggae, kiwając się jak na plaży.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Hum your national anthem in a reggae rhythm, swaying like you're on a beach with a drink in hand.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_karaoke_r035",
+   "textPl": "Wznieś zaśpiewany toast za najgorszą decyzję dzisiejszego wieczoru — ułóż go na melodię znanego kawałka i odśpiewaj na stojąco.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Toast the worst decision of the night — set it to a well-known melody and perform it standing up.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_karaoke_r041",
+   "textPl": "Wykonaj hymn klubowy: wstań, podnieś rękę z niewidzialnym drinkiem i poprowadź całą grupę w jednym powtarzanym okrzyku.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Perform the team anthem: stand up, raise an invisible drink, and lead the whole group in one repeated chant.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r001",
+   "textPl": "Odegraj siebie po trzech drinkach: pokaż dokładnie ten moment wieczoru, w którym przestajesz być sobą, a zaczynasz być problemem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out yourself three drinks in: show the exact moment of the night when you stop being you and start being everyone else's problem.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r006",
+   "textPl": "Jaki tekst wrzucasz pod wpływem, żeby kogoś poderwać, i ile razy faktycznie zadziałał?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's your go-to drunk pickup line, and how many times has it actually worked?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r008",
+   "textPl": "Jaką rzecz robisz po alkoholu, do której na trzeźwo wstydziłbyś się przyznać nawet sam przed sobą?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the one thing you do when drunk that you'd be too embarrassed to admit even to yourself when sober?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r009",
+   "textPl": "Przez następne dwie kolejki jesteś osobistym hype-manem osoby po lewej: każde jej zdanie kwitujesz tak, jakby właśnie wygrała w totka.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "For the next two rounds you're the personal hype man for the person on your left: react to everything they say like they just won the lottery.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r013",
+   "textPl": "Wybierz osobę i przez minutę bądź jej aniołem stróżem melanżu: gadaj jej do ucha wszystko, czego dziś NIE powinna robić.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick someone and for one minute be their party guardian angel: whisper in their ear everything they absolutely should NOT do tonight.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r014",
+   "textPl": "Z kim z obecnych skończyłeś wieczór w sposób, o którym reszta grupy nie ma pojęcia? Możesz spasować, ale wtedy bierzesz kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in this group did you end the night with in a way the rest of them have no idea about? You can pass, but then you take a shot.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r020",
+   "textPl": "Pokaż swój autorski taneczny ruch, który wyciągasz dopiero po którymś drinku — ten, którego na trzeźwo byś się wyparł.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show us your signature dance move — the one you only pull out after a certain number of drinks and would completely deny on a sober day.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r022",
+   "textPl": "Co zrobiłeś po alkoholu, a o czym do dziś myślisz „dobrze, że nikt tego nie nagrał”?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you do drunk that you still think about and go 'thank god nobody filmed that'?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r023",
+   "textPl": "Przez minutę bądź samozwańczym ekspertem od melanżu i z kamiennoą twarzą udzielaj grupie najgorszych możliwych rad na dziś.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "For one minute, be a self-proclaimed party expert and with a straight face give the group the absolute worst advice possible for tonight.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r026",
+   "textPl": "Komu z obecnych raz powiedziałeś po alkoholu coś, co naprawdę myślałeś — i czy na trzeźwo byś to powtórzył?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who here have you once told something completely true when drunk — and would you still say it stone cold sober?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r028",
+   "textPl": "Doskończ scenkę: dzwoni do ciebie ktoś, komu wczoraj coś obiecywałeś po pijaku — odbierz i wybrnij z tego na żywo.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish this scene: someone calls you about a drunk promise you made yesterday — pick up and talk your way out of it live.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r033",
+   "textPl": "Jaką tajemnicę wygadałeś kiedyś pod wpływem, mimo że obiecywałeś ją utrzymać — i czy właściciel tajemnicy się dowiedział?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What secret did you spill when drunk even though you swore to keep it — and did the person it was about ever find out?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r036",
+   "textPl": "Wypij swojego kolejnego drinka tak, jak zrobiłbyś to o czwartej nad ranem, kiedy wszelkie maniery dawno cię opuściły — z dźwiękiem, miną i całą resztą.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Drink your next drink exactly the way you would at four in the morning when all manners have long since abandoned you — sound effects and expression included.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r037",
+   "textPl": "Jaką kombinację alkoholi zmieszałeś kiedyś z czystej głupoty i przysięgałeś nazajutrz, że nigdy więcej — a mimo to powtórzyłeś?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What combination of drinks did you mix once out of pure stupidity, swore you'd never touch again the next day — and then repeated anyway?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r039",
+   "textPl": "Opowiedz, jak wyglądała twoja ostatnia podróż taksówką do domu nad ranem — i czy kierowca zasłużył na napiwek, czy na medal za cierpliwość.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us what your last early-morning cab ride home looked like — and whether the driver deserved a tip or a medal for patience.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r042",
+   "textPl": "Co najdziwniejszego kupiłeś przez internet po pijaku i jaka była twoja mina, gdy paczka faktycznie przydeszła?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the strangest thing you ever bought online while drunk, and what was your face like when the package actually showed up?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r043",
+   "textPl": "Zaśpiewaj na głos fragment piosenki, którą zawsze ryczysz na karaoke po kilku głębszych — z pełnym zaangażowaniem, mimo że nikt cię o to nie prosił.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Sing out loud the song you always belt at karaoke after a few drinks — full commitment, even though nobody asked.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r047",
+   "textPl": "Pokaż grupie, jak wygląda twój prywatny rytuał na kaca następnego dnia — od pierwszego jęku w łóżku po pierwszy łyk czegokolwiek ratunkowego.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show the group your personal hangover ritual — from the first groan in bed to the first sip of whatever emergency remedy you reach for.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r048",
+   "textPl": "Komu obiecywałeś po pijaku, że wpadniesz „na chwilę”, a zostałeś do rana — i czy ta osoba kiedykolwiek ci to wypomniała?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who did you promise you'd swing by 'just for a minute' when drunk — and then stayed till morning? Did they ever hold it against you?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r052",
+   "textPl": "Odegraj swoją rozmowę z samym sobą w lustrze toalety klubowej, kiedy próbujesz ocenić, czy dasz radę jeszcze jedną kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out your private talk-to-yourself moment in the club bathroom mirror, trying to assess whether you can handle one more round.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r058",
+   "textPl": "Jaki jest najgłupszy zakład, który przyjąłeś pod wpływem, i czy go wygrałeś, czy do dziś tego żałujesz?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the dumbest bet you ever accepted while drunk — did you win, or is it something you regret to this day?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r060",
+   "textPl": "Jakie postanowienie typu „od jutra koniec” podjąłeś z kacem i ile dokładnie wytrwało, zanim się rozsypało?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What 'starting tomorrow I'm done' resolution did you make hungover — and how long exactly before it completely fell apart?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r063",
+   "textPl": "Komu z obecnych albo z przeszłości wyznawałeś dozgonną przyjaźń lub miłość pod wpływem chwili i emocji, których rano już w sobie nie znalazłeś?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who have you — in a moment of drunk emotion — sworn eternal friendship or undying love to, only to wake up the next morning and find absolutely none of it left?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r067",
+   "textPl": "Jaką jedną rzecz mówisz albo robisz po kilku drinkach, po której wszyscy wokół już wiedzą, że dotarłeś do tego konkretnego etapu wieczoru?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the one thing you say or do after a few drinks that signals to everyone around you that you've hit that specific stage of the night?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r068",
+   "textPl": "Opowiedz o najdziwniejszej rozmowie telefonicznej, jaką odbyłeś po pijaku, i czy druga strona kiedykolwiek do niej wróciła.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us about the weirdest phone call you ever had while drunk — and whether the other person ever brought it up again.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r081",
+   "textPl": "Jaki jest najbardziej żenujący tekst, którym próbowałeś rozładować sytuację po tym, jak powiedziałeś coś głupiego po pijaku?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the most cringe line you used to try to smooth things over after you said something dumb while drunk?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r085",
+   "textPl": "Pokaż swój autorski sposób na przekonanie barmana albo znajomego, że jesteś w pełni trzeźwy, w momencie, gdy z całą pewnością nie jesteś.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show us your signature move for convincing a bartender or a friend that you're completely sober — at a moment when you absolutely are not.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r086",
+   "textPl": "Jaką granicę postawiłeś sobie kiedyś na trzeźwo „dzis tylko dwa drinki” i w którym dokładnie momencie wieczoru przestała ona cokolwiek znaczyć?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What limit did you set for yourself stone cold sober — 'only two drinks tonight' — and at what exact point in the evening did it stop meaning anything?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r087",
+   "textPl": "Wskaż osobę, z którą najchetniej prze trwałbyś wspólnego kaca następnego ranka, i tę, której obecność tylko by wszystko pogorszyła — uzasadnij.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Name the person you'd most want to share a hangover with the next morning, and the one whose presence would only make everything worse — explain both.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r088",
+   "textPl": "Jaki jest twój najdłuższy łańcuch „a może jeszcze gdzieś”, który zaczynał się od jednego spokojnego piwa, a kończył tam, gdzie nikt już nie pamiętał początku?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's your longest chain of 'maybe one more place' that started with one quiet beer and ended somewhere nobody could remember the beginning?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_hard_r093",
+   "textPl": "Pokaż na żywo, jak negocjujesz z barmanem ostatnią kolejkę tuż przed zamknięciem, gdy on chce już zwijać interes, a ty masz inne plany.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show us how you negotiate last call with the bartender when he's already cleaning up and you have very different ideas about how this night ends.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r002",
+   "textPl": "Jaka była najgłupsza rzecz, jaką zrobiłeś po alkoholu i broniłeś jej na trzeźwo następnego dnia?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the dumbest thing you did drunk and then defended stone-cold sober the next day?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r004",
+   "textPl": "Wznieś toast za najbardziej bezsensowną rzecz, jaka wydarzyła się dziś wieczorem, tak uroczyście, jakbyś odbierał Nobla.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Raise a toast to the most pointless thing that happened tonight — as solemnly as if you were accepting a Nobel Prize.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r005",
+   "textPl": "Przez minutę bądź samozwańczym królem melanżu — wydawaj rozkazy, mianuj poddanych i ustal jedno absurdalne prawo na resztę imprezy.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "For one minute, declare yourself the Sovereign of the Party — give orders, appoint subjects, and decree one absurd law for the rest of the night.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r006",
+   "textPl": "Nagraj reklamę kaca jako luksusowego, ekskluzywnego doświadczenia dla koneserów — z głosem lektora.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Record a commercial for a hangover as if it's a luxury experience for true connoisseurs — full narrator voice.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r011",
+   "textPl": "Kto pierwszy zaśnie na tej imprezie? Każdy typuje, a typ przegranego stawia kolejkę.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who falls asleep first tonight? Everyone picks — whoever gets the most votes buys the next round.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r015",
+   "textPl": "Opisz najgorszego kaca w swoim życiu tak szczegółowo, żeby wszyscy poczuli go razem z tobą.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Describe your worst hangover ever in enough detail that everyone feels it with you.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r020",
+   "textPl": "Wygłoś toast za osobę po lewej, wymieniając jej trzy największe imprezowe zalety — z których co najmniej jedna jest podejrzana.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Toast the person on your left, naming their three greatest party qualities — at least one of which is deeply suspicious.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r026",
+   "textPl": "Zostań na minutę barmanem tej imprezy i opowiedz każdemu po kolei, jaki drink 'do niego pasuje' — z bezczelnym uzasadnieniem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be the bartender for one minute and tell each person exactly which drink 'suits them' — with a completely shameless explanation.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r031",
+   "textPl": "Jaki był twój najgłupszy pomysł na melanżu, który brzmiał genialnie przez dokładnie pięć minut?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the dumbest party idea you've ever had that seemed absolutely brilliant for exactly five minutes?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r038",
+   "textPl": "Wymyśl na poczekaniu nową zasadę picia dla całej grupy i wprowadź ją w życie od tej sekundy — kto ją złamie, ten pije.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Make up a new drinking rule for the whole group on the spot and enforce it from this very second — whoever breaks it drinks.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r040",
+   "textPl": "Jakiego jedzenia łakniesz na kacu tak rozpaczliwie, że zamówiłbyś je o czwartej nad ranem za potrójną cenę?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What food do you desperately crave when you're hungover — so badly you'd pay triple for it at 4am?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r041",
+   "textPl": "Odegraj swoją drogę z łazienki z powrotem do stołu po piątej kolejce — z całą walką o równowagę i godność, którą i tak przegrasz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out the full journey from the bathroom back to the table after your fifth drink — complete with the battle to stay upright and the dignity you're definitely losing.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r042",
+   "textPl": "Kto z grupy zawsze ogłasza 'ja już nie piję', a piętnaście minut później nalewa sobie sam? Wszyscy wskazują naraz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group always announces 'I'm done drinking' and then pours themselves one fifteen minutes later? Everyone points at once.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r043",
+   "textPl": "Komu z obecnych wyznałeś coś po pijaku, czego na trzeźwo nigdy byś nie powiedział — i czy nadal jest aktualne?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who here did you confess something to while drunk that you'd never say sober — and does it still hold true?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r044",
+   "textPl": "Zaśpiewaj refren piosenki, którą zawsze ryczysz na full po kilku głębszych — na całe gardło, tu i teraz, bez podkładu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Belt out the chorus of the song you always scream at full volume after a few drinks — right now, a cappella, no holding back.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r045",
+   "textPl": "Dokończ: 'Najgorszy pomysł na drinka, jaki sam sobie zmieszałem, to…' — i wyznaj, czy go wypiłeś do końca.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish this: 'The worst drink I ever mixed for myself was…' — and confess whether you finished it.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r046",
+   "textPl": "Wciel się na minutę w osobę z grupy, która jest najbardziej pijana w trakcie typowej imprezy — z manierą, tekstami i chwianiem włącznie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "For one minute, become the person in the group who's always the most wasted at a party — mannerisms, catchphrases, and stumbling included.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r047",
+   "textPl": "Kto z grupy najszybciej zmienia się z cichej osoby w gwiazdę parkietu po trzech drinkach? Typujemy palcami.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group goes from wallflower to dance floor royalty the fastest after three drinks? Point at the same time.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r049",
+   "textPl": "Jaki napój wmawiasz sobie, że 'prawie cię nie bierze', a potem to właśnie on cię wykańcza?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What drink do you keep telling yourself 'barely affects you' — that then reliably destroys you every time?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r054",
+   "textPl": "Jaka czynność staje się dla ciebie nagle absurdalnie trudna po kilku drinkach, choć na trzeźwo robisz ją bez myślenia?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What task becomes inexplicably difficult for you after a few drinks that you'd normally do without even thinking?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r055",
+   "textPl": "Opowiedz o najodważniejszym tekście podrywu, jaki rzuciłeś po alkoholu — i jak skończył.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the boldest pick-up line you've ever thrown out while drunk — and how did it land?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r056",
+   "textPl": "Zorganizuj błyskawiczny konkurs na najlepszy okrzyk przed wypiciem — pokaż swój, a grupa decyduje, czy zasługuje na powtarzanie przez resztę nocy.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Host a lightning round for the best pre-drink cheer — demonstrate yours and let the group decide if it becomes the official chant for the rest of the night.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r058",
+   "textPl": "Kto z grupy po alkoholu robi się najbardziej wylewny i przytula wszystkich z rzędu? Wskazujemy naraz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group becomes the most huggy and touchy-feely after a few drinks, going down the whole line? Point at once.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r059",
+   "textPl": "Dokończ: 'Wiem, że przegiąłem z piciem, w momencie gdy zacząłem…'",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish this: 'I knew I'd had too much when I started…'",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r061",
+   "textPl": "Kto z grupy następnego ranka pierwszy napisze 'nigdy więcej nie piję' i złamie tę obietnicę w ten sam weekend? Typujemy.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group will text 'I'm never drinking again' first thing in the morning and break that promise the same weekend? Vote.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r062",
+   "textPl": "Wybierz osobę, z którą poszedłbyś po dokładkę alkoholu o trzeciej w nocy do jedynego otwartego sklepu w okolicy — i wyjaśnij, czemu akurat ona.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick the person you'd take on a 3am beer run to the only open shop nearby — and explain why it's specifically them.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r064",
+   "textPl": "Z którym z obecnych łatwiej ci się rozkręcić i otworzyć po kilku drinkach, niż na trzeźwo, i dlaczego tak myślisz?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who here do you open up to more easily after a few drinks than you ever would sober — and why do you think that is?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r066",
+   "textPl": "Jaki jest twój patent na przetrwanie kaca, który polecasz wszystkim, choć sam nie masz pewności, czy w ogóle działa?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's your go-to hangover cure that you recommend to everyone even though you're honestly not sure it does anything?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r073",
+   "textPl": "Odegraj cały łuk jednego drinka za dużo — od pewności siebie, przez nagłą szczerość, aż po moment, w którym pokój zaczyna delikatnie wirować.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out the full arc of one drink too many — from total confidence, through unexpected honesty, all the way to the moment the room starts gently spinning.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r074",
+   "textPl": "Jakie zdanie wypowiedziane na imprezie sprawia, że od razu wiesz, iż ktoś przesadził z piciem?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the one sentence at a party that immediately tells you someone has way overdone it?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r075",
+   "textPl": "Kto z grupy po alkoholu nagle staje się życiowym filozofem i wygłasza mądrości, których rano nikt nie umie powtórzyć? Wskazujemy razem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group turns into a deep life philosopher after a few drinks and says things nobody can repeat the next morning? Point together.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r080",
+   "textPl": "Pokaż, jak wyglądasz na zdjęciach robionych nad ranem, których następnego dnia bardzo prosisz, żeby nikt nie wstawiał nigdzie publicznie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show your face in the photos taken at dawn that you'll be desperately begging everyone not to post anywhere the next day.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r081",
+   "textPl": "Co najodważniejszego zrobiłeś na imprezie wyłącznie dlatego, że alkohol kazał ci uwierzyć, iż to świetny pomysł?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What's the bravest thing you've ever done at a party purely because alcohol convinced you it was a great idea?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r084",
+   "textPl": "Dokończ: 'Najgłupsza rzecz, jaką kupiłem przez internet po pijaku, to…' — i czy nadal ją masz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish this: 'The dumbest thing I ever bought drunk online was…' — and do you still own it?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r085",
+   "textPl": "Wymyśl i zaprezentuj grupie nowy toast firmowy tego wieczoru, który od teraz wszyscy muszą wykrzykiwać przy każdej kolejce.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Come up with the group's official toast for tonight and present it — everyone has to yell it before every single round from now on.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_melanz_r087",
+   "textPl": "Wciel się w trzeźwego znajomego, który odbiera wasze pijane telefony, i odegraj jego coraz bardziej zrezygnowaną minę przy trzecim z rzędu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Play the sober friend who keeps picking up your drunk calls — act out their increasingly defeated expression by the third call in a row.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_no_filter_r026",
+   "textPl": "Powiedz, czyją obecność tu dziś zniósłbyś gorzej, gdyby zabrakło alkoholu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Whose presence here tonight would be harder to put up with if there was no alcohol?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_no_filter_r061",
+   "textPl": "Czego się napiłeś, wziąłeś albo zrobiłeś, żeby się odważyć na coś, czego na trzeźwo byś nie tknął?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you drink, take, or do to work up the nerve for something you'd never touch sober?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_no_filter_r067",
+   "textPl": "Jaki sekret rodzinny znasz, a którego nawet po pijaku nie odważyłeś się tu wygadać — i czemu właśnie ten?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What family secret do you know that you haven't blurted out even drunk tonight — and why that one specifically?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_roast_r012",
+   "textPl": "Odegraj, jak osoba z prawej zachowuje się po trzecim drinku — z całą przesadą, na jaką Cię stać.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Act out how the person to your right behaves after their third drink — go full overdramatic.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_roast_r022",
+   "textPl": "Wygłoś toast na cześć osoby naprzeciwko, w którym każde miłe słowo jest tak naprawdę docinkiem.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a toast in honor of the person across from you where every compliment is secretly a dig.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_roast_r055",
+   "textPl": "Głosowanie: kto z grupy robi najwięcej szumu przy zamawianiu kawy, a pije ją potem zimną przez godzinę?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Vote: who in the group makes the biggest fuss ordering coffee and then lets it go cold for an hour?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_roast_r078",
+   "textPl": "Wygłoś toast pożegnalny dla jednej rzeczy, którą osoba z lewej robi non stop, jakby właśnie odchodziła ona na zawsze.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Give a farewell toast to one thing the person to your left does constantly — as if it's retiring tonight, forever.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r002",
+   "textPl": "Wymień rzecz, którą zrobiłeś na imprezie i zwaliłeś na alkohol, choć i tak byś to zrobił.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Name something you did at a party and blamed on the alcohol, even though you would have done it sober.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r005",
+   "textPl": "Jaki sekret usłyszałeś na melanżu i obiecałeś nikomu nie mówić — a teraz możesz, byle bez nazwiska?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What secret did you hear at a party, swore you'd never tell — and now you can spill, just leave the name out?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r008",
+   "textPl": "Komu wyznałeś coś szczerze i ważnego po alkoholu, a na trzeźwo nigdy byś tego nie powiedział?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who did you confess something real and important to while drunk that you would never say sober?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r014",
+   "textPl": "Jaki przypał zwaliłeś na kogoś innego, choć dobrze wiesz, że to była Twoja wina?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What screw-up did you pin on someone else when you knew damn well it was your fault?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r016",
+   "textPl": "Opowiedz o najdroższej rzeczy, jaką zniszczyłeś po pijaku — i czy ktoś się w ogóle dowiedział.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us about the most expensive thing you destroyed while drunk — and whether anyone ever found out.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r020",
+   "textPl": "Opowiedz o jedzeniu po pijaku, którego się najbardziej wstydzisz — łącznie z tym, skąd je wziąłeś.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us about your most shameful drunk food moment — including exactly where you got it.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r022",
+   "textPl": "Dokończ szczerze: najgłupsza rzecz, na jaką dałem się namówić po trzecim drinku, to…",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish this honestly: the dumbest thing I let someone talk me into after drink number three was…",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r024",
+   "textPl": "Opowiedz o pijackiej bójce, awanturze albo dramie, którą sam zacząłeś i potem żałowałeś.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us about a drunk fight, blowup, or drama that you started and immediately regretted.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r026",
+   "textPl": "Komu kiedyś postawiłeś drinki na sporą kasę tylko po to, żeby wreszcie cię zauważył?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who did you once blow serious cash buying drinks for just so they'd finally notice you?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r027",
+   "textPl": "Czyje imię wykrzyczałeś po pijaku, choć ta osoba w ogóle nie powinna była się wtedy pojawić w twojej głowie?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Whose name did you shout out drunk when that person had absolutely no business being in your head at that moment?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r030",
+   "textPl": "Komu obiecałeś po alkoholu coś wielkiego, a na trzeźwo modliłeś się, żeby zapomniał, że to słyszał?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who did you make some big drunk promise to while hoping to God they'd forget they ever heard it?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r032",
+   "textPl": "Co opublikowałeś po pijaku w sieci i kasowałeś rano w panice, licząc, że nikt nie zdążył zobaczyć?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you post online while drunk and delete in a panic the next morning, praying no one saw it in time?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r036",
+   "textPl": "Komu z grupy ufasz najmniej z tym, co robi, gdy wszyscy są już mocno wstawieni?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in this group do you trust the least when everyone's really drunk?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r038",
+   "textPl": "Komu wysłałeś po pijaku zdjęcie, którego na trzeźwo nigdy w życiu byś nie wysłał?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who did you drunk-send a photo to that you would never in a million years have sent sober?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r040",
+   "textPl": "Co naprawdę myślałeś o partnerze albo partnerce kogoś z grupy, gdy alkohol prawie wypchnął ci to z ust?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you really think about someone's partner in this group when the alcohol almost pushed it out of your mouth?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r041",
+   "textPl": "Kiedy ostatnio udawałeś bardziej pijanego, niż byłeś, żeby uniknąć rozmowy albo czyjegoś łóżka?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "When did you last fake being more drunk than you were to get out of a conversation — or someone's bed?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r042",
+   "textPl": "Co zrobiłeś po pijaku w czyjejś łazience, o czym do dziś nikt z gospodarzy nie ma pojęcia?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you do in someone's bathroom at a party that the hosts still have no idea about?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r044",
+   "textPl": "Jaką wiadomość po pijaku wysłałeś do szefa, klienta albo kogoś z pracy, kogo nigdy nie powinieneś był pisać o tej godzinie?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What message did you send drunk to your boss, a client, or someone from work that you absolutely should not have sent at that hour?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r047",
+   "textPl": "Co straciłeś na imprezie i wymyśliłeś bzdurną historię, zamiast przyznać, że po prostu zgubiłeś to po pijaku?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What did you lose at a party and then make up some ridiculous story rather than just admit you lost it drunk?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r052",
+   "textPl": "Jaką obietnicę, że już nigdy więcej tyle nie wypijesz, złamałeś najszybciej w życiu?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What 'I'm never drinking that much again' promise did you break in record time?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r060",
+   "textPl": "Co naprawdę myślisz o tym, jak ktoś z grupy zachowuje się po alkoholu, a nigdy nie odważyłeś się tego powiedzieć?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What do you really think about how someone in this group acts when they're drunk, that you've never had the guts to say?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r072",
+   "textPl": "Kto z nas najbardziej kłamie o tym, ile wypił i jak bardzo nad sobą panuje? Pokażcie palcem jednocześnie.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who among us lies the most about how much they drank and how in control they were? Point at the same time.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r073",
+   "textPl": "Kto z grupy najszybciej wygaduje cudze sekrety, gdy tylko wleje w niego kilka drinków? Głosujcie na raz.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Who in the group blabs other people's secrets the fastest once they've had a few drinks? Vote at the same time.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r082",
+   "textPl": "Wskaż osobę, której zachowanie po alkoholu najbardziej cię kiedyś zaskoczyło, i opowiedz, co dokładnie zobaczyłeś.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Pick the person whose drunk behavior surprised you the most and tell us exactly what you saw.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r087",
+   "textPl": "Zadzwoń lub napisz teraz do kogoś i przyznaj się do drobnego przypału, który ukrywałeś — albo wypij.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Call or text someone right now and admit to a small party screw-up you've been hiding — or drink.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r089",
+   "textPl": "Wygłoś dramatyczną przemowę obrończą za najgłupszą decyzję, jaką podjąłeś po pijaku.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Deliver a dramatic defense speech for the dumbest decision you ever made while drunk.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r091",
+   "textPl": "Pokaż na sobie swój najbardziej żenujący imprezowy taniec, który normalnie odpalasz dopiero po kilku głębszych.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Show everyone your most embarrassing party dance move — the one that only comes out a few drinks in.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "party_secrets_r094",
+   "textPl": "Zadzwoń teraz do kogoś, kto był z tobą na ostatniej mocnej imprezie, i poproś o jedną historię o sobie, której sam nie pamiętasz — albo wypij.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Call someone who was with you at your last big night out and ask them for one story about you that you don't remember — or drink.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_creative_r019",
+   "textPl": "Jesteś komentatorem sportowym — zrelacjonuj na żywo i z pełnym przejęciem, jak osoba obok sięga po szklankę i robi łyk.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "You're a sports commentator — give a live, fully invested play-by-play of the person next to you reaching for their drink and taking a sip.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_performance_r008",
+   "textPl": "Odegraj reklamę telewizyjną zwykłej szklanki wody tak, żeby brzmiała jak najważniejszy zakup w życiu.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Perform a TV commercial for a plain glass of water as if it's the most important purchase of your entire life.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_performance_r033",
+   "textPl": "Wciel się w narratora filmu przyrodniczego i ściszonym głosem opisuj, jak osoba z grupy sięga po napój w swoim naturalnym środowisku.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Be a nature documentary narrator and, in hushed tones, describe someone in the group reaching for their drink in their natural habitat.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_performance_r041",
+   "textPl": "Mów przez całą swoją kolejkę z wymyślonym akcentem z innego kraju i nie wypadaj z roli, nawet gdy ktoś zacznie się śmiać.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Speak for your entire turn in a made-up foreign accent and stay in character even when people start laughing.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_quick_r077",
+   "textPl": "Dokończ szybko na głos: „Najdziwniejsza rzecz, jaką dziś zjadłem albo wypiłem, to…”.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Finish out loud quickly: \"The weirdest thing I ate or drank today was…\"",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_social_r008",
+   "textPl": "Wstań i zaproponuj toast za grupę — krótki, ale taki, po którym wszyscy się uśmiechną.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Stand up and give a toast to the group — short, but the kind that makes everyone smile.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_social_r065",
+   "textPl": "Opowiedz o momencie, gdy ktoś wstawił się za Tobą, choć wcale nie musiał.",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "Tell us about a time someone stood up for you when they really didn't have to.",
+   "altSoftEn": "",
+   "altHardEn": ""
+  },
+  {
+   "cardId": "teen_truth_light_r080",
+   "textPl": "Jaki napój albo przekąskę musisz mieć przy sobie, żeby maraton serialu w ogóle się liczył?",
+   "altSoftPl": "",
+   "altHardPl": "",
+   "textEn": "What snack or drink do you absolutely have to have for a binge-watching session to count?",
+   "altSoftEn": "",
+   "altHardEn": ""
+  }
+ ]
+}

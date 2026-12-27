@@ -4,6 +4,7 @@
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+import { sanitizeBundle } from "@/game/alcohol-filter";
 import type { ContentBundle, ContentManifest } from "@/game/content-types";
 
 const API =
@@ -59,13 +60,16 @@ async function fetchBundle(): Promise<ContentBundle | null> {
 
 async function load(): Promise<ContentBundle | null> {
   if (!memo) {
-    memo = await readCache();
+    const cached = await readCache();
+    // Cache mógł zostać zapisany przez starszą wersję aplikacji (bez filtra) — filtrujemy zawsze.
+    memo = cached ? sanitizeBundle(cached) : null;
   }
   const manifest = await fetchManifest();
   if (manifest && (!memo || memo.version !== manifest.version)) {
     const fresh = await fetchBundle();
     if (fresh) {
-      memo = fresh;
+      // App Store 1.4.3: karty o alkoholu i piciu nie trafiają do gry ani do podglądu kategorii.
+      memo = sanitizeBundle(fresh);
       await writeCache(fresh);
     }
   }

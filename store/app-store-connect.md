@@ -17,7 +17,7 @@ App: Butelka · bundle `com.butelka.game` · ascAppId `6780188325` · wersja `1.
 
 **Opis (max 4000):**
 ```
-Butelka to prawda albo wyzwanie na Twoją domówkę, melanż czy wieczór ze znajomymi —
+Butelka to prawda albo wyzwanie na Twoją domówkę, imprezę czy wieczór ze znajomymi —
 w jednej, neonowej aplikacji.
 
 JAK TO DZIAŁA
@@ -28,8 +28,8 @@ JAK TO DZIAŁA
 
 KATEGORIE NA KAŻDĄ EKIPĘ
 • Classic — dla każdego, zero spiny, idealne na rozgrzewkę.
-• Teen — bezpieczna wersja dla młodszych, bez alkoholu i podtekstów.
-• Melanż / Impreza — imprezowy chaos dla dorosłych.
+• Teen — bezpieczna wersja dla młodszych, bez podtekstów.
+• Impreza — imprezowy chaos dla dorosłych.
 • Tylko we 2 — bliskość i rozmowy dla par.
 • Tryby hot dla dorosłych — odważniej, z naciskiem na zgodę i granice.
 
@@ -43,7 +43,7 @@ Zbierz ekipę i odpal Butelkę. Reszta zrobi się sama.
 ```
 
 **Słowa kluczowe (max 100 znaków, po przecinku, bez spacji):**
-`prawda,wyzwanie,impreza,domówka,gra towarzyska,melanż,znajomi,party,butelka,randka,dla par,18+`
+`prawda,wyzwanie,impreza,domówka,gra towarzyska,zabawa,znajomi,party,butelka,randka,dla par,18+`
 
 **URL pomocy (wymagane):** `https://butelka-legal.aleksander-kolabogroup.workers.dev/`
 **URL marketingowy:** _(opcjonalny)_
@@ -69,7 +69,7 @@ HOW IT WORKS
 
 CATEGORIES FOR EVERY CREW
 • Classic — for everyone, easy warm-up.
-• Teen — safe version for younger players, no alcohol or innuendo.
+• Teen — safe version for younger players, no innuendo.
 • Party — adult party chaos.
 • Just the Two — closeness and questions for couples.
 • Hot modes for adults — bolder, with consent and boundaries in mind.
@@ -80,7 +80,7 @@ WHY YOU'LL LIKE IT
 • Age gate for 18+ content.
 • Polished, fast UI with satisfying haptics.
 ```
-**Keywords:** `truth,dare,party game,game night,friends,couples,drinking game,party,18+,date night`
+**Keywords:** `truth,dare,party game,game night,friends,couples,icebreaker,party,18+,date night`
 
 ---
 

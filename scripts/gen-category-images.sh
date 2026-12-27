@@ -25,7 +25,7 @@ gen teen           "Youthful energetic fun, glowing neon sneakers, smartphone, s
 gen couples        "Romantic intimate mood, two soft glowing heart silhouettes, warm pink and violet glow, candle bokeh lights, tender cozy elegant." &
 gen couples-hot    "Sensual spicy romance, deep red and magenta neon glow, silk fabric and a single rose, candlelit intimate ambiance, tasteful suggestive, elegant." &
 wait
-gen 18-party       "Wild nightlife party, neon cocktail glasses, disco sparkle, glowing purple and pink lights, energetic club atmosphere, no faces." &
+gen 18-party       "Wild nightlife party, giant mirror disco ball, neon confetti and bokeh, disco sparkle, no drinks, no glasses, no bottles, glowing purple and pink lights, energetic club atmosphere, no faces." &
 gen 18-hot-group   "Bold flirtatious nightlife, sultry neon magenta and purple lighting, smoky club glow, daring playful party energy, tasteful, no faces." &
 gen 18-very-hot    "Intense sultry atmosphere, deep magenta and crimson neon, dark sensual elegant mood, glossy silk and shadow, mysterious provocative, tasteful, abstract." &
 wait

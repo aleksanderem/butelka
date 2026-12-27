@@ -38,27 +38,27 @@ export const MAIN_CATEGORIES: readonly MainCategory[] = [
   {
     key: "teen",
     namePl: "Teen",
-    tagline: "Nastoletnia ekipa, bez alkoholu",
+    tagline: "Nastoletnia ekipa, bezpieczne treści",
     descriptionPl:
-      "Wersja dla młodszych: szkoła, znajomi, odwaga społeczna i szybkie akcje. Bezpieczne treści, zero alkoholu i podtekstów.",
+      "Wersja dla młodszych: szkoła, znajomi, odwaga społeczna i szybkie akcje. Bezpieczne treści, bez podtekstów.",
     nameEn: "Teen",
-    taglineEn: "Teen crew, alcohol-free",
+    taglineEn: "Teen crew, safe content",
     descriptionEn:
-      "A version for younger players: school, friends, social courage and quick challenges. Safe content, no alcohol or innuendo.",
+      "A version for younger players: school, friends, social courage and quick challenges. Safe content, no innuendo.",
     ageGate: "13+",
     accent: "#34D399",
     gradient: ["#0D9488", "#155E63"],
   },
   {
     key: "party",
-    namePl: "Melanż / Impreza",
+    namePl: "Impreza",
     tagline: "Impreza bez filtra",
     descriptionPl:
-      "Imprezowy chaos dla dorosłych: melanż, przypały, dramy i akcje bez filtra. Maksimum śmiechu i odważnych wyzwań w grupie.",
+      "Imprezowy chaos dla dorosłych: przypały, dramy i akcje bez filtra. Maksimum śmiechu i odważnych wyzwań w grupie.",
     nameEn: "Party",
     taglineEn: "Party with no filter",
     descriptionEn:
-      "Adult party chaos: boozy nights, cringe stories, drama and no-filter dares. Maximum laughs and bold group challenges.",
+      "Adult party chaos: late nights, cringe stories, drama and no-filter dares. Maximum laughs and bold group challenges.",
     ageGate: "18+",
     accent: "#C084FC",
     gradient: ["#9333EA", "#6B21A8"],
