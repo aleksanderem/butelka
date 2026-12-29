@@ -11,11 +11,11 @@ from scipy.ndimage import gaussian_filter
 src, out = sys.argv[1], sys.argv[2]
 
 
-def blur(x, r):
-    return np.stack([gaussian_filter(x[..., i], r) for i in range(x.shape[-1])], -1)
+def blur(x: np.ndarray, r: float) -> np.ndarray:
+    return np.stack([np.asarray(gaussian_filter(x[..., i], r), dtype=np.float64) for i in range(x.shape[-1])], -1)
 
 
-def extend(rgb, a):
+def extend(rgb: np.ndarray, a: np.ndarray) -> np.ndarray:
     """Wypełnia piksele z a==0 kolorem przedłużonym z sąsiedztwa (rozmycie ważone, coraz szersze)."""
     res = rgb * a
     done = a.copy()
@@ -42,7 +42,8 @@ a = np.where(art[..., 3:] > 0.97, 1.0, 0.0)
 full_arr = extend(art[..., :3], a)
 full = Image.fromarray((full_arr * 255).round().astype(np.uint8), 'RGB').resize((1024, 1024), Image.Resampling.LANCZOS)
 full.save(f'{out}/icon-full-1024.png')
-full.resize((512, 512), Image.Resampling.LANCZOS).save(f'{out}/icon-512.png')
+# Google Play wymaga 32-bitowego PNG (RGBA); kanał alfa pełny (255), kwadrat bez przezroczystości
+full.resize((512, 512), Image.Resampling.LANCZOS).convert('RGBA').save(f'{out}/icon-512.png')
 
 k = round(1024 * 72 / 108)
 canvas = np.zeros((1024, 1024, 3))
